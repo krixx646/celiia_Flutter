@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -9,7 +10,7 @@ import '../../avatar/celia_lip_sync.dart';
 import '../../config/env.dart';
 import '../../services/chat_tts_service.dart';
 
-/// Dev screen to validate the native VRoid Filament / RealityKit spike.
+/// Dev screen to validate the native VRoid Filament / SceneKit spike.
 class VrmAvatarTestScreen extends StatefulWidget {
   const VrmAvatarTestScreen({super.key});
 
@@ -38,6 +39,10 @@ class _VrmAvatarTestScreenState extends State<VrmAvatarTestScreen> {
       setState(() => _lastWord = word);
       _lipSync.speakWord(word);
     };
+    _tts.onSpeechStart = () {
+      if (!mounted) return;
+      unawaited(_setState(CeliaAvatarState.speaking));
+    };
     _tts.onSpeechEnd = () {
       if (!mounted) return;
       _lipSync.close();
@@ -47,9 +52,18 @@ class _VrmAvatarTestScreenState extends State<VrmAvatarTestScreen> {
       });
       unawaited(_controller.setState(CeliaAvatarState.idle));
     };
-    // Idle blink so she does not look frozen between utterances.
-    _blinkTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-      unawaited(_controller.blinkOnce());
+    _scheduleNextBlink();
+  }
+
+  void _scheduleNextBlink() {
+    _blinkTimer?.cancel();
+    final delaySec = 3.0 + math.Random().nextDouble() * 4.0;
+    _blinkTimer = Timer(Duration(milliseconds: (delaySec * 1000).round()), () {
+      if (!mounted) return;
+      if (_state != CeliaAvatarState.speaking) {
+        unawaited(_controller.blinkOnce());
+      }
+      _scheduleNextBlink();
     });
   }
 
@@ -58,6 +72,7 @@ class _VrmAvatarTestScreenState extends State<VrmAvatarTestScreen> {
     _blinkTimer?.cancel();
     _lipSync.dispose();
     _tts.onWord = null;
+    _tts.onSpeechStart = null;
     _tts.onSpeechEnd = null;
     unawaited(_tts.dispose());
     unawaited(_controller.dispose());
@@ -74,7 +89,7 @@ class _VrmAvatarTestScreenState extends State<VrmAvatarTestScreen> {
 
   Future<void> _speakSample() async {
     final locale = Localizations.localeOf(context).toLanguageTag();
-    await _setState(CeliaAvatarState.speaking);
+    await _setState(CeliaAvatarState.thinking);
     await _tts.speak(_sampleLine, localeName: locale);
   }
 

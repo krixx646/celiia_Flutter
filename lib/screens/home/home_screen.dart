@@ -92,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: AdaptivePageBody(
                   child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+              children: [
                     const SizedBox(height: 16),
                     _buildHeroSection(l10n, theme),
                     const SizedBox(height: 24),
@@ -274,9 +274,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: [
+                              BoxShadow(
             color: Colors.black.withValues(alpha: 0.5),
             blurRadius: 30,
             offset: const Offset(0, 4),
@@ -294,16 +294,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Container(
                     decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
+                            gradient: LinearGradient(
+                              colors: [
                           Color(0xFFFF7A00),
                           Color(0xFFB75014),
                           Color(0xFF171B2A),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                          ),
                   ),
                   Image.asset(
                     _heroImageAsset,
@@ -323,9 +323,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.white.withValues(alpha: 0.08),
-                      ),
-                    ),
-                  ),
+                                ),
+                              ),
+                            ),
                   Positioned(
                     left: -26,
                     bottom: -34,
@@ -356,11 +356,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           // Content
-          Padding(
+            Padding(
             padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -441,11 +441,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
       ),
     );
   }
@@ -884,16 +884,16 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
+            Text(
+              title,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: theme.textPrimary,
                     ),
                   ),
-                  Text(
-                    subtitle,
+            Text(
+              subtitle,
                     style: TextStyle(fontSize: 14, color: theme.textSecondary),
                   ),
                 ],

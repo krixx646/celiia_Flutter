@@ -82,9 +82,10 @@ class Env {
     defaultValue: true,
   );
 
-  /// Push-to-talk input and spoken chat replies in the coach chat screen.
+  /// Push-to-talk input and spoken chat replies in Avatar Mode and coach chat.
   ///
-  /// Uses on-device speech recognition and TTS (no new paid APIs).
+  /// Backed by Google Gemini 3.5 Transcribe (`/api/mobile/stt`) and Gemini 3.8
+  /// Flash-Lite TTS "Sulafat" (`/api/mobile/tts`), with on-device TTS fallback.
   static const bool enableChatVoice = bool.fromEnvironment(
     'ENABLE_CHAT_VOICE',
     defaultValue: true,

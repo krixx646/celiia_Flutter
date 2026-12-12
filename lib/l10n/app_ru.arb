@@ -1032,6 +1032,7 @@
   "profileAvatarMode": "Режим аватара",
   "profileAvatarModeSubtitle": "Говорите с Celia на весь экран",
   "avatarModeReady": "Готова",
+  "avatarModeGreeting": "Привет! Я Селия. Готовы потренироваться, записать приём пищи или спланировать день?",
   "avatarModeThinking": "Думает…",
   "avatarModeSpeaking": "Говорит…",
   "avatarModeHoldToTalk": "Удерживайте, чтобы говорить",

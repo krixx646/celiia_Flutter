@@ -6,7 +6,7 @@ import UIKit
 ///
 /// Loads the bundled Celia_filament.glb (VRM mesh + morph targets, VRM
 /// extensions already stripped) and applies lip/eye morph weights from Dart.
-final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
+final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView, SCNSceneRendererDelegate {
   private static let channelName = "eu.thefit.celia/vrm_avatar"
   private static let modelResource = "Celia_filament"
   private static let modelExtension = "glb"
@@ -38,7 +38,11 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
   private var faceNodes: [SCNNode] = []
   private var morphNames: [String] = []
   private var avatarState = "idle"
+  private var fullBody = false
   private var swayAction: SCNAction?
+  private let springBones = CeliaSpringBones()
+  private let idleBones = CeliaIdleBones()
+  private var lastUpdateTime: TimeInterval = 0
 
   init(
     frame: CGRect,
@@ -47,11 +51,13 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
     messenger: FlutterBinaryMessenger
   ) {
     container = UIView(frame: frame)
-    container.backgroundColor = UIColor.white
+    // Soft warm gray so pale skin / white clothes stay readable.
+    let backdrop = UIColor(red: 0.45, green: 0.52, blue: 0.62, alpha: 1)
+    container.backgroundColor = backdrop
 
     scnView = SCNView(frame: container.bounds)
     scnView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-    scnView.backgroundColor = UIColor.white
+    scnView.backgroundColor = backdrop
     scnView.antialiasingMode = .multisampling4X
     scnView.allowsCameraControl = false
     scnView.autoenablesDefaultLighting = false
@@ -63,6 +69,8 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
     )
     super.init()
 
+    scnView.delegate = self
+    scnView.isPlaying = true
     channel.setMethodCallHandler { [weak self] call, result in
       self?.handle(call, result: result)
     }
@@ -90,7 +98,17 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
     case "setState":
       let args = call.arguments as? [String: Any]
       avatarState = args?["state"] as? String ?? "idle"
+      idleBones.setSpeaking(avatarState == "speaking")
       updateIdleSway()
+      result(nil)
+    case "setFraming":
+      let args = call.arguments as? [String: Any]
+      fullBody = args?["fullBody"] as? Bool ?? false
+      if let scene = scnView.scene, let root = scene.rootNode.childNodes.first(where: { $0.name != "celia_camera" && $0.light == nil && $0.camera == nil }) {
+        scene.rootNode.childNode(withName: "celia_camera", recursively: false)?.removeFromParentNode()
+        frameBust(root: root, in: scene)
+        scnView.pointOfView = scene.rootNode.childNode(withName: "celia_camera", recursively: false)
+      }
       result(nil)
     case "setMorphs":
       let args = call.arguments as? [String: Any]
@@ -98,12 +116,26 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
       applyMorphs(morphs)
       result(nil)
     case "dispose":
+      scnView.isPlaying = false
+      scnView.delegate = nil
       scnView.scene = nil
       faceNodes.removeAll()
       result(nil)
     default:
       result(FlutterMethodNotImplemented)
     }
+  }
+
+  func renderer(_ renderer: SCNSceneRenderer, updateAtTime time: TimeInterval) {
+    let dt: Float
+    if lastUpdateTime == 0 {
+      dt = 1 / 60
+    } else {
+      dt = Float(min(max(time - lastUpdateTime, 1 / 120), 1 / 20))
+    }
+    lastUpdateTime = time
+    idleBones.update(dt: dt)
+    springBones.update(dt: dt)
   }
 
   private func loadBundledModel() throws {
@@ -131,21 +163,29 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
 
     let scene = SCNScene()
     scene.rootNode.addChildNode(root)
-    scene.background.contents = UIColor.white
+    scene.background.contents = UIColor(red: 0.45, green: 0.52, blue: 0.62, alpha: 1)
 
-    // Soft fill so unlit textures still read in SceneKit's default pipeline.
+    // Key + fill for lit body/hair; face materials stay constant.
     let key = SCNNode()
     key.light = SCNLight()
     key.light?.type = .directional
-    key.light?.intensity = 900
+    key.light?.intensity = 1100
     key.light?.color = UIColor(red: 1, green: 0.98, blue: 0.95, alpha: 1)
     key.eulerAngles = SCNVector3(-0.9, -0.35, 0)
     scene.rootNode.addChildNode(key)
 
+    let fill = SCNNode()
+    fill.light = SCNLight()
+    fill.light?.type = .directional
+    fill.light?.intensity = 450
+    fill.light?.color = UIColor(red: 0.92, green: 0.95, blue: 1.0, alpha: 1)
+    fill.eulerAngles = SCNVector3(-0.3, 0.8, 0.1)
+    scene.rootNode.addChildNode(fill)
+
     let ambient = SCNNode()
     ambient.light = SCNLight()
     ambient.light?.type = .ambient
-    ambient.light?.intensity = 400
+    ambient.light?.intensity = 320
     ambient.light?.color = UIColor.white
     scene.rootNode.addChildNode(ambient)
 
@@ -166,6 +206,12 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
     } else {
       morphNames = []
     }
+
+    springBones.load(boneNodes: asset.boneNodesByName)
+    springBones.resetRestPose()
+    idleBones.load(asset: asset, boneNodesByIndex: asset.boneNodesByIndex)
+    idleBones.setSpeaking(avatarState == "speaking")
+    lastUpdateTime = 0
     updateIdleSway()
   }
 
@@ -174,7 +220,7 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
   private func frameBust(root: SCNNode, in scene: SCNScene) {
     let (minVec, maxVec) = root.boundingBox
     let height = max(maxVec.y - minVec.y, 0.001)
-    let visibleHeight = height * 0.48
+    let visibleHeight = height * (fullBody ? 1.04 : 0.48)
     let headY = maxVec.y - visibleHeight * 0.5
     let centerX = (minVec.x + maxVec.x) * 0.5
     let centerZ = (minVec.z + maxVec.z) * 0.5
@@ -197,9 +243,10 @@ final class CeliaAvatarPlatformView: NSObject, FlutterPlatformView {
     let shouldSway =
       avatarState == "idle" || avatarState == "listening" || avatarState == "thinking"
     guard shouldSway else { return }
-    let left = SCNAction.moveBy(x: 0.012, y: 0, z: 0, duration: 1.6)
+    // Reduced root sway — skeletal idle carries most of the life.
+    let left = SCNAction.moveBy(x: 0.005, y: 0, z: 0, duration: 1.8)
     left.timingMode = .easeInEaseOut
-    let right = SCNAction.moveBy(x: -0.012, y: 0, z: 0, duration: 1.6)
+    let right = SCNAction.moveBy(x: -0.005, y: 0, z: 0, duration: 1.8)
     right.timingMode = .easeInEaseOut
     root.runAction(SCNAction.repeatForever(SCNAction.sequence([left, right])), forKey: "idleSway")
   }

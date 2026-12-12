@@ -133,7 +133,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             const SizedBox(height: 24),
                             Center(
                               child: Text(
-                                l10n.authVersion('1.1.7'),
+                                l10n.authVersion('1.2.10'),
                                 style: const TextStyle(color: Colors.white38),
                               ),
                             ),

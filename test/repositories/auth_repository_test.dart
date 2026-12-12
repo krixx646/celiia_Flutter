@@ -18,11 +18,14 @@ class MockGoogleAuth extends Mock implements GoogleSignInAuthentication {}
 
 class MockPlatformInfo extends Mock implements PlatformInfo {}
 
+class FakeAuthProvider extends Fake implements AuthProvider {}
+
 void main() {
   setUpAll(() {
     registerFallbackValue(
       EmailAuthProvider.credential(email: 'e', password: 'p'),
     );
+    registerFallbackValue(FakeAuthProvider());
   });
 
   test('signIn wraps firebase errors', () async {
@@ -58,7 +61,8 @@ void main() {
     expect(() => repo.reloadUser(), throwsException);
   });
 
-  test('signInWithGoogle uses injected GoogleSignIn', () async {
+  test('signInWithGoogle uses native GoogleSignIn then Firebase credential',
+      () async {
     final auth = MockFirebaseAuth();
     final google = MockGoogleSignIn();
     final account = MockGoogleAccount();
@@ -66,10 +70,10 @@ void main() {
     final cred = MockUserCredential();
     final user = MockUser();
 
+    when(() => google.signOut()).thenAnswer((_) async {});
     when(() => google.authenticate()).thenAnswer((_) async => account);
     when(() => account.authentication).thenReturn(googleAuth);
     when(() => googleAuth.idToken).thenReturn('idtoken');
-
     when(() => auth.signInWithCredential(any())).thenAnswer((_) async => cred);
     when(() => cred.user).thenReturn(user);
 
@@ -82,5 +86,7 @@ void main() {
 
     final got = await repo.signInWithGoogle();
     expect(got, user);
+    verify(() => google.authenticate()).called(1);
+    verify(() => auth.signInWithCredential(any())).called(1);
   });
 }

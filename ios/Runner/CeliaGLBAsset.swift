@@ -1,18 +1,30 @@
 import Foundation
 import SceneKit
+import simd
 import UIKit
 
 /// Minimal glTF 2.0 / GLB reader for Celia's bundled avatar.
 ///
-/// Supports triangle meshes, base-color textures, and morph targets
-/// (enough for VRoid face lip-sync). Skips skins/animations — the mesh is
-/// already in bind pose, which is what we want for a standing bust.
+/// Supports triangle meshes, base-color textures, morph targets, and skins
+/// (enough for VRoid face lip-sync + procedural idle / spring bones).
 final class CeliaGLBAsset {
   private let json: [String: Any]
   private let bin: Data
 
   /// Morph target names as declared by the model, when it declares them.
   private(set) var morphTargetNames: [String] = []
+
+  /// Bone / joint nodes keyed by glTF node name (J_Bip_*, J_Sec_*).
+  private(set) var boneNodesByName: [String: SCNNode] = [:]
+
+  /// Bone nodes keyed by glTF node index (for animation channels).
+  private(set) var boneNodesByIndex: [Int: SCNNode] = [:]
+
+  /// Embedded Idle clip (standing + breathe), if present in the GLB.
+  private(set) var animations: [CeliaGltfAnimation] = []
+  var idleAnimation: CeliaGltfAnimation? {
+    animations.first { $0.name.lowercased() == "idle" } ?? animations.first
+  }
 
   /// Assembled byte by byte: a 4-byte chunk header sits at an arbitrary offset,
   /// and `load(as:)` traps on unaligned access.
@@ -67,40 +79,132 @@ final class CeliaGLBAsset {
 
     let meshes = json["meshes"] as? [[String: Any]] ?? []
     let materials = json["materials"] as? [[String: Any]] ?? []
-    let nodes = json["nodes"] as? [[String: Any]] ?? []
+    let nodeDefs = json["nodes"] as? [[String: Any]] ?? []
+    let skins = json["skins"] as? [[String: Any]] ?? []
     let scenes = json["scenes"] as? [[String: Any]] ?? []
     let sceneIndex = json["scene"] as? Int ?? 0
     let sceneNodes = (scenes.indices.contains(sceneIndex)
       ? scenes[sceneIndex]["nodes"] as? [Int]
-      : nil) ?? Array(nodes.indices)
+      : nil) ?? Array(nodeDefs.indices)
 
-    for nodeIndex in sceneNodes {
-      try addNode(
-        index: nodeIndex,
-        parent: root,
-        nodes: nodes,
-        meshes: meshes,
+    // Pass 1: empty nodes with local transforms (so skins can resolve bones).
+    var scnNodes: [SCNNode] = []
+    scnNodes.reserveCapacity(nodeDefs.count)
+    boneNodesByName = [:]
+    boneNodesByIndex = [:]
+    for (index, def) in nodeDefs.enumerated() {
+      let node = SCNNode()
+      node.name = def["name"] as? String
+      applyTransform(def, to: node)
+      scnNodes.append(node)
+      boneNodesByIndex[index] = node
+      if let name = node.name, !name.isEmpty {
+        boneNodesByName[name] = node
+      }
+    }
+
+    // Pass 2: hierarchy (each child has one parent in well-formed glTF).
+    var hasParent = Array(repeating: false, count: scnNodes.count)
+    for (index, def) in nodeDefs.enumerated() {
+      guard let children = def["children"] as? [Int] else { continue }
+      for childIndex in children where scnNodes.indices.contains(childIndex) {
+        scnNodes[index].addChildNode(scnNodes[childIndex])
+        hasParent[childIndex] = true
+      }
+    }
+
+    // Pass 3: scene roots.
+    for nodeIndex in sceneNodes where scnNodes.indices.contains(nodeIndex) {
+      if scnNodes[nodeIndex].parent == nil {
+        root.addChildNode(scnNodes[nodeIndex])
+      }
+    }
+    // Orphan nodes (should be rare) still need a parent.
+    for (index, node) in scnNodes.enumerated() where !hasParent[index] && node.parent == nil {
+      root.addChildNode(node)
+    }
+
+    // Pass 4: meshes + optional skins.
+    for (index, def) in nodeDefs.enumerated() {
+      guard let meshIndex = def["mesh"] as? Int, meshes.indices.contains(meshIndex) else {
+        continue
+      }
+      let skinIndex = def["skin"] as? Int
+      try attachMesh(
+        to: scnNodes[index],
+        meshDef: meshes[meshIndex],
         materials: materials,
-        preferredMorphNames: preferredMorphNames
+        preferredMorphNames: preferredMorphNames,
+        skinIndex: skinIndex,
+        skins: skins,
+        scnNodes: scnNodes
       )
     }
+
+    animations = (try? parseAnimations()) ?? []
     return root
   }
 
-  private func addNode(
-    index: Int,
-    parent: SCNNode,
-    nodes: [[String: Any]],
-    meshes: [[String: Any]],
-    materials: [[String: Any]],
-    preferredMorphNames: [String]
-  ) throws {
-    guard nodes.indices.contains(index) else { return }
-    let nodeDef = nodes[index]
-    let node = SCNNode()
-    node.name = nodeDef["name"] as? String
+  private func parseAnimations() throws -> [CeliaGltfAnimation] {
+    let animations = json["animations"] as? [[String: Any]] ?? []
+    return try animations.compactMap { animDef in
+      try parseOneAnimation(animDef)
+    }
+  }
 
-    if let matrix = nodeDef["matrix"] as? [Double], matrix.count == 16 {
+  private func parseOneAnimation(_ animDef: [String: Any]) throws -> CeliaGltfAnimation? {
+    let samplers = animDef["samplers"] as? [[String: Any]] ?? []
+    let channelDefs = animDef["channels"] as? [[String: Any]] ?? []
+    var channels: [CeliaGltfAnimation.Channel] = []
+    for channelDef in channelDefs {
+      guard
+        let samplerIndex = channelDef["sampler"] as? Int,
+        samplers.indices.contains(samplerIndex),
+        let target = channelDef["target"] as? [String: Any],
+        let nodeIndex = target["node"] as? Int,
+        (target["path"] as? String) == "rotation"
+      else { continue }
+      let sampler = samplers[samplerIndex]
+      guard
+        let input = sampler["input"] as? Int,
+        let output = sampler["output"] as? Int
+      else { continue }
+      let times = try floatScalarArray(accessorIndex: input)
+      let quats = try float4Array(accessorIndex: output)
+      guard times.count == quats.count, times.count >= 2 else { continue }
+      let rotations = quats.map {
+        simd_quatf(ix: $0.x, iy: $0.y, iz: $0.z, r: $0.w)
+      }
+      channels.append(
+        CeliaGltfAnimation.Channel(
+          nodeIndex: nodeIndex,
+          times: times,
+          rotations: rotations
+        )
+      )
+    }
+    guard !channels.isEmpty else { return nil }
+    return CeliaGltfAnimation(
+      name: animDef["name"] as? String ?? "Idle",
+      channels: channels
+    )
+  }
+
+  private func floatScalarArray(accessorIndex: Int) throws -> [Float] {
+    let (data, count, _) = try accessorBytes(accessorIndex: accessorIndex)
+    var values: [Float] = []
+    values.reserveCapacity(count)
+    data.withUnsafeBytes { raw in
+      let floats = raw.bindMemory(to: Float.self)
+      for i in 0..<count {
+        values.append(floats[i])
+      }
+    }
+    return values
+  }
+
+  private func applyTransform(_ def: [String: Any], to node: SCNNode) {
+    if let matrix = def["matrix"] as? [Double], matrix.count == 16 {
       node.transform = SCNMatrix4(
         m11: Float(matrix[0]), m12: Float(matrix[1]), m13: Float(matrix[2]),
         m14: Float(matrix[3]),
@@ -111,51 +215,61 @@ final class CeliaGLBAsset {
         m41: Float(matrix[12]), m42: Float(matrix[13]), m43: Float(matrix[14]),
         m44: Float(matrix[15])
       )
-    } else {
-      if let t = nodeDef["translation"] as? [Double], t.count == 3 {
-        node.position = SCNVector3(Float(t[0]), Float(t[1]), Float(t[2]))
+      return
+    }
+    if let t = def["translation"] as? [Double], t.count == 3 {
+      node.position = SCNVector3(Float(t[0]), Float(t[1]), Float(t[2]))
+    }
+    if let s = def["scale"] as? [Double], s.count == 3 {
+      node.scale = SCNVector3(Float(s[0]), Float(s[1]), Float(s[2]))
+    }
+    if let r = def["rotation"] as? [Double], r.count == 4 {
+      node.orientation = SCNVector4(
+        Float(r[0]), Float(r[1]), Float(r[2]), Float(r[3])
+      )
+    }
+  }
+
+  private func attachMesh(
+    to parent: SCNNode,
+    meshDef: [String: Any],
+    materials: [[String: Any]],
+    preferredMorphNames: [String],
+    skinIndex: Int?,
+    skins: [[String: Any]],
+    scnNodes: [SCNNode]
+  ) throws {
+    let primitives = meshDef["primitives"] as? [[String: Any]] ?? []
+    let targetNames =
+      (meshDef["extras"] as? [String: Any])?["targetNames"] as? [String]
+      ?? preferredMorphNames
+
+    var bones: [SCNNode] = []
+    var ibmValues: [NSValue] = []
+    if let skinIndex, skins.indices.contains(skinIndex) {
+      let skin = skins[skinIndex]
+      let jointIndices = skin["joints"] as? [Int] ?? []
+      bones = jointIndices.compactMap { scnNodes.indices.contains($0) ? scnNodes[$0] : nil }
+      if let ibmAccessor = skin["inverseBindMatrices"] as? Int {
+        let mats = try float16Array(accessorIndex: ibmAccessor)
+        ibmValues = mats.map { NSValue(scnMatrix4: $0) }
       }
-      if let s = nodeDef["scale"] as? [Double], s.count == 3 {
-        node.scale = SCNVector3(Float(s[0]), Float(s[1]), Float(s[2]))
-      }
-      if let r = nodeDef["rotation"] as? [Double], r.count == 4 {
-        node.orientation = SCNVector4(
-          Float(r[0]), Float(r[1]), Float(r[2]), Float(r[3])
-        )
+      if ibmValues.count != bones.count {
+        // Fall back to identity IBMs rather than crashing the viewer.
+        ibmValues = bones.map { _ in NSValue(scnMatrix4: SCNMatrix4Identity) }
       }
     }
 
-    if let meshIndex = nodeDef["mesh"] as? Int, meshes.indices.contains(meshIndex) {
-      let meshDef = meshes[meshIndex]
-      let primitives = meshDef["primitives"] as? [[String: Any]] ?? []
-      let targetNames =
-        (meshDef["extras"] as? [String: Any])?["targetNames"] as? [String]
-        ?? preferredMorphNames
-
-      for (primIndex, primitive) in primitives.enumerated() {
-        let child = try makePrimitiveNode(
-          primitive: primitive,
-          materials: materials,
-          targetNames: targetNames,
-          name: "\(node.name ?? "mesh")_\(primIndex)"
-        )
-        node.addChildNode(child)
-      }
-    }
-
-    parent.addChildNode(node)
-
-    if let children = nodeDef["children"] as? [Int] {
-      for childIndex in children {
-        try addNode(
-          index: childIndex,
-          parent: node,
-          nodes: nodes,
-          meshes: meshes,
-          materials: materials,
-          preferredMorphNames: preferredMorphNames
-        )
-      }
+    for (primIndex, primitive) in primitives.enumerated() {
+      let child = try makePrimitiveNode(
+        primitive: primitive,
+        materials: materials,
+        targetNames: targetNames,
+        name: "\(parent.name ?? "mesh")_\(primIndex)",
+        bones: bones,
+        ibmValues: ibmValues
+      )
+      parent.addChildNode(child)
     }
   }
 
@@ -163,7 +277,9 @@ final class CeliaGLBAsset {
     primitive: [String: Any],
     materials: [[String: Any]],
     targetNames: [String],
-    name: String
+    name: String,
+    bones: [SCNNode],
+    ibmValues: [NSValue]
   ) throws -> SCNNode {
     let attributes = primitive["attributes"] as? [String: Any] ?? [:]
     guard let positionAccessor = attributes["POSITION"] as? Int else {
@@ -182,8 +298,6 @@ final class CeliaGLBAsset {
     if let uvAccessor = attributes["TEXCOORD_0"] as? Int {
       uvs = try float2Array(accessorIndex: uvAccessor)
     }
-    // SceneKit requires every source to describe the same vertices; a partial
-    // UV set would render garbage, so drop it rather than mismatch.
     if uvs.count != positions.count {
       uvs = []
     }
@@ -195,10 +309,6 @@ final class CeliaGLBAsset {
       indices = (0..<UInt32(positions.count)).map { $0 }
     }
 
-    // The UV source and index element are identical for the base mesh and all
-    // of its morph targets, so build them once and share the objects. With 57
-    // VRoid blendshapes per face primitive, rebuilding them per target costs
-    // tens of megabytes and a visible hitch when the chat screen opens.
     let normalSource = vectorSource(normals, semantic: .normal)
     let uvSource = uvs.isEmpty ? nil : texcoordSource(uvs)
     let element = indexElement(indices)
@@ -216,13 +326,30 @@ final class CeliaGLBAsset {
       baseGeometry.materials = [try makeMaterial(materials[materialIndex])]
     } else {
       let mat = SCNMaterial()
-      mat.lightingModel = .constant
+      mat.lightingModel = .lambert
       mat.diffuse.contents = UIColor.white
       baseGeometry.materials = [mat]
     }
 
     let node = SCNNode(geometry: baseGeometry)
     node.name = name
+
+    if !bones.isEmpty,
+      let jointsAccessor = attributes["JOINTS_0"] as? Int,
+      let weightsAccessor = attributes["WEIGHTS_0"] as? Int
+    {
+      let boneIndices = try boneIndexSource(accessorIndex: jointsAccessor)
+      let boneWeights = try boneWeightSource(accessorIndex: weightsAccessor)
+      node.skinner = SCNSkinner(
+        baseGeometry: baseGeometry,
+        bones: bones,
+        boneInverseBindTransforms: ibmValues,
+        boneWeights: boneWeights,
+        boneIndices: boneIndices
+      )
+      // Keep a reference geometry so morphers still have a base mesh.
+      node.geometry = baseGeometry
+    }
 
     let targets = primitive["targets"] as? [[String: Any]] ?? []
     if !targets.isEmpty {
@@ -258,6 +385,7 @@ final class CeliaGLBAsset {
       if !morphGeometries.isEmpty {
         let morpher = SCNMorpher()
         morpher.targets = morphGeometries
+        morpher.unifiesNormals = true
         node.morpher = morpher
         if morphTargetNames.isEmpty, targetNames.count >= morphGeometries.count {
           morphTargetNames = Array(targetNames.prefix(morphGeometries.count))
@@ -325,6 +453,70 @@ final class CeliaGLBAsset {
     )
   }
 
+  private func boneWeightSource(accessorIndex: Int) throws -> SCNGeometrySource {
+    let weights = try float4Array(accessorIndex: accessorIndex)
+    var data = Data(count: weights.count * MemoryLayout<SIMD4<Float>>.stride)
+    data.withUnsafeMutableBytes { raw in
+      let ptr = raw.bindMemory(to: SIMD4<Float>.self)
+      for i in weights.indices {
+        ptr[i] = weights[i]
+      }
+    }
+    return SCNGeometrySource(
+      data: data,
+      semantic: SCNGeometrySource.Semantic(rawValue: "boneWeights"),
+      vectorCount: weights.count,
+      usesFloatComponents: true,
+      componentsPerVector: 4,
+      bytesPerComponent: MemoryLayout<Float>.size,
+      dataOffset: 0,
+      dataStride: MemoryLayout<SIMD4<Float>>.stride
+    )
+  }
+
+  private func boneIndexSource(accessorIndex: Int) throws -> SCNGeometrySource {
+    let accessors = json["accessors"] as? [[String: Any]] ?? []
+    guard accessors.indices.contains(accessorIndex) else {
+      throw CeliaGLBError.invalidFile("Bad JOINTS accessor \(accessorIndex)")
+    }
+    let accessor = accessors[accessorIndex]
+    let count = accessor["count"] as? Int ?? 0
+    let componentType = accessor["componentType"] as? Int ?? 5123
+    let (rawData, _, _) = try accessorBytes(accessorIndex: accessorIndex)
+
+    // SceneKit wants integer bone indices with 4 components per vertex.
+    var data = Data(count: count * 4 * MemoryLayout<UInt16>.size)
+    data.withUnsafeMutableBytes { destRaw in
+      let dest = destRaw.bindMemory(to: UInt16.self)
+      rawData.withUnsafeBytes { srcRaw in
+        switch componentType {
+        case 5121: // UNSIGNED_BYTE
+          let src = srcRaw.bindMemory(to: UInt8.self)
+          for i in 0..<(count * 4) {
+            dest[i] = UInt16(src[i])
+          }
+        case 5123: // UNSIGNED_SHORT
+          let src = srcRaw.bindMemory(to: UInt16.self)
+          for i in 0..<(count * 4) {
+            dest[i] = UInt16(littleEndian: src[i])
+          }
+        default:
+          break
+        }
+      }
+    }
+    return SCNGeometrySource(
+      data: data,
+      semantic: SCNGeometrySource.Semantic(rawValue: "boneIndices"),
+      vectorCount: count,
+      usesFloatComponents: false,
+      componentsPerVector: 4,
+      bytesPerComponent: MemoryLayout<UInt16>.size,
+      dataOffset: 0,
+      dataStride: MemoryLayout<UInt16>.size * 4
+    )
+  }
+
   private func indexElement(_ indices: [UInt32]) -> SCNGeometryElement {
     var data = Data(count: indices.count * MemoryLayout<UInt32>.size)
     data.withUnsafeMutableBytes { raw in
@@ -343,7 +535,7 @@ final class CeliaGLBAsset {
 
   private func makeMaterial(_ def: [String: Any]) throws -> SCNMaterial {
     let mat = SCNMaterial()
-    // Celia's GLB uses KHR_materials_unlit — constant lighting matches Filament.
+    // VRoid albedo is authored for unlit — lit models go black without IBL.
     mat.lightingModel = .constant
     mat.isDoubleSided = def["doubleSided"] as? Bool ?? false
 
@@ -414,6 +606,44 @@ final class CeliaGLBAsset {
     return values
   }
 
+  private func float4Array(accessorIndex: Int) throws -> [SIMD4<Float>] {
+    let (data, count, _) = try accessorBytes(accessorIndex: accessorIndex)
+    var values: [SIMD4<Float>] = []
+    values.reserveCapacity(count)
+    data.withUnsafeBytes { raw in
+      let floats = raw.bindMemory(to: Float.self)
+      for i in 0..<count {
+        let base = i * 4
+        values.append(
+          SIMD4(floats[base], floats[base + 1], floats[base + 2], floats[base + 3])
+        )
+      }
+    }
+    return values
+  }
+
+  private func float16Array(accessorIndex: Int) throws -> [SCNMatrix4] {
+    let (data, count, _) = try accessorBytes(accessorIndex: accessorIndex)
+    var values: [SCNMatrix4] = []
+    values.reserveCapacity(count)
+    data.withUnsafeBytes { raw in
+      let floats = raw.bindMemory(to: Float.self)
+      for i in 0..<count {
+        let b = i * 16
+        // glTF MAT4 is column-major; SCNMatrix4 fields are also column-major.
+        values.append(
+          SCNMatrix4(
+            m11: floats[b + 0], m12: floats[b + 1], m13: floats[b + 2], m14: floats[b + 3],
+            m21: floats[b + 4], m22: floats[b + 5], m23: floats[b + 6], m24: floats[b + 7],
+            m31: floats[b + 8], m32: floats[b + 9], m33: floats[b + 10], m34: floats[b + 11],
+            m41: floats[b + 12], m42: floats[b + 13], m43: floats[b + 14], m44: floats[b + 15]
+          )
+        )
+      }
+    }
+    return values
+  }
+
   private func indexArray(accessorIndex: Int) throws -> [UInt32] {
     let accessors = json["accessors"] as? [[String: Any]] ?? []
     guard accessors.indices.contains(accessorIndex) else {
@@ -458,8 +688,6 @@ final class CeliaGLBAsset {
     guard let bufferViewIndex = accessor["bufferView"] as? Int else {
       throw CeliaGLBError.invalidFile("Accessor missing bufferView")
     }
-    // This reader assumes tightly packed accessors. Fail loudly on interleaved
-    // data rather than reading neighbouring attributes as vertex positions.
     let tightStride = comps * bytesPerComponent
     if let stride = bufferViewStride(bufferViewIndex: bufferViewIndex),
       stride != tightStride
@@ -514,6 +742,17 @@ final class CeliaGLBAsset {
     default: return 4
     }
   }
+}
+
+struct CeliaGltfAnimation {
+  struct Channel {
+    let nodeIndex: Int
+    let times: [Float]
+    let rotations: [simd_quatf]
+  }
+
+  let name: String
+  let channels: [Channel]
 }
 
 enum CeliaGLBError: LocalizedError {

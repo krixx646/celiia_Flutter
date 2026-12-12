@@ -14,6 +14,9 @@
 		A7C1A0010000000000000001 /* CeliaAvatarPlatformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000002 /* CeliaAvatarPlatformView.swift */; };
 		A7C1A0010000000000000003 /* CeliaGLBAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000004 /* CeliaGLBAsset.swift */; };
 		A7C1A0010000000000000005 /* Celia_filament.glb in Resources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000006 /* Celia_filament.glb */; };
+		A7C1A0010000000000000010 /* CeliaSpringBones.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000011 /* CeliaSpringBones.swift */; };
+		A7C1A0010000000000000012 /* CeliaIdleBones.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000013 /* CeliaIdleBones.swift */; };
+		A7C1A0010000000000000014 /* celia_spring_bones.json in Resources */ = {isa = PBXBuildFile; fileRef = A7C1A0010000000000000015 /* celia_spring_bones.json */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -54,6 +57,9 @@
 		A7C1A0010000000000000002 /* CeliaAvatarPlatformView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CeliaAvatarPlatformView.swift; sourceTree = "<group>"; };
 		A7C1A0010000000000000004 /* CeliaGLBAsset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CeliaGLBAsset.swift; sourceTree = "<group>"; };
 		A7C1A0010000000000000006 /* Celia_filament.glb */ = {isa = PBXFileReference; lastKnownFileType = file; path = Celia_filament.glb; sourceTree = "<group>"; };
+		A7C1A0010000000000000011 /* CeliaSpringBones.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CeliaSpringBones.swift; sourceTree = "<group>"; };
+		A7C1A0010000000000000013 /* CeliaIdleBones.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CeliaIdleBones.swift; sourceTree = "<group>"; };
+		A7C1A0010000000000000015 /* celia_spring_bones.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = celia_spring_bones.json; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
@@ -126,7 +132,10 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				A7C1A0010000000000000002 /* CeliaAvatarPlatformView.swift */,
 				A7C1A0010000000000000004 /* CeliaGLBAsset.swift */,
+				A7C1A0010000000000000011 /* CeliaSpringBones.swift */,
+				A7C1A0010000000000000013 /* CeliaIdleBones.swift */,
 				A7C1A0010000000000000006 /* Celia_filament.glb */,
+				A7C1A0010000000000000015 /* celia_spring_bones.json */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				A1B2C3D41D00000100000001 /* GoogleService-Info.plist */,
 			);
@@ -235,6 +244,7 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				A1B2C3D41D00000200000001 /* GoogleService-Info.plist in Resources */,
 				A7C1A0010000000000000005 /* Celia_filament.glb in Resources */,
+				A7C1A0010000000000000014 /* celia_spring_bones.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -290,6 +300,8 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				A7C1A0010000000000000001 /* CeliaAvatarPlatformView.swift in Sources */,
 				A7C1A0010000000000000003 /* CeliaGLBAsset.swift in Sources */,
+				A7C1A0010000000000000010 /* CeliaSpringBones.swift in Sources */,
+				A7C1A0010000000000000012 /* CeliaIdleBones.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

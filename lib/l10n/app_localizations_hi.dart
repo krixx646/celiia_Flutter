@@ -57,23 +57,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errorCanceled => 'कार्रवाई रद्द कर दी गई।';
 
   @override
-  String get errorTooManyRequests =>
-      'बहुत अधिक प्रयास किए गए। कृपया एक मिनट प्रतीक्षा करें और फिर कोशिश करें।';
+  String get errorTooManyRequests => 'बहुत अधिक प्रयास किए गए। कृपया एक मिनट प्रतीक्षा करें और फिर कोशिश करें।';
 
   @override
-  String get errorNetwork =>
-      'कृपया अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+  String get errorNetwork => 'कृपया अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
 
   @override
   String get errorBadCredentials => 'ईमेल या पासवर्ड गलत है।';
 
   @override
-  String get errorEmailInUse =>
-      'यह ईमेल पहले से उपयोग में है। इसके बजाय लॉग इन करने की कोशिश करें।';
+  String get errorEmailInUse => 'यह ईमेल पहले से उपयोग में है। इसके बजाय लॉग इन करने की कोशिश करें।';
 
   @override
-  String get errorWeakPassword =>
-      'ज़्यादा मज़बूत पासवर्ड इस्तेमाल करें और फिर कोशिश करें।';
+  String get errorWeakPassword => 'ज़्यादा मज़बूत पासवर्ड इस्तेमाल करें और फिर कोशिश करें।';
 
   @override
   String get errorInvalidEmail => 'कृपया मान्य ईमेल पता दर्ज करें।';
@@ -85,78 +81,64 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errorNotSignedIn => 'कृपया साइन इन करें और फिर कोशिश करें।';
 
   @override
-  String get errorDeleteAccount =>
-      'हम आपका खाता नहीं हटा सके। कृपया फिर से कोशिश करें।';
+  String get errorDeleteAccount => 'हम आपका खाता नहीं हटा सके। कृपया फिर से कोशिश करें।';
 
   @override
   String get errorNoConversation => 'जारी रखने के लिए नई चैट शुरू करें।';
 
   @override
-  String get errorNoPlayableVideos =>
-      'इस रूटीन के लिए अभी कोई चलने योग्य वीडियो उपलब्ध नहीं है।';
+  String get errorNoPlayableVideos => 'इस रूटीन के लिए अभी कोई चलने योग्य वीडियो उपलब्ध नहीं है।';
 
   @override
-  String get errorLoadRoutines =>
-      'अभी रूटीन लोड नहीं हो सकीं। कृपया फिर कोशिश करें।';
+  String get errorLoadRoutines => 'अभी रूटीन लोड नहीं हो सकीं। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorLoadSavedRoutines =>
-      'अभी सेव की गई रूटीन लोड नहीं हो सकीं। कृपया फिर कोशिश करें।';
+  String get errorLoadSavedRoutines => 'अभी सेव की गई रूटीन लोड नहीं हो सकीं। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorGenerateRoutine =>
-      'अभी रूटीन बनाई नहीं जा सकी। कृपया फिर कोशिश करें।';
+  String get errorGenerateRoutine => 'अभी रूटीन बनाई नहीं जा सकी। कृपया फिर कोशिश करें।';
 
   @override
   String get errorLoadChats => 'अभी सेव की गई चैट लोड नहीं हो सकीं।';
 
   @override
-  String get errorCeliaUnavailable =>
-      'Celia अभी उपलब्ध नहीं है। कृपया फिर कोशिश करें।';
+  String get errorCeliaUnavailable => 'Celia अभी उपलब्ध नहीं है। कृपया फिर कोशिश करें।';
 
   @override
   String get errorOpenConversation => 'यह बातचीत खोली नहीं जा सकी।';
 
   @override
-  String get errorDeleteConversation =>
-      'यह बातचीत हटाई नहीं जा सकी। कृपया फिर कोशिश करें।';
+  String get errorDeleteConversation => 'यह बातचीत हटाई नहीं जा सकी। कृपया फिर कोशिश करें।';
 
   @override
   String get errorSignIn => 'साइन इन नहीं हो सका। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorCreateAccount =>
-      'आपका खाता नहीं बनाया जा सका। कृपया फिर कोशिश करें।';
+  String get errorCreateAccount => 'आपका खाता नहीं बनाया जा सका। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorSendResetEmail =>
-      'पासवर्ड रीसेट ईमेल नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
+  String get errorSendResetEmail => 'पासवर्ड रीसेट ईमेल नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorSendVerificationEmail =>
-      'सत्यापन ईमेल नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
+  String get errorSendVerificationEmail => 'सत्यापन ईमेल नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorGoogleSignIn =>
-      'Google से साइन इन विफल रहा। कृपया फिर कोशिश करें।';
+  String get errorGoogleSignIn => 'Google से साइन इन विफल रहा। कृपया फिर कोशिश करें।';
 
   @override
-  String get errorAppleSignIn =>
-      'Apple से साइन इन विफल रहा। कृपया फिर कोशिश करें।';
+  String get errorAppleSignIn => 'Apple से साइन इन विफल रहा। कृपया फिर कोशिश करें।';
 
   @override
   String get errorRefreshNutrition => 'पोषण डेटा रीफ़्रेश नहीं किया जा सका।';
 
   @override
-  String get errorLoadNutritionProfile =>
-      'आपकी पोषण प्रोफ़ाइल लोड नहीं की जा सकी।';
+  String get errorLoadNutritionProfile => 'आपकी पोषण प्रोफ़ाइल लोड नहीं की जा सकी।';
 
   @override
   String get startupErrorTitle => 'ऐप शुरू नहीं हो सका';
 
   @override
-  String get startupErrorBody =>
-      'कृपया ऐप बंद करके फिर खोलें। अगर समस्या बनी रहती है, तो सहायता टीम से संपर्क करें।';
+  String get startupErrorBody => 'कृपया ऐप बंद करके फिर खोलें। अगर समस्या बनी रहती है, तो सहायता टीम से संपर्क करें।';
 
   @override
   String get authTagline => 'आपका फिटनेस साथी';
@@ -243,8 +225,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get forgotPasswordTitle => 'पासवर्ड भूल गए?';
 
   @override
-  String get forgotPasswordBody =>
-      'पासवर्ड रीसेट लिंक पाने के लिए अपना ईमेल दर्ज करें।';
+  String get forgotPasswordBody => 'पासवर्ड रीसेट लिंक पाने के लिए अपना ईमेल दर्ज करें।';
 
   @override
   String get forgotPasswordEmptyEmail => 'कृपया ईमेल दर्ज करें';
@@ -262,12 +243,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nameSetupTitle => 'Celia आपको किस नाम से बुलाए?';
 
   @override
-  String get nameSetupBody =>
-      'कोचिंग को व्यक्तिगत बनाने के लिए हम पूरे ऐप में आपके नाम का उपयोग करते हैं।';
+  String get nameSetupBody => 'कोचिंग को व्यक्तिगत बनाने के लिए हम पूरे ऐप में आपके नाम का उपयोग करते हैं।';
 
   @override
-  String get nameSetupSaveFailed =>
-      'आपका नाम सेव नहीं हो सका। कृपया फिर से कोशिश करें।';
+  String get nameSetupSaveFailed => 'आपका नाम सेव नहीं हो सका। कृपया फिर से कोशिश करें।';
 
   @override
   String get homeGoodMorning => 'सुप्रभात,';
@@ -288,8 +267,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeUpNext => 'आगे';
 
   @override
-  String get homeNoUpcoming =>
-      'अभी कोई आगामी रूटीन नहीं है।\nएक बनाएं या लाइब्रेरी देखें।';
+  String get homeNoUpcoming => 'अभी कोई आगामी रूटीन नहीं है।\nएक बनाएं या लाइब्रेरी देखें।';
 
   @override
   String get homeChatWithCelia => 'Celia से चैट करें';
@@ -319,8 +297,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatTitle => 'कोच Celia';
 
   @override
-  String get chatEmptyPrompt =>
-      'आज फिट होने के लिए\nमैं आपकी कैसे मदद कर सकती हूं?';
+  String get chatEmptyPrompt => 'आज फिट होने के लिए\nमैं आपकी कैसे मदद कर सकती हूं?';
 
   @override
   String get chatYourChats => 'आपकी चैट';
@@ -341,8 +318,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatScanAMeal => 'मील स्कैन करें';
 
   @override
-  String get chatInputHint =>
-      'अपनी ट्रेनिंग के बारे में Celia से कुछ भी पूछें...';
+  String get chatInputHint => 'अपनी ट्रेनिंग के बारे में Celia से कुछ भी पूछें...';
 
   @override
   String get chatMicTooltip => 'बोलने के लिए दबाए रखें';
@@ -351,14 +327,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatListening => 'सुन रही है…';
 
   @override
-  String get chatMicDenied =>
-      'सीलिया से बात करने के लिए माइक्रोफ़ोन की अनुमति चाहिए।';
+  String get chatMicDenied => 'सीलिया से बात करने के लिए माइक्रोफ़ोन की अनुमति चाहिए।';
 
   @override
   String get chatSpeechUnavailable => 'इस डिवाइस पर वाक् पहचान उपलब्ध नहीं है।';
 
   @override
+  String get chatVoiceEmpty => 'Couldn\'t catch that. Hold the mic a bit longer and speak clearly.';
+
+  @override
+  String get chatVoiceFailed => 'Voice failed. Check your connection and try again.';
+
+  @override
   String get avatarModeReady => 'तैयार';
+
+  @override
+  String get avatarModeGreeting => 'हाय! मैं सीलिया हूँ। वर्कआउट करने, खाना लॉग करने या अपना दिन प्लान करने के लिए तैयार हैं?';
 
   @override
   String get avatarModeThinking => 'सोच रही है…';
@@ -376,8 +360,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get avatarModeConfirmTitle => 'सीलिया से पुष्टि करें?';
 
   @override
-  String get avatarModeConfirmBody =>
-      'सीलिया कुछ सेव करना चाहती है। अनुमति दें?';
+  String get avatarModeConfirmBody => 'सीलिया कुछ सेव करना चाहती है। अनुमति दें?';
 
   @override
   String get avatarModeConfirmYes => 'अनुमति दें';
@@ -400,8 +383,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatEmptySubtitle =>
-      'अपनी ट्रेनिंग, खाने या प्रगति के बारे में पूछें।';
+  String get chatEmptySubtitle => 'अपनी ट्रेनिंग, खाने या प्रगति के बारे में पूछें।';
 
   @override
   String chatLoggedToday(int calories) {
@@ -439,8 +421,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatRoutineAlreadySaved =>
-      'आपकी लाइब्रेरी में पहले से है — खोलने के लिए टैप करें';
+  String get chatRoutineAlreadySaved => 'आपकी लाइब्रेरी में पहले से है — खोलने के लिए टैप करें';
 
   @override
   String get chatRoutineTapToOpen => 'खोलने के लिए टैप करें';
@@ -469,12 +450,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get activityCheckingProgress => 'आपकी प्रगति देखी जा रही है';
 
   @override
-  String get activityCheckingNutrition =>
-      'आज आपने क्या खाया, यह देखा जा रहा है';
+  String get activityCheckingNutrition => 'आज आपने क्या खाया, यह देखा जा रहा है';
 
   @override
-  String get activityReviewingMeals =>
-      'आपके हाल के भोजन की समीक्षा की जा रही है';
+  String get activityReviewingMeals => 'आपके हाल के भोजन की समीक्षा की जा रही है';
 
   @override
   String get activityLookingAtRoutines => 'आपकी रूटीन देखी जा रही हैं';
@@ -483,8 +462,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get activityReadingRoutine => 'उस रूटीन को पढ़ा जा रहा है';
 
   @override
-  String get activitySearchingLibrary =>
-      'एक्सरसाइज़ लाइब्रेरी में खोजा जा रहा है';
+  String get activitySearchingLibrary => 'एक्सरसाइज़ लाइब्रेरी में खोजा जा रहा है';
 
   @override
   String get activityBuildingRoutine => 'आपकी रूटीन बनाई जा रही है';
@@ -542,8 +520,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get libraryEmpty => 'अभी कोई रूटीन नहीं है';
 
   @override
-  String get libraryEmptyBody =>
-      'एडमिन डैशबोर्ड में रूटीन बनाएँ और प्रकाशित करें।';
+  String get libraryEmptyBody => 'एडमिन डैशबोर्ड में रूटीन बनाएँ और प्रकाशित करें।';
 
   @override
   String get libraryLoadFailed => 'रूटीन लोड नहीं हो सकीं';
@@ -555,16 +532,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get routineNoSteps => 'कोई स्टेप उपलब्ध नहीं है';
 
   @override
-  String get routineNoVideoForStep =>
-      'इस स्टेप के लिए कोई वीडियो उपलब्ध नहीं है';
+  String get routineNoVideoForStep => 'इस स्टेप के लिए कोई वीडियो उपलब्ध नहीं है';
 
   @override
-  String get routineVideoProcessing =>
-      'वीडियो अभी प्रोसेस हो रहा है। कृपया बाद में फिर कोशिश करें।';
+  String get routineVideoProcessing => 'वीडियो अभी प्रोसेस हो रहा है। कृपया बाद में फिर कोशिश करें।';
 
   @override
-  String get routineMissingPlaybackUrl =>
-      'इस वीडियो का प्लेबैक URL मौजूद नहीं है';
+  String get routineMissingPlaybackUrl => 'इस वीडियो का प्लेबैक URL मौजूद नहीं है';
 
   @override
   String get routinePreviewBanner => 'प्रीव्यू — पूरा वीडियो जल्द आ रहा है';
@@ -693,8 +667,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get generateSheetPrompt => 'आप किस तरह की वर्कआउट चाहते हैं?';
 
   @override
-  String get generateSheetHint =>
-      'जैसे, \"जागने के लिए सुबह की एक त्वरित स्ट्रेचिंग\" या \"शुरुआती लोगों के लिए पूरे शरीर की स्ट्रेंथ ट्रेनिंग\"';
+  String get generateSheetHint => 'जैसे, \"जागने के लिए सुबह की एक त्वरित स्ट्रेचिंग\" या \"शुरुआती लोगों के लिए पूरे शरीर की स्ट्रेंथ ट्रेनिंग\"';
 
   @override
   String get generateSheetDuration => 'अवधि';
@@ -717,8 +690,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get generateSheetSubmit => 'रूटीन बनाएं';
 
   @override
-  String get generateSheetDescribeFirst =>
-      'कृपया अपनी इच्छित वर्कआउट का वर्णन करें';
+  String get generateSheetDescribeFirst => 'कृपया अपनी इच्छित वर्कआउट का वर्णन करें';
 
   @override
   String generateSheetAlreadyExists(String title) {
@@ -737,12 +709,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get guidedNoExercises => 'इस रूटीन में अभी कोई एक्सरसाइज़ नहीं है।';
 
   @override
-  String get guidedStartFailed =>
-      'अभी यह वर्कआउट शुरू नहीं हो सका। कृपया फिर कोशिश करें।';
+  String get guidedStartFailed => 'अभी यह वर्कआउट शुरू नहीं हो सका। कृपया फिर कोशिश करें।';
 
   @override
-  String get guidedSaveFailed =>
-      'यह वर्कआउट सहेजा नहीं जा सका। अपनी स्ट्रीक अपडेट करने के लिए पुनः प्रयास करें।';
+  String get guidedSaveFailed => 'यह वर्कआउट सहेजा नहीं जा सका। अपनी स्ट्रीक अपडेट करने के लिए पुनः प्रयास करें।';
 
   @override
   String guidedOfReps(int count) {
@@ -800,12 +770,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get playerNoVideosInRoutine =>
-      'इस रूटीन में चलाने योग्य कोई वीडियो नहीं मिला।';
+  String get playerNoVideosInRoutine => 'इस रूटीन में चलाने योग्य कोई वीडियो नहीं मिला।';
 
   @override
-  String get playerLoadRoutineFailed =>
-      'अभी यह रूटीन लोड नहीं हो सकी। कृपया फिर कोशिश करें।';
+  String get playerLoadRoutineFailed => 'अभी यह रूटीन लोड नहीं हो सकी। कृपया फिर कोशिश करें।';
 
   @override
   String playerStepLoadFailedSkipping(String title) {
@@ -818,8 +786,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get playerSaveCompletionFailed =>
-      'पूरा होने की जानकारी सहेजी नहीं जा सकी। अपनी स्ट्रीक अपडेट करने के लिए पुनः प्रयास करें।';
+  String get playerSaveCompletionFailed => 'पूरा होने की जानकारी सहेजी नहीं जा सकी। अपनी स्ट्रीक अपडेट करने के लिए पुनः प्रयास करें।';
 
   @override
   String playerStepPreviewSubtitle(String duration) {
@@ -827,12 +794,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get playerNoVideosReady =>
-      'इस रूटीन में अभी चलाने के लिए कोई वीडियो तैयार नहीं है।';
+  String get playerNoVideosReady => 'इस रूटीन में अभी चलाने के लिए कोई वीडियो तैयार नहीं है।';
 
   @override
-  String get playerPlaybackFailed =>
-      'अभी यह वीडियो चल नहीं सका। कृपया फिर कोशिश करें।';
+  String get playerPlaybackFailed => 'अभी यह वीडियो चल नहीं सका। कृपया फिर कोशिश करें।';
 
   @override
   String get libraryTabCurated => 'चयनित';
@@ -847,12 +812,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get clubSheetTitle => 'Join The Fit Club';
 
   @override
-  String get clubSheetBody =>
-      'The club has its own app, where members meet and follow the community.';
+  String get clubSheetBody => 'The club has its own app, where members meet and follow the community.';
 
   @override
-  String get clubSheetNote =>
-      'This is an early version and will be replaced by the full club app soon. It opens in your browser.';
+  String get clubSheetNote => 'This is an early version and will be replaced by the full club app soon. It opens in your browser.';
 
   @override
   String get clubOpenButton => 'Open the club';
@@ -864,15 +827,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get updateAvailableTitle => 'Update available';
 
   @override
-  String get updateAvailableBody =>
-      'A newer version of Celia is ready. Update to get the latest improvements.';
+  String get updateAvailableBody => 'A newer version of Celia is ready. Update to get the latest improvements.';
 
   @override
   String get updateRequiredTitle => 'Update required';
 
   @override
-  String get updateRequiredBody =>
-      'This version of Celia is no longer supported. Please update to continue.';
+  String get updateRequiredBody => 'This version of Celia is no longer supported. Please update to continue.';
 
   @override
   String get updateNow => 'Update';
@@ -881,15 +842,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get updateLater => 'Later';
 
   @override
-  String get updateOpenFailed =>
-      'Could not start the update. Please try again.';
+  String get updateOpenFailed => 'Could not start the update. Please try again.';
 
   @override
   String get libraryTabHowTo => 'How to';
 
   @override
-  String get libraryHowToIntro =>
-      'Type an exercise, or a series like \"dumbbell chest and triceps\", to see how to do it properly with full demonstrations.';
+  String get libraryHowToIntro => 'Type an exercise, or a series like \"dumbbell chest and triceps\", to see how to do it properly with full demonstrations.';
 
   @override
   String get libraryHowToSearchHint => 'e.g. dumbbell row, or back and biceps';
@@ -917,8 +876,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get howToUpNextBadge => 'Up next';
 
   @override
-  String get howToChooseNextHint =>
-      'Tap an exercise to choose what plays next.';
+  String get howToChooseNextHint => 'Tap an exercise to choose what plays next.';
 
   @override
   String get howToSeriesDone => 'Series complete';
@@ -1040,8 +998,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nutritionSetGoalsTitle => 'अपने दैनिक पोषण लक्ष्य तय करें';
 
   @override
-  String get nutritionSetGoalsBody =>
-      'अपना वज़न, लंबाई, उम्र और लिंग जोड़ें, ताकि Celia हर दिन आपके लिए आवश्यक कैलोरी और पोषक तत्वों की गणना कर सके।';
+  String get nutritionSetGoalsBody => 'अपना वज़न, लंबाई, उम्र और लिंग जोड़ें, ताकि Celia हर दिन आपके लिए आवश्यक कैलोरी और पोषक तत्वों की गणना कर सके।';
 
   @override
   String get nutritionSetUpGoals => 'लक्ष्य तय करें';
@@ -1161,48 +1118,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scannerButtonLogMeal => 'भोजन दर्ज करें';
 
   @override
-  String get scannerNoClearFood =>
-      'अभी कोई स्पष्ट भोजन नहीं मिला। बेहतर रोशनी में कोशिश करें या पास जाएँ।';
+  String get scannerNoClearFood => 'अभी कोई स्पष्ट भोजन नहीं मिला। बेहतर रोशनी में कोशिश करें या पास जाएँ।';
 
   @override
-  String get scannerReviewLowConfidence =>
-      'कम विश्वास — लॉग करने से पहले आइटम और मात्रा जाँचें।';
+  String get scannerReviewLowConfidence => 'कम विश्वास — लॉग करने से पहले आइटम और मात्रा जाँचें।';
 
   @override
-  String get scannerErrorCameraPermission =>
-      'भोजन स्कैन करने के लिए कैमरा अनुमति आवश्यक है।';
+  String get scannerErrorCameraPermission => 'भोजन स्कैन करने के लिए कैमरा अनुमति आवश्यक है।';
 
   @override
-  String get scannerErrorBackendMissing =>
-      'कैलोरी स्कैनर का बैकएंड अभी कॉन्फ़िगर नहीं है।';
+  String get scannerErrorBackendMissing => 'कैलोरी स्कैनर का बैकएंड अभी कॉन्फ़िगर नहीं है।';
 
   @override
-  String get scannerErrorApiKeyInvalid =>
-      'कैलोरी स्कैनिंग के लिए OpenAI API कुंजी अमान्य है। इसे बैकएंड एनवायरनमेंट में बदलें, फिर से डिप्लॉय करें और दोबारा कोशिश करें।';
+  String get scannerErrorApiKeyInvalid => 'कैलोरी स्कैनिंग के लिए OpenAI API कुंजी अमान्य है। इसे बैकएंड एनवायरनमेंट में बदलें, फिर से डिप्लॉय करें और दोबारा कोशिश करें।';
 
   @override
-  String get scannerErrorApiKeyMissing =>
-      'कैलोरी स्कैनिंग के लिए OpenAI API कुंजी आवश्यक है। इसे Vercel में जोड़ें, फिर से डिप्लॉय करें और दोबारा कोशिश करें।';
+  String get scannerErrorApiKeyMissing => 'कैलोरी स्कैनिंग के लिए OpenAI API कुंजी आवश्यक है। इसे Vercel में जोड़ें, फिर से डिप्लॉय करें और दोबारा कोशिश करें।';
 
   @override
-  String get scannerErrorQuotaExhausted =>
-      'कैलोरी स्कैनिंग के लिए OpenAI क्रेडिट समाप्त हो गए हैं। API क्रेडिट जोड़ें या बिलिंग सीमा बढ़ाएँ, फिर दोबारा कोशिश करें।';
+  String get scannerErrorQuotaExhausted => 'कैलोरी स्कैनिंग के लिए OpenAI क्रेडिट समाप्त हो गए हैं। API क्रेडिट जोड़ें या बिलिंग सीमा बढ़ाएँ, फिर दोबारा कोशिश करें।';
 
   @override
-  String get scannerErrorTimeout =>
-      'Celia को इस भोजन का विश्लेषण करने में अधिक समय चाहिए। कैमरा स्थिर रखें और फिर से स्कैन करें।';
+  String get scannerErrorTimeout => 'Celia को इस भोजन का विश्लेषण करने में अधिक समय चाहिए। कैमरा स्थिर रखें और फिर से स्कैन करें।';
 
   @override
-  String get scannerErrorNotSignedIn =>
-      'भोजन स्कैन करने से पहले कृपया साइन इन करें।';
+  String get scannerErrorNotSignedIn => 'भोजन स्कैन करने से पहले कृपया साइन इन करें।';
 
   @override
-  String get scannerErrorMealTableMissing =>
-      'भोजन दर्ज करने वाली तालिका अभी तैयार नहीं है। स्कैन का परिणाम अभी भी उपलब्ध है।';
+  String get scannerErrorMealTableMissing => 'भोजन दर्ज करने वाली तालिका अभी तैयार नहीं है। स्कैन का परिणाम अभी भी उपलब्ध है।';
 
   @override
-  String get scannerErrorGeneric =>
-      'Celia अभी इस भोजन का विश्लेषण नहीं कर सकी। कैमरा स्थिर रखें, भोजन को बीच में रखें और फिर से स्कैन करें।';
+  String get scannerErrorGeneric => 'Celia अभी इस भोजन का विश्लेषण नहीं कर सकी। कैमरा स्थिर रखें, भोजन को बीच में रखें और फिर से स्कैन करें।';
 
   @override
   String nutritionGrams(String grams) {
@@ -1232,8 +1178,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get nutritionNeedsOneItem =>
-      'भोजन में कम से कम एक खाद्य पदार्थ होना चाहिए।';
+  String get nutritionNeedsOneItem => 'भोजन में कम से कम एक खाद्य पदार्थ होना चाहिए।';
 
   @override
   String get nutritionMealUpdated => 'भोजन अपडेट हो गया';
@@ -1247,8 +1192,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nutritionDeleteMealTitle => 'भोजन हटाएँ?';
 
   @override
-  String get nutritionDeleteMealBody =>
-      'इससे आपका पोषण इतिहास से यह भोजन हट जाएगा।';
+  String get nutritionDeleteMealBody => 'इससे आपका पोषण इतिहास से यह भोजन हट जाएगा।';
 
   @override
   String get nutritionDeleteMeal => 'भोजन हटाएँ';
@@ -1268,22 +1212,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nutritionLoadFailed => 'भोजन लोड नहीं हो सके';
 
   @override
-  String get nutritionLoadFailedBody =>
-      'रिफ्रेश करने के लिए नीचे खींचें या बैकएंड कनेक्शन जाँचें।';
+  String get nutritionLoadFailedBody => 'रिफ्रेश करने के लिए नीचे खींचें या बैकएंड कनेक्शन जाँचें।';
 
   @override
   String get nutritionNoMeals => 'अभी तक कोई भोजन लॉग नहीं किया गया';
 
   @override
-  String get nutritionNoMealsBody =>
-      'अपना पहला भोजन स्कैन करें और Celia आपका पोषण इतिहास तैयार करेगी।';
+  String get nutritionNoMealsBody => 'अपना पहला भोजन स्कैन करें और Celia आपका पोषण इतिहास तैयार करेगी।';
 
   @override
   String get progressToday => 'आज';
 
   @override
-  String get progressSetGoals =>
-      'कैलोरी और मैक्रो ट्रैकिंग अनलॉक करने के लिए अपने पोषण लक्ष्य सेट करें।';
+  String get progressSetGoals => 'कैलोरी और मैक्रो ट्रैकिंग अनलॉक करने के लिए अपने पोषण लक्ष्य सेट करें।';
 
   @override
   String progressOfTarget(int target) {
@@ -1390,8 +1331,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get onboardingTargetsReady =>
-      'आपके दैनिक पोषण लक्ष्य तैयार हैं। चुनें कि आप कैसे शुरुआत करना चाहते हैं।';
+  String get onboardingTargetsReady => 'आपके दैनिक पोषण लक्ष्य तैयार हैं। चुनें कि आप कैसे शुरुआत करना चाहते हैं।';
 
   @override
   String get onboardingWeightKg => 'वज़न (kg)';
@@ -1427,26 +1367,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nutritionSetupTitle => 'दैनिक पोषण लक्ष्य';
 
   @override
-  String get nutritionSetupBody =>
-      'Celia को अपने शरीर के बारे में बताएं, ताकि वह आपकी दैनिक कैलोरी और मैक्रो की गणना कर सके।';
+  String get nutritionSetupBody => 'Celia को अपने शरीर के बारे में बताएं, ताकि वह आपकी दैनिक कैलोरी और मैक्रो की गणना कर सके।';
 
   @override
   String get nutritionSetupGender => 'लिंग';
 
   @override
-  String get nutritionSetupFootnote =>
-      'Celia मध्यम गतिविधि स्तर के आधार पर दैनिक कैलोरी और मैक्रो लक्ष्यों का अनुमान लगाने के लिए आपके वज़न, लंबाई, उम्र और लिंग का उपयोग करती है।';
+  String get nutritionSetupFootnote => 'Celia मध्यम गतिविधि स्तर के आधार पर दैनिक कैलोरी और मैक्रो लक्ष्यों का अनुमान लगाने के लिए आपके वज़न, लंबाई, उम्र और लिंग का उपयोग करती है।';
 
   @override
   String get nutritionSourcesTitle => 'ये लक्ष्य कैसे गणना किए जाते हैं';
 
   @override
-  String get nutritionSourcesBody =>
-      'दैनिक कैलोरी मध्यम शारीरिक गतिविधि कारक (लगभग 1.55) के साथ Mifflin–St Jeor विश्राम ऊर्जा समीकरण का उपयोग करती हैं। सक्रिय वयस्कों के लिए प्रोटीन शरीर के वजन के प्रति किग्रा लगभग 1.8 ग्रा अनुमानित है। वसा कैलोरी का लगभग 25% निर्धारित है, और बाकी कार्ब्स भरते हैं — सामान्य आहार मार्गदर्शन सीमाओं के भीतर।';
+  String get nutritionSourcesBody => 'दैनिक कैलोरी मध्यम शारीरिक गतिविधि कारक (लगभग 1.55) के साथ Mifflin–St Jeor विश्राम ऊर्जा समीकरण का उपयोग करती हैं। सक्रिय वयस्कों के लिए प्रोटीन शरीर के वजन के प्रति किग्रा लगभग 1.8 ग्रा अनुमानित है। वसा कैलोरी का लगभग 25% निर्धारित है, और बाकी कार्ब्स भरते हैं — सामान्य आहार मार्गदर्शन सीमाओं के भीतर।';
 
   @override
-  String get nutritionSourcesDisclaimer =>
-      'ये आँकड़े केवल सामान्य वेलनेस अनुमान हैं। ये निदान, नुस्खा, या किसी योग्य चिकित्सक या पंजीकृत आहार विशेषज्ञ की सलाह का विकल्प नहीं हैं।';
+  String get nutritionSourcesDisclaimer => 'ये आँकड़े केवल सामान्य वेलनेस अनुमान हैं। ये निदान, नुस्खा, या किसी योग्य चिकित्सक या पंजीकृत आहार विशेषज्ञ की सलाह का विकल्प नहीं हैं।';
 
   @override
   String get nutritionSetupSave => 'लक्ष्य सेव करें';
@@ -1502,12 +1438,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileDeleteAccountConfirmTitle => 'अपना खाता हटाएँ?';
 
   @override
-  String get profileDeleteAccountConfirmBody =>
-      'यह आपके खाते और आपके सभी डेटा को स्थायी रूप से हटा देता है, जिसमें सहेजी गई दिनचर्या, भोजन लॉग और चैट इतिहास शामिल हैं। इसे पूर्ववत नहीं किया जा सकता।';
+  String get profileDeleteAccountConfirmBody => 'यह आपके खाते और आपके सभी डेटा को स्थायी रूप से हटा देता है, जिसमें सहेजी गई दिनचर्या, भोजन लॉग और चैट इतिहास शामिल हैं। इसे पूर्ववत नहीं किया जा सकता।';
 
   @override
-  String get profileDeleteAccountPasswordPrompt =>
-      'पुष्टि के लिए अपना पासवर्ड दर्ज करें।';
+  String get profileDeleteAccountPasswordPrompt => 'पुष्टि के लिए अपना पासवर्ड दर्ज करें।';
 
   @override
   String get profileDeleteAccountPasswordLabel => 'पासवर्ड';
@@ -1540,16 +1474,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileStatWorkouts => 'वर्कआउट';
 
   @override
-  String get streakDayOneStarted =>
-      'दिन 1 शुरू हो गया है — अपनी स्ट्रीक बनाने के लिए कल फिर आएँ।';
+  String get streakDayOneStarted => 'दिन 1 शुरू हो गया है — अपनी स्ट्रीक बनाने के लिए कल फिर आएँ।';
 
   @override
-  String get streakRebuild =>
-      'आप कल सक्रिय थे — अपनी स्ट्रीक फिर से बनाने के लिए आज कोई भोजन लॉग करें या वर्कआउट पूरा करें।';
+  String get streakRebuild => 'आप कल सक्रिय थे — अपनी स्ट्रीक फिर से बनाने के लिए आज कोई भोजन लॉग करें या वर्कआउट पूरा करें।';
 
   @override
-  String get streakStart =>
-      'अपनी सक्रिय स्ट्रीक शुरू करने के लिए कोई भोजन लॉग करें या वर्कआउट पूरा करें।';
+  String get streakStart => 'अपनी सक्रिय स्ट्रीक शुरू करने के लिए कोई भोजन लॉग करें या वर्कआउट पूरा करें।';
 
   @override
   String streakLongRun(int days) {
@@ -1583,12 +1514,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get editProfileName => 'नाम';
 
   @override
-  String get editProfileFootnote =>
-      'बदलाव आपके खाते में सेव हो जाएँगे और होम/प्रोफ़ाइल पर दिखाई देंगे।';
+  String get editProfileFootnote => 'बदलाव आपके खाते में सेव हो जाएँगे और होम/प्रोफ़ाइल पर दिखाई देंगे।';
 
   @override
-  String get editProfileSaveFailed =>
-      'प्रोफ़ाइल अपडेट नहीं हो सकी। कृपया फिर कोशिश करें।';
+  String get editProfileSaveFailed => 'प्रोफ़ाइल अपडेट नहीं हो सकी। कृपया फिर कोशिश करें।';
 
   @override
   String get languageTitle => 'भाषा';
@@ -1609,8 +1538,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get insightStartFuelingTitle => 'आज से पोषण शुरू करें';
 
   @override
-  String get insightStartFuelingBody =>
-      'आपका पूरा कैलोरी बजट अभी बाकी है। सही राह पर बने रहने के लिए अपना पहला भोजन स्कैन या लॉग करें।';
+  String get insightStartFuelingBody => 'आपका पूरा कैलोरी बजट अभी बाकी है। सही राह पर बने रहने के लिए अपना पहला भोजन स्कैन या लॉग करें।';
 
   @override
   String get insightAboveTargetTitle => 'आज लक्ष्य से अधिक';
@@ -1648,8 +1576,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get insightWeeklyRhythmTitle => 'अपनी साप्ताहिक लय बनाएँ';
 
   @override
-  String get insightWeeklyRhythmBody =>
-      'पूरे सप्ताह भोजन लॉग करें, ताकि Celia पैटर्न पहचानकर आपको बेहतर मार्गदर्शन दे सके।';
+  String get insightWeeklyRhythmBody => 'पूरे सप्ताह भोजन लॉग करें, ताकि Celia पैटर्न पहचानकर आपको बेहतर मार्गदर्शन दे सके।';
 
   @override
   String get insightWeeklyTrendTitle => 'साप्ताहिक रुझान';
@@ -1688,49 +1615,40 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanConsentTitle => 'स्कैन करने से पहले';
 
   @override
-  String get bodyScanConsentBody =>
-      'बॉडी स्कैन दो फ़ोटो से आपके शरीर की संरचना का अनुमान लगाता है। फ़ोटो के साथ वास्तव में क्या होता है, यह यहाँ बताया गया है।';
+  String get bodyScanConsentBody => 'बॉडी स्कैन दो फ़ोटो से आपके शरीर की संरचना का अनुमान लगाता है। फ़ोटो के साथ वास्तव में क्या होता है, यह यहाँ बताया गया है।';
 
   @override
   String get bodyScanConsentPhotosTitle => 'दो फ़ोटो, आपके द्वारा ली गई';
 
   @override
-  String get bodyScanConsentPhotosBody =>
-      'एक कैमरे की ओर देखते हुए और दूसरी आपके दाईं ओर से। ऐसे कपड़े पहनें जो शरीर से चिपके हों, ताकि आपकी रूपरेखा स्पष्ट दिखे।';
+  String get bodyScanConsentPhotosBody => 'एक कैमरे की ओर देखते हुए और दूसरी आपके दाईं ओर से। ऐसे कपड़े पहनें जो शरीर से चिपके हों, ताकि आपकी रूपरेखा स्पष्ट दिखे।';
 
   @override
   String get bodyScanConsentProcessingTitle => 'Bodygram द्वारा विश्लेषण';
 
   @override
-  String get bodyScanConsentProcessingBody =>
-      'आपकी फ़ोटो आपके माप का अनुमान लगाने के लिए हमारे स्कैनिंग प्रदाता, Bodygram, को भेजी जाती हैं। इनका उपयोग किसी अन्य काम के लिए नहीं किया जाता।';
+  String get bodyScanConsentProcessingBody => 'आपकी फ़ोटो आपके माप का अनुमान लगाने के लिए हमारे स्कैनिंग प्रदाता, Bodygram, को भेजी जाती हैं। इनका उपयोग किसी अन्य काम के लिए नहीं किया जाता।';
 
   @override
-  String get bodyScanConsentStorageTitle =>
-      'आपकी फ़ोटो कभी संग्रहीत नहीं की जातीं';
+  String get bodyScanConsentStorageTitle => 'आपकी फ़ोटो कभी संग्रहीत नहीं की जातीं';
 
   @override
-  String get bodyScanConsentStorageBody =>
-      'Celia इन्हें अपने पास नहीं रखता। केवल स्कैन के माप आपके अकाउंट में सहेजे जाते हैं, और आपका अकाउंट हटाने पर ये भी हट जाते हैं।';
+  String get bodyScanConsentStorageBody => 'Celia इन्हें अपने पास नहीं रखता। केवल स्कैन के माप आपके अकाउंट में सहेजे जाते हैं, और आपका अकाउंट हटाने पर ये भी हट जाते हैं।';
 
   @override
-  String get bodyScanConsentAgeTitle =>
-      'आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए';
+  String get bodyScanConsentAgeTitle => 'आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए';
 
   @override
-  String get bodyScanConsentAgeBody =>
-      '18 वर्ष से कम उम्र के लोगों के लिए बॉडी स्कैन उपलब्ध नहीं है।';
+  String get bodyScanConsentAgeBody => '18 वर्ष से कम उम्र के लोगों के लिए बॉडी स्कैन उपलब्ध नहीं है।';
 
   @override
-  String get bodyScanConsentAgree =>
-      'मैं समझता/समझती हूँ और अपनी फ़ोटो का विश्लेषण किए जाने से सहमत हूँ';
+  String get bodyScanConsentAgree => 'मैं समझता/समझती हूँ और अपनी फ़ोटो का विश्लेषण किए जाने से सहमत हूँ';
 
   @override
   String get bodyScanStatsTitle => 'अपनी जानकारी की पुष्टि करें';
 
   @override
-  String get bodyScanStatsBody =>
-      'इनका उपयोग सीधे अनुमान में होता है, इसलिए पुराना वज़न आपके नतीजों को प्रभावित कर सकता है।';
+  String get bodyScanStatsBody => 'इनका उपयोग सीधे अनुमान में होता है, इसलिए पुराना वज़न आपके नतीजों को प्रभावित कर सकता है।';
 
   @override
   String get bodyScanStatsHeight => 'लंबाई';
@@ -1745,8 +1663,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanStatsSex => 'लिंग';
 
   @override
-  String get bodyScanStatsSexNote =>
-      'स्कैनिंग मॉडल केवल दो संदर्भ समूहों पर आधारित है। अपने शरीर के अधिक करीब वाला विकल्प चुनें; इसका असर अनुमान पर पड़ता है, इस बात पर नहीं कि Celia आपके साथ कैसा व्यवहार करता है।';
+  String get bodyScanStatsSexNote => 'स्कैनिंग मॉडल केवल दो संदर्भ समूहों पर आधारित है। अपने शरीर के अधिक करीब वाला विकल्प चुनें; इसका असर अनुमान पर पड़ता है, इस बात पर नहीं कि Celia आपके साथ कैसा व्यवहार करता है।';
 
   @override
   String get bodyScanStatsFemale => 'महिला';
@@ -1755,23 +1672,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanStatsMale => 'पुरुष';
 
   @override
-  String get bodyScanStatsInvalid =>
-      'मान्य लंबाई, वज़न और उम्र दर्ज करें। स्कैन करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए।';
+  String get bodyScanStatsInvalid => 'मान्य लंबाई, वज़न और उम्र दर्ज करें। स्कैन करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए।';
 
   @override
   String get bodyScanCaptureFrontTitle => 'कैमरे की ओर देखें';
 
   @override
-  String get bodyScanCaptureRightTitle =>
-      'बाईं ओर मुड़ें, दाईं तरफ़ कैमरे की ओर रखें';
+  String get bodyScanCaptureRightTitle => 'बाईं ओर मुड़ें, दाईं तरफ़ कैमरे की ओर रखें';
 
   @override
-  String get bodyScanCaptureHowTo =>
-      'अपने फ़ोन को लगभग 3 मीटर दूर टिकाकर रखें, फिर पीछे हटें जब तक आपका पूरा शरीर रूपरेखा में न आ जाए। इसके बाद टाइमर शुरू करें।';
+  String get bodyScanCaptureHowTo => 'अपने फ़ोन को लगभग 3 मीटर दूर टिकाकर रखें, फिर पीछे हटें जब तक आपका पूरा शरीर रूपरेखा में न आ जाए। इसके बाद टाइमर शुरू करें।';
 
   @override
-  String get bodyScanCaptureTips =>
-      'शरीर से चिपके कपड़े, सादा बैकग्राउंड, अच्छी और समान रोशनी, हाथ शरीर से थोड़ा दूर।';
+  String get bodyScanCaptureTips => 'शरीर से चिपके कपड़े, सादा बैकग्राउंड, अच्छी और समान रोशनी, हाथ शरीर से थोड़ा दूर।';
 
   @override
   String get bodyScanLevelOk => 'Phone is upright — hold still';
@@ -1807,15 +1720,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanProcessingTitle => 'आपके स्कैन का विश्लेषण हो रहा है';
 
   @override
-  String get bodyScanProcessingBody =>
-      'आपके माप का अनुमान लगाया जा रहा है। इसमें लगभग एक मिनट तक लग सकता है।';
+  String get bodyScanProcessingBody => 'आपके माप का अनुमान लगाया जा रहा है। इसमें लगभग एक मिनट तक लग सकता है।';
 
   @override
   String get bodyScanResultTitle => 'आपका बॉडी स्कैन';
 
   @override
-  String get bodyScanResultSubtitle =>
-      'आपकी फ़ोटो से अनुमानित। समय के साथ रुझान देखने के लिए इसका सबसे अच्छा उपयोग होता है।';
+  String get bodyScanResultSubtitle => 'आपकी फ़ोटो से अनुमानित। समय के साथ रुझान देखने के लिए इसका सबसे अच्छा उपयोग होता है।';
 
   @override
   String get bodyScanBodyFat => 'शरीर में वसा';
@@ -1887,8 +1798,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanEmptyTitle => 'देखें कि आपका शरीर कैसे बदल रहा है';
 
   @override
-  String get bodyScanEmptyBody =>
-      'दो फ़ोटो आपके शरीर में वसा, लीन द्रव्यमान और प्रमुख मापों का अनुमान देती हैं, जो एक शरीर चित्र पर दिखाए जाते हैं, जिसकी समय के साथ तुलना की जा सकती है।';
+  String get bodyScanEmptyBody => 'दो फ़ोटो आपके शरीर में वसा, लीन द्रव्यमान और प्रमुख मापों का अनुमान देती हैं, जो एक शरीर चित्र पर दिखाए जाते हैं, जिसकी समय के साथ तुलना की जा सकती है।';
 
   @override
   String get bodyScanLatestTitle => 'नवीनतम स्कैन';
@@ -1903,8 +1813,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanRescanCta => 'फिर से स्कैन करें';
 
   @override
-  String get bodyScanRescanHint =>
-      'शरीर की संरचना धीरे-धीरे बदलती है। लगभग महीने में एक बार स्कैन करने से सबसे उपयोगी तुलना मिलती है।';
+  String get bodyScanRescanHint => 'शरीर की संरचना धीरे-धीरे बदलती है। लगभग महीने में एक बार स्कैन करने से सबसे उपयोगी तुलना मिलती है।';
 
   @override
   String bodyScanDeltaSinceLast(String value) {
@@ -1918,51 +1827,40 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanSourcesTitle => 'यह कैसे निर्धारित किया जाता है';
 
   @override
-  String get bodyScanSourcesBody =>
-      'आपकी फ़ोटो का उपयोग शरीर के आकार का अनुमान लगाने के लिए किया जाता है, और उस आकार के साथ आपकी लंबाई, वज़न, उम्र और लिंग के आधार पर शरीर में वसा और लीन द्रव्यमान का अनुमान लगाया जाता है। लीन द्रव्यमान में मांसपेशियाँ, पानी, हड्डियाँ और अंग सभी शामिल होते हैं, केवल प्रोटीन नहीं।';
+  String get bodyScanSourcesBody => 'आपकी फ़ोटो का उपयोग शरीर के आकार का अनुमान लगाने के लिए किया जाता है, और उस आकार के साथ आपकी लंबाई, वज़न, उम्र और लिंग के आधार पर शरीर में वसा और लीन द्रव्यमान का अनुमान लगाया जाता है। लीन द्रव्यमान में मांसपेशियाँ, पानी, हड्डियाँ और अंग सभी शामिल होते हैं, केवल प्रोटीन नहीं।';
 
   @override
-  String get bodyScanDisclaimer =>
-      'ये अनुमान हैं, चिकित्सीय माप नहीं। इस विधि के अध्ययनों में क्लिनिकल DXA स्कैन की तुलना में शरीर में वसा के लिए लगभग 3.5% की औसत त्रुटि बताई गई है, और एक बार की रीडिंग की तुलना में बदलाव को ट्रैक करने पर समानता कमज़ोर होती है। निदान के लिए नहीं। स्वास्थ्य संबंधी निर्णयों के बारे में किसी स्वास्थ्य पेशेवर से बात करें।';
+  String get bodyScanDisclaimer => 'ये अनुमान हैं, चिकित्सीय माप नहीं। इस विधि के अध्ययनों में क्लिनिकल DXA स्कैन की तुलना में शरीर में वसा के लिए लगभग 3.5% की औसत त्रुटि बताई गई है, और एक बार की रीडिंग की तुलना में बदलाव को ट्रैक करने पर समानता कमज़ोर होती है। निदान के लिए नहीं। स्वास्थ्य संबंधी निर्णयों के बारे में किसी स्वास्थ्य पेशेवर से बात करें।';
 
   @override
-  String get bodyScanErrorCameraPermission =>
-      'आपके शरीर को स्कैन करने के लिए Celia को कैमरा एक्सेस की ज़रूरत है।';
+  String get bodyScanErrorCameraPermission => 'आपके शरीर को स्कैन करने के लिए Celia को कैमरा एक्सेस की ज़रूरत है।';
 
   @override
   String get bodyScanErrorNoCamera => 'इस डिवाइस पर कोई कैमरा उपलब्ध नहीं है।';
 
   @override
-  String get bodyScanErrorFraming =>
-      'आपका पूरा शरीर फ़्रेम में होना चाहिए। फ़ोन को और दूर करें और सुनिश्चित करें कि आपका सिर और पैर दोनों दिखाई दे रहे हों।';
+  String get bodyScanErrorFraming => 'आपका पूरा शरीर फ़्रेम में होना चाहिए। फ़ोन को और दूर करें और सुनिश्चित करें कि आपका सिर और पैर दोनों दिखाई दे रहे हों।';
 
   @override
-  String get bodyScanErrorQuality =>
-      'फ़ोटो बहुत धुंधली या बहुत अंधेरी थीं। अधिक उजली, समान रोशनी वाली जगह चुनें और टाइमर चलने के दौरान स्थिर रहें।';
+  String get bodyScanErrorQuality => 'फ़ोटो बहुत धुंधली या बहुत अंधेरी थीं। अधिक उजली, समान रोशनी वाली जगह चुनें और टाइमर चलने के दौरान स्थिर रहें।';
 
   @override
-  String get bodyScanErrorPose =>
-      'आपकी मुद्रा बिल्कुल सही नहीं थी। कैमरे की ओर सीधे देखकर खड़े हों, बाहों को शरीर से थोड़ा दूर रखें, फिर दूसरी फ़ोटो के लिए पूरी तरह अपनी दाईं ओर मुड़ें।';
+  String get bodyScanErrorPose => 'आपकी मुद्रा बिल्कुल सही नहीं थी। कैमरे की ओर सीधे देखकर खड़े हों, बाहों को शरीर से थोड़ा दूर रखें, फिर दूसरी फ़ोटो के लिए पूरी तरह अपनी दाईं ओर मुड़ें।';
 
   @override
-  String get bodyScanErrorClothing =>
-      'ढीले कपड़े आपकी रूपरेखा छिपा देते हैं। शरीर से सटे कपड़े उपयोगी स्कैन देते हैं।';
+  String get bodyScanErrorClothing => 'ढीले कपड़े आपकी रूपरेखा छिपा देते हैं। शरीर से सटे कपड़े उपयोगी स्कैन देते हैं।';
 
   @override
-  String get bodyScanErrorPhotoUnknown =>
-      'इन फ़ोटो का उपयोग नहीं किया जा सका। अच्छी रोशनी में सादे बैकग्राउंड के सामने फिर से कोशिश करें।';
+  String get bodyScanErrorPhotoUnknown => 'इन फ़ोटो का उपयोग नहीं किया जा सका। अच्छी रोशनी में सादे बैकग्राउंड के सामने फिर से कोशिश करें।';
 
   @override
-  String get bodyScanErrorCaptureFailed =>
-      'Could not save that photo. Start the timer and try again.';
+  String get bodyScanErrorCaptureFailed => 'Could not save that photo. Start the timer and try again.';
 
   @override
-  String get bodyScanErrorPhotosTooLarge =>
-      'इन फ़ोटो को अपलोड करने के लिए उनका आकार बहुत बड़ा था। फिर से कोशिश करें।';
+  String get bodyScanErrorPhotosTooLarge => 'इन फ़ोटो को अपलोड करने के लिए उनका आकार बहुत बड़ा था। फिर से कोशिश करें।';
 
   @override
-  String get bodyScanErrorQuota =>
-      'आपने इस अवधि के अपने सभी स्कैन इस्तेमाल कर लिए हैं। इसके रीसेट होने के बाद आप फिर से स्कैन कर सकते हैं।';
+  String get bodyScanErrorQuota => 'आपने इस अवधि के अपने सभी स्कैन इस्तेमाल कर लिए हैं। इसके रीसेट होने के बाद आप फिर से स्कैन कर सकते हैं।';
 
   @override
   String get bodyScanPaywallTitle => 'Body scan access';
@@ -1971,8 +1869,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanPaywallHeadline => 'Buy one body scan';
 
   @override
-  String get bodyScanPaywallBody =>
-      'Each scan costs a store purchase. Premium membership does not include body scans — anyone can buy them separately.';
+  String get bodyScanPaywallBody => 'Each scan costs a store purchase. Premium membership does not include body scans — anyone can buy them separately.';
 
   @override
   String bodyScanPaywallRemaining(int count) {
@@ -1988,15 +1885,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanPaywallPriceFallback => '€7.99';
 
   @override
-  String get bodyScanPaywallStoreUnavailable =>
-      'The store product is not available on this device yet. You can still redeem a code below.';
+  String get bodyScanPaywallStoreUnavailable => 'The store product is not available on this device yet. You can still redeem a code below.';
 
   @override
   String get bodyScanPaywallCodeTitle => 'Have a free code?';
 
   @override
-  String get bodyScanPaywallCodeBody =>
-      'Coaches and trials can unlock scans with a code. Enter it here.';
+  String get bodyScanPaywallCodeBody => 'Coaches and trials can unlock scans with a code. Enter it here.';
 
   @override
   String get bodyScanPaywallCodeHint => 'CODE';
@@ -2005,12 +1900,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanPaywallRedeem => 'Redeem code';
 
   @override
-  String get bodyScanPaywallLoadFailed =>
-      'Could not load scan access. Pull to refresh or try again.';
+  String get bodyScanPaywallLoadFailed => 'Could not load scan access. Pull to refresh or try again.';
 
   @override
-  String get bodyScanPaywallPurchaseFailed =>
-      'Purchase could not be completed. Try again.';
+  String get bodyScanPaywallPurchaseFailed => 'Purchase could not be completed. Try again.';
 
   @override
   String bodyScanPaywallPurchaseOk(int count) {
@@ -2029,31 +1922,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bodyScanPaywallOpen => 'Buy or redeem a scan';
 
   @override
-  String get bodyScanErrorAge =>
-      'बॉडी स्कैन केवल 18 वर्ष और उससे अधिक उम्र के उपयोगकर्ताओं के लिए उपलब्ध है।';
+  String get bodyScanErrorAge => 'बॉडी स्कैन केवल 18 वर्ष और उससे अधिक उम्र के उपयोगकर्ताओं के लिए उपलब्ध है।';
 
   @override
-  String get bodyScanErrorStats =>
-      'अपनी लंबाई, वज़न, उम्र और लिंग जाँचें, फिर दोबारा कोशिश करें।';
+  String get bodyScanErrorStats => 'अपनी लंबाई, वज़न, उम्र और लिंग जाँचें, फिर दोबारा कोशिश करें।';
 
   @override
-  String get bodyScanErrorSignedIn =>
-      'स्कैन करने के लिए कृपया फिर से साइन इन करें।';
+  String get bodyScanErrorSignedIn => 'स्कैन करने के लिए कृपया फिर से साइन इन करें।';
 
   @override
   String get bodyScanErrorUnavailable => 'बॉडी स्कैन अभी उपलब्ध नहीं है।';
 
   @override
-  String get bodyScanErrorNetwork =>
-      'Celia से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+  String get bodyScanErrorNetwork => 'Celia से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 
   @override
-  String get bodyScanErrorServer =>
-      'आपके स्कैन में कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।';
+  String get bodyScanErrorServer => 'आपके स्कैन में कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।';
 
   @override
-  String get bodyScanErrorLoadHistory =>
-      'आपके पिछले स्कैन लोड नहीं किए जा सके।';
+  String get bodyScanErrorLoadHistory => 'आपके पिछले स्कैन लोड नहीं किए जा सके।';
 
   @override
   String get profileBodyScan => 'बॉडी स्कैन';
@@ -2097,23 +1984,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obConsentTitle => 'Before we start';
 
   @override
-  String get obConsentBody =>
-      'Celia builds your nutrition, training and coaching plans from what you tell us here. You can change any answer later in your profile.';
+  String get obConsentBody => 'Celia builds your nutrition, training and coaching plans from what you tell us here. You can change any answer later in your profile.';
 
   @override
   String get obDisclaimerTitle => 'Not medical advice';
 
   @override
-  String get obDisclaimerBody =>
-      'Celia is a wellbeing coach, not a doctor. It does not diagnose, treat or prescribe. Speak to a health professional before changing your diet or training if you are pregnant, injured, or managing a medical condition.';
+  String get obDisclaimerBody => 'Celia is a wellbeing coach, not a doctor. It does not diagnose, treat or prescribe. Speak to a health professional before changing your diet or training if you are pregnant, injured, or managing a medical condition.';
 
   @override
-  String get obAcceptTerms =>
-      'I accept the Terms & Conditions and the Privacy Policy';
+  String get obAcceptTerms => 'I accept the Terms & Conditions and the Privacy Policy';
 
   @override
-  String get obAcceptDisclaimer =>
-      'I understand Celia does not provide medical advice';
+  String get obAcceptDisclaimer => 'I understand Celia does not provide medical advice';
 
   @override
   String get obConsentRequired => 'Please accept both to continue';
@@ -2122,8 +2005,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obPhysicalTitle => 'Your body';
 
   @override
-  String get obPhysicalBody =>
-      'Used to estimate how much energy you burn at rest.';
+  String get obPhysicalBody => 'Used to estimate how much energy you burn at rest.';
 
   @override
   String get obBmrTitle => 'Estimated basal metabolism';
@@ -2134,15 +2016,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get obBmrExplainer =>
-      'Mifflin–St Jeor formula. Your daily target adds your activity and your goal on top of this.';
+  String get obBmrExplainer => 'Mifflin–St Jeor formula. Your daily target adds your activity and your goal on top of this.';
 
   @override
   String get obGoalTitle => 'Your main goal';
 
   @override
-  String get obGoalBody =>
-      'This decides whether your plan runs at a deficit, at maintenance, or at a surplus.';
+  String get obGoalBody => 'This decides whether your plan runs at a deficit, at maintenance, or at a surplus.';
 
   @override
   String get obGoalLoseWeight => 'Lose weight';
@@ -2187,12 +2067,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obAllergiesLabel => 'Food allergies';
 
   @override
-  String get obEatingDisorderQuestion =>
-      'Have you ever been treated for an eating disorder?';
+  String get obEatingDisorderQuestion => 'Have you ever been treated for an eating disorder?';
 
   @override
-  String get obEatingDisorderWhy =>
-      'If yes, Celia keeps your calories at maintenance instead of suggesting a deficit, and avoids weight-focused language.';
+  String get obEatingDisorderWhy => 'If yes, Celia keeps your calories at maintenance instead of suggesting a deficit, and avoids weight-focused language.';
 
   @override
   String get obNutritionMode => 'Who plans your meals?';
@@ -2368,8 +2246,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obNotificationsTitle => 'Notifications';
 
   @override
-  String get obNotificationsBody =>
-      'Choose what you want to hear about. You can change this any time.';
+  String get obNotificationsBody => 'Choose what you want to hear about. You can change this any time.';
 
   @override
   String get obNotifyMeals => 'Meal reminders';
@@ -2387,15 +2264,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obNotifyCoach => 'Messages from Celia';
 
   @override
-  String get obNotificationsPending =>
-      'We are saving your choices now. Reminders start arriving when delivery is switched on in a coming update.';
+  String get obNotificationsPending => 'We are saving your choices now. Reminders start arriving when delivery is switched on in a coming update.';
 
   @override
   String get obWearablesTitle => 'Connect a wearable';
 
   @override
-  String get obWearablesBody =>
-      'Optional. Tell us what you use and we will connect it as soon as support is ready.';
+  String get obWearablesBody => 'Optional. Tell us what you use and we will connect it as soon as support is ready.';
 
   @override
   String get obWearableNone => 'Not now';
@@ -2421,8 +2296,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obSummaryCoaching => 'Coaching';
 
   @override
-  String get obSummaryEditLater =>
-      'You can change any of this later in your profile.';
+  String get obSummaryEditLater => 'You can change any of this later in your profile.';
 
   @override
   String get obFirstRecommendation => 'Your first step today';
@@ -2443,8 +2317,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get obRecoCheckIn =>
-      'Take five minutes to check in with how you feel.';
+  String get obRecoCheckIn => 'Take five minutes to check in with how you feel.';
 
   @override
   String get obEquipmentMode => 'Do you train with equipment?';
@@ -2459,8 +2332,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obEquipmentWhich => 'What do you have?';
 
   @override
-  String get obEquipmentRequired =>
-      'Choose bodyweight or pick at least one item';
+  String get obEquipmentRequired => 'Choose bodyweight or pick at least one item';
 
   @override
   String get obEquipDumbbell => 'Dumbbells';

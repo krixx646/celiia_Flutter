@@ -45,6 +45,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final ChatSttService _stt = ChatSttService();
   final ChatTtsService _tts = ChatTtsService();
   bool _listening = false;
+  bool _transcribing = false;
 
   @override
   void initState() {
@@ -126,7 +127,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _startListening() async {
-    if (!Env.enableChatVoice || _listening) return;
+    if (!Env.enableChatVoice || _listening || _transcribing) return;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     await _tts.stop();
@@ -146,6 +147,9 @@ class _ChatScreenState extends State<ChatScreen> {
         ? locale.languageCode
         : '${locale.languageCode}_${locale.countryCode}';
 
+    unawaited(_stt.prefetchAuthToken());
+    unawaited(_tts.prefetchAuthToken());
+
     final started = await _stt.start(
       localeId: localeId,
       onPartial: (text) {
@@ -164,13 +168,26 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<void> _stopListeningAndSend() async {
     if (!_listening) return;
+    setState(() {
+      _listening = false;
+      _transcribing = true;
+    });
     final transcript = await _stt.stop();
     if (!mounted) return;
-    setState(() => _listening = false);
+    setState(() => _transcribing = false);
     final text = transcript.trim().isNotEmpty
         ? transcript.trim()
         : _controller.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty) {
+      final l10n = AppLocalizations.of(context);
+      final message = _stt.lastFailure != null
+          ? l10n.chatVoiceFailed
+          : l10n.chatVoiceEmpty;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+      return;
+    }
     // Only a spoken question gets a spoken answer; typing stays silent so the
     // phone never talks out loud unprompted.
     await _send(text, speakReply: true);
@@ -251,7 +268,7 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ),
         title: Row(
-          children: [
+                              children: [
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -301,7 +318,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: LoadingIndicator(message: l10n.chatOpening),
             );
           }
-
+          
           return Column(
             children: [
               Expanded(
@@ -335,7 +352,7 @@ class _ChatScreenState extends State<ChatScreen> {
               _Composer(
                 controller: _controller,
                 focusNode: _focusNode,
-                isBusy: chat.isStreaming,
+                isBusy: chat.isStreaming || _transcribing,
                 isListening: _listening,
                 voiceEnabled: Env.enableChatVoice,
                 onSend: () => _send(_controller.text),
@@ -347,9 +364,9 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ],
           );
-        },
-      ),
-    );
+                            },
+                          ),
+                        );
   }
 }
 
@@ -375,7 +392,7 @@ class _EmptyState extends StatelessWidget {
           Container(
             width: 96,
             height: 96,
-            decoration: BoxDecoration(
+                          decoration: BoxDecoration(
               color: theme.accentOrange.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
@@ -383,9 +400,9 @@ class _EmptyState extends StatelessWidget {
               child: Image.asset(
                 'assets/images/app_icon_foreground.png',
                 fit: BoxFit.cover,
-              ),
-            ),
-          ),
+                          ),
+                        ),
+                      ),
           const SizedBox(height: 24),
           Text(
             l10n.chatEmptyPrompt,
@@ -426,9 +443,9 @@ class _EmptyState extends StatelessWidget {
                   onPressed: () => onSuggestion(prompt),
                 ),
             ],
-          ),
-        ],
-      ),
+                        ),
+                      ],
+                    ),
     );
   }
 }
@@ -443,9 +460,9 @@ class _ErrorBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Row(
-        children: [
-          Expanded(
+                    child: Row(
+                      children: [
+                        Expanded(
             child: Text(
               message,
               style: TextStyle(color: Colors.red.shade400, fontSize: 13),
@@ -525,26 +542,26 @@ class _Composer extends StatelessWidget {
                 onPressed: isBusy || isListening ? null : onScanMeal,
               ),
               Expanded(
-                child: TextField(
+                            child: TextField(
                   controller: controller,
                   focusNode: focusNode,
-                  minLines: 1,
-                  maxLines: 4,
+                              minLines: 1,
+                              maxLines: 4,
                   enabled: !isListening,
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => isBusy || isListening ? null : onSend(),
                   style: TextStyle(color: theme.textPrimary, fontSize: 16),
-                  decoration: InputDecoration(
+                              decoration: InputDecoration(
                     hintText: isListening
                         ? l10n.chatListening
                         : l10n.chatInputHint,
-                    border: InputBorder.none,
+                                border: InputBorder.none,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(vertical: 16),
                     hintStyle: TextStyle(color: theme.textSecondary),
-                  ),
-                ),
-              ),
+                                ),
+                              ),
+                            ),
               if (voiceEnabled && !isBusy)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
@@ -601,9 +618,9 @@ class _Composer extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
+                                ),
+                              );
+                            }
 }
 
 class _HistorySheet extends StatelessWidget {

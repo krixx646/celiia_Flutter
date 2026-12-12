@@ -155,21 +155,75 @@ class AuthRepository {
 
   Future<User> signInWithGoogle() async {
     try {
-      // Use new v7 API: authenticate() returns account with tokens
-      final GoogleSignInAccount account = await _googleSignIn.authenticate();
-      final GoogleSignInAuthentication googleAuth = account.authentication;
-      final credential = GoogleAuthProvider.credential(
-        idToken: googleAuth.idToken,
-      );
+      await _googleSignIn.signOut();
+    } catch (_) {}
 
-      final result = await _auth.signInWithCredential(credential);
-      if (result.user != null) {
-        return result.user!;
-      } else {
-        throw Exception('Google sign-in failed');
+    try {
+      return await _signInWithGoogleNative();
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw Exception('Google sign-in canceled');
       }
+      // Play App Signing uses a different SHA than the upload key. When that
+      // SHA is missing from Firebase, Credential Manager fails with a config
+      // error — fall back to the browser OAuth provider flow.
+      if (e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+          e.code == GoogleSignInExceptionCode.providerConfigurationError ||
+          e.code == GoogleSignInExceptionCode.unknownError) {
+        return _signInWithGoogleProvider();
+      }
+      throw Exception(
+        'Google sign in failed: ${e.code.name}${e.description != null ? ' (${e.description})' : ''}',
+      );
     } catch (e) {
+      if (e is Exception && e.toString().contains('Google sign-in canceled')) {
+        rethrow;
+      }
+      // Missing idToken / other native failures → try provider flow once.
+      if (e.toString().contains('missing idToken') ||
+          e.toString().contains('Google sign in failed')) {
+        try {
+          return await _signInWithGoogleProvider();
+        } catch (_) {
+          // Prefer the original native error for debugging.
+        }
+      }
       throw Exception('Google sign in failed: ${e.toString()}');
+    }
+  }
+
+  Future<User> _signInWithGoogleNative() async {
+    final GoogleSignInAccount account = await _googleSignIn.authenticate();
+    final GoogleSignInAuthentication googleAuth = account.authentication;
+    final idToken = googleAuth.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw Exception(
+        'Google sign-in failed: missing idToken (check serverClientId + Play App Signing SHA-1 in Firebase)',
+      );
+    }
+    final credential = GoogleAuthProvider.credential(idToken: idToken);
+    final result = await _auth.signInWithCredential(credential);
+    if (result.user != null) return result.user!;
+    throw Exception('Google sign-in failed');
+  }
+
+  Future<User> _signInWithGoogleProvider() async {
+    try {
+      final provider = GoogleAuthProvider()
+        ..addScope('email')
+        ..addScope('profile');
+      final result = await _auth.signInWithProvider(provider);
+      if (result.user != null) return result.user!;
+      throw Exception('Google sign-in failed');
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'web-context-canceled' ||
+          e.code == 'canceled' ||
+          e.code == 'ERROR_CANCELLED') {
+        throw Exception('Google sign-in canceled');
+      }
+      throw Exception(
+        'Google sign in failed: ${e.code}${e.message != null ? ' (${e.message})' : ''}',
+      );
     }
   }
 
@@ -238,12 +292,10 @@ class AuthRepository {
         );
         await user.reauthenticateWithCredential(credential);
       } else if (providers.contains('google.com')) {
-        final account = await _googleSignIn.authenticate();
-        final googleAuth = account.authentication;
-        final credential = GoogleAuthProvider.credential(
-          idToken: googleAuth.idToken,
-        );
-        await user.reauthenticateWithCredential(credential);
+        final provider = GoogleAuthProvider()
+          ..addScope('email')
+          ..addScope('profile');
+        await user.reauthenticateWithProvider(provider);
       } else if (providers.contains('apple.com') && !_platform.isAndroid) {
         final provider = AppleAuthProvider();
         provider.addScope('email');

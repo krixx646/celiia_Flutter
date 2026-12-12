@@ -333,7 +333,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chatSpeechUnavailable => 'Spraakherkenning is niet beschikbaar op dit apparaat.';
 
   @override
+  String get chatVoiceEmpty => 'Couldn\'t catch that. Hold the mic a bit longer and speak clearly.';
+
+  @override
+  String get chatVoiceFailed => 'Voice failed. Check your connection and try again.';
+
+  @override
   String get avatarModeReady => 'Klaar';
+
+  @override
+  String get avatarModeGreeting => 'Hoi! Ik ben Celia. Klaar om te trainen, een maaltijd te loggen of je dag te plannen?';
 
   @override
   String get avatarModeThinking => 'Denkt na…';

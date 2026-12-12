@@ -57,8 +57,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get errorCanceled => 'Tindakan dibatalkan.';
 
   @override
-  String get errorTooManyRequests =>
-      'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
+  String get errorTooManyRequests => 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
 
   @override
   String get errorNetwork => 'Periksa koneksi internet Anda lalu coba lagi.';
@@ -67,78 +66,64 @@ class AppLocalizationsId extends AppLocalizations {
   String get errorBadCredentials => 'Email atau kata sandi salah.';
 
   @override
-  String get errorEmailInUse =>
-      'Email ini sudah digunakan. Coba masuk sebagai gantinya.';
+  String get errorEmailInUse => 'Email ini sudah digunakan. Coba masuk sebagai gantinya.';
 
   @override
-  String get errorWeakPassword =>
-      'Gunakan kata sandi yang lebih kuat lalu coba lagi.';
+  String get errorWeakPassword => 'Gunakan kata sandi yang lebih kuat lalu coba lagi.';
 
   @override
   String get errorInvalidEmail => 'Masukkan alamat email yang valid.';
 
   @override
-  String get errorNoPermission =>
-      'Anda tidak memiliki izin untuk melakukan itu.';
+  String get errorNoPermission => 'Anda tidak memiliki izin untuk melakukan itu.';
 
   @override
   String get errorNotSignedIn => 'Silakan masuk lalu coba lagi.';
 
   @override
-  String get errorDeleteAccount =>
-      'Kami tidak dapat menghapus akun Anda. Silakan coba lagi.';
+  String get errorDeleteAccount => 'Kami tidak dapat menghapus akun Anda. Silakan coba lagi.';
 
   @override
   String get errorNoConversation => 'Mulai chat baru untuk melanjutkan.';
 
   @override
-  String get errorNoPlayableVideos =>
-      'Belum ada video yang dapat diputar untuk rutinitas ini.';
+  String get errorNoPlayableVideos => 'Belum ada video yang dapat diputar untuk rutinitas ini.';
 
   @override
-  String get errorLoadRoutines =>
-      'Rutinitas tidak dapat dimuat saat ini. Silakan coba lagi.';
+  String get errorLoadRoutines => 'Rutinitas tidak dapat dimuat saat ini. Silakan coba lagi.';
 
   @override
-  String get errorLoadSavedRoutines =>
-      'Rutinitas tersimpan tidak dapat dimuat saat ini. Silakan coba lagi.';
+  String get errorLoadSavedRoutines => 'Rutinitas tersimpan tidak dapat dimuat saat ini. Silakan coba lagi.';
 
   @override
-  String get errorGenerateRoutine =>
-      'Rutinitas tidak dapat dibuat saat ini. Silakan coba lagi.';
+  String get errorGenerateRoutine => 'Rutinitas tidak dapat dibuat saat ini. Silakan coba lagi.';
 
   @override
   String get errorLoadChats => 'Chat tersimpan tidak dapat dimuat saat ini.';
 
   @override
-  String get errorCeliaUnavailable =>
-      'Celia tidak tersedia saat ini. Silakan coba lagi.';
+  String get errorCeliaUnavailable => 'Celia tidak tersedia saat ini. Silakan coba lagi.';
 
   @override
   String get errorOpenConversation => 'Percakapan tersebut tidak dapat dibuka.';
 
   @override
-  String get errorDeleteConversation =>
-      'Percakapan ini tidak dapat dihapus. Silakan coba lagi.';
+  String get errorDeleteConversation => 'Percakapan ini tidak dapat dihapus. Silakan coba lagi.';
 
   @override
   String get errorSignIn => 'Gagal masuk. Silakan coba lagi.';
 
   @override
-  String get errorCreateAccount =>
-      'Akun Anda tidak dapat dibuat. Silakan coba lagi.';
+  String get errorCreateAccount => 'Akun Anda tidak dapat dibuat. Silakan coba lagi.';
 
   @override
-  String get errorSendResetEmail =>
-      'Email pengaturan ulang tidak dapat dikirim. Silakan coba lagi.';
+  String get errorSendResetEmail => 'Email pengaturan ulang tidak dapat dikirim. Silakan coba lagi.';
 
   @override
-  String get errorSendVerificationEmail =>
-      'Email verifikasi tidak dapat dikirim. Silakan coba lagi.';
+  String get errorSendVerificationEmail => 'Email verifikasi tidak dapat dikirim. Silakan coba lagi.';
 
   @override
-  String get errorGoogleSignIn =>
-      'Gagal masuk dengan Google. Silakan coba lagi.';
+  String get errorGoogleSignIn => 'Gagal masuk dengan Google. Silakan coba lagi.';
 
   @override
   String get errorAppleSignIn => 'Gagal masuk dengan Apple. Silakan coba lagi.';
@@ -147,15 +132,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get errorRefreshNutrition => 'Data nutrisi tidak dapat diperbarui.';
 
   @override
-  String get errorLoadNutritionProfile =>
-      'Profil nutrisi Anda tidak dapat dimuat.';
+  String get errorLoadNutritionProfile => 'Profil nutrisi Anda tidak dapat dimuat.';
 
   @override
   String get startupErrorTitle => 'Aplikasi tidak dapat dimulai';
 
   @override
-  String get startupErrorBody =>
-      'Tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi dukungan.';
+  String get startupErrorBody => 'Tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi dukungan.';
 
   @override
   String get authTagline => 'Teman kebugaran Anda';
@@ -211,8 +194,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get verifyEmailHeading => 'Periksa kotak masuk Anda';
 
   @override
-  String get verifyEmailBody =>
-      'Tautan verifikasi telah dikirim ke email Anda.';
+  String get verifyEmailBody => 'Tautan verifikasi telah dikirim ke email Anda.';
 
   @override
   String get verifyEmailSent => 'Email verifikasi telah dikirim!';
@@ -243,15 +225,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get forgotPasswordTitle => 'Lupa Kata Sandi';
 
   @override
-  String get forgotPasswordBody =>
-      'Masukkan email Anda untuk menerima tautan pengaturan ulang kata sandi.';
+  String get forgotPasswordBody => 'Masukkan email Anda untuk menerima tautan pengaturan ulang kata sandi.';
 
   @override
   String get forgotPasswordEmptyEmail => 'Masukkan email';
 
   @override
-  String get forgotPasswordSent =>
-      'Email pengaturan ulang kata sandi telah dikirim.';
+  String get forgotPasswordSent => 'Email pengaturan ulang kata sandi telah dikirim.';
 
   @override
   String get forgotPasswordSend => 'Kirim tautan pengaturan ulang';
@@ -263,12 +243,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get nameSetupTitle => 'Celia harus memanggil Anda siapa?';
 
   @override
-  String get nameSetupBody =>
-      'Kami menggunakan nama Anda di seluruh aplikasi agar panduan terasa lebih personal.';
+  String get nameSetupBody => 'Kami menggunakan nama Anda di seluruh aplikasi agar panduan terasa lebih personal.';
 
   @override
-  String get nameSetupSaveFailed =>
-      'Nama Anda tidak dapat disimpan. Silakan coba lagi.';
+  String get nameSetupSaveFailed => 'Nama Anda tidak dapat disimpan. Silakan coba lagi.';
 
   @override
   String get homeGoodMorning => 'Selamat Pagi,';
@@ -289,8 +267,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeUpNext => 'Berikutnya';
 
   @override
-  String get homeNoUpcoming =>
-      'Belum ada rutinitas mendatang.\nBuat rutinitas atau jelajahi pustaka.';
+  String get homeNoUpcoming => 'Belum ada rutinitas mendatang.\nBuat rutinitas atau jelajahi pustaka.';
 
   @override
   String get homeChatWithCelia => 'Chat dengan Celia';
@@ -320,8 +297,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatTitle => 'Pelatih Celia';
 
   @override
-  String get chatEmptyPrompt =>
-      'Bagaimana saya bisa membantu Anda\nmenjadi bugar hari ini?';
+  String get chatEmptyPrompt => 'Bagaimana saya bisa membantu Anda\nmenjadi bugar hari ini?';
 
   @override
   String get chatYourChats => 'Chat Anda';
@@ -342,8 +318,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatScanAMeal => 'Pindai makanan';
 
   @override
-  String get chatInputHint =>
-      'Tanyakan apa saja kepada Celia tentang latihan Anda...';
+  String get chatInputHint => 'Tanyakan apa saja kepada Celia tentang latihan Anda...';
 
   @override
   String get chatMicTooltip => 'Tahan untuk berbicara';
@@ -352,15 +327,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatListening => 'Mendengarkan…';
 
   @override
-  String get chatMicDenied =>
-      'Akses mikrofon diperlukan untuk berbicara dengan Celia.';
+  String get chatMicDenied => 'Akses mikrofon diperlukan untuk berbicara dengan Celia.';
 
   @override
-  String get chatSpeechUnavailable =>
-      'Pengenalan suara tidak tersedia di perangkat ini.';
+  String get chatSpeechUnavailable => 'Pengenalan suara tidak tersedia di perangkat ini.';
+
+  @override
+  String get chatVoiceEmpty => 'Couldn\'t catch that. Hold the mic a bit longer and speak clearly.';
+
+  @override
+  String get chatVoiceFailed => 'Voice failed. Check your connection and try again.';
 
   @override
   String get avatarModeReady => 'Siap';
+
+  @override
+  String get avatarModeGreeting => 'Hai! Aku Celia. Siap latihan, catat makanan, atau rencanakan harimu?';
 
   @override
   String get avatarModeThinking => 'Berpikir…';
@@ -401,8 +383,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get chatEmptySubtitle =>
-      'Tanyakan tentang latihan, makanan, atau progres Anda.';
+  String get chatEmptySubtitle => 'Tanyakan tentang latihan, makanan, atau progres Anda.';
 
   @override
   String chatLoggedToday(int calories) {
@@ -440,8 +421,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get chatRoutineAlreadySaved =>
-      'Sudah ada di pustaka Anda — ketuk untuk membuka';
+  String get chatRoutineAlreadySaved => 'Sudah ada di pustaka Anda — ketuk untuk membuka';
 
   @override
   String get chatRoutineTapToOpen => 'Ketuk untuk membuka';
@@ -470,8 +450,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get activityCheckingProgress => 'Memeriksa progres Anda';
 
   @override
-  String get activityCheckingNutrition =>
-      'Memeriksa makanan yang Anda konsumsi hari ini';
+  String get activityCheckingNutrition => 'Memeriksa makanan yang Anda konsumsi hari ini';
 
   @override
   String get activityReviewingMeals => 'Meninjau makanan terbaru Anda';
@@ -541,8 +520,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get libraryEmpty => 'Belum ada rutinitas';
 
   @override
-  String get libraryEmptyBody =>
-      'Buat dan publikasikan rutinitas di dasbor admin.';
+  String get libraryEmptyBody => 'Buat dan publikasikan rutinitas di dasbor admin.';
 
   @override
   String get libraryLoadFailed => 'Gagal memuat rutinitas';
@@ -557,12 +535,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get routineNoVideoForStep => 'Tidak ada video untuk langkah ini';
 
   @override
-  String get routineVideoProcessing =>
-      'Video masih diproses. Silakan coba lagi nanti.';
+  String get routineVideoProcessing => 'Video masih diproses. Silakan coba lagi nanti.';
 
   @override
-  String get routineMissingPlaybackUrl =>
-      'URL pemutaran tidak tersedia untuk video ini';
+  String get routineMissingPlaybackUrl => 'URL pemutaran tidak tersedia untuk video ini';
 
   @override
   String get routinePreviewBanner => 'PRATINJAU — video lengkap segera hadir';
@@ -665,8 +641,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get guidedEndTitle => 'Akhiri latihan?';
 
   @override
-  String get guidedEndBody =>
-      'Progres Anda untuk sesi ini tidak akan disimpan.';
+  String get guidedEndBody => 'Progres Anda untuk sesi ini tidak akan disimpan.';
 
   @override
   String get guidedKeepGoing => 'Lanjutkan';
@@ -692,8 +667,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get generateSheetPrompt => 'Jenis latihan apa yang Anda inginkan?';
 
   @override
-  String get generateSheetHint =>
-      'misalnya, \"Peregangan pagi singkat untuk membangunkan tubuh\" atau \"Latihan kekuatan seluruh tubuh untuk pemula\"';
+  String get generateSheetHint => 'misalnya, \"Peregangan pagi singkat untuk membangunkan tubuh\" atau \"Latihan kekuatan seluruh tubuh untuk pemula\"';
 
   @override
   String get generateSheetDuration => 'Durasi';
@@ -716,8 +690,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get generateSheetSubmit => 'Buat Rutinitas';
 
   @override
-  String get generateSheetDescribeFirst =>
-      'Deskripsikan latihan yang Anda inginkan';
+  String get generateSheetDescribeFirst => 'Deskripsikan latihan yang Anda inginkan';
 
   @override
   String generateSheetAlreadyExists(String title) {
@@ -736,12 +709,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get guidedNoExercises => 'Rutinitas ini belum memiliki latihan.';
 
   @override
-  String get guidedStartFailed =>
-      'Tidak dapat memulai latihan ini sekarang. Silakan coba lagi.';
+  String get guidedStartFailed => 'Tidak dapat memulai latihan ini sekarang. Silakan coba lagi.';
 
   @override
-  String get guidedSaveFailed =>
-      'Tidak dapat menyimpan latihan ini. Ketuk coba lagi untuk memperbarui streak Anda.';
+  String get guidedSaveFailed => 'Tidak dapat menyimpan latihan ini. Ketuk coba lagi untuk memperbarui streak Anda.';
 
   @override
   String guidedOfReps(int count) {
@@ -799,12 +770,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get playerNoVideosInRoutine =>
-      'Tidak ditemukan video yang dapat diputar dalam rutinitas ini.';
+  String get playerNoVideosInRoutine => 'Tidak ditemukan video yang dapat diputar dalam rutinitas ini.';
 
   @override
-  String get playerLoadRoutineFailed =>
-      'Tidak dapat memuat rutinitas ini sekarang. Silakan coba lagi.';
+  String get playerLoadRoutineFailed => 'Tidak dapat memuat rutinitas ini sekarang. Silakan coba lagi.';
 
   @override
   String playerStepLoadFailedSkipping(String title) {
@@ -817,8 +786,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get playerSaveCompletionFailed =>
-      'Tidak dapat menyimpan penyelesaian. Ketuk coba lagi untuk memperbarui streak Anda.';
+  String get playerSaveCompletionFailed => 'Tidak dapat menyimpan penyelesaian. Ketuk coba lagi untuk memperbarui streak Anda.';
 
   @override
   String playerStepPreviewSubtitle(String duration) {
@@ -826,12 +794,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get playerNoVideosReady =>
-      'Rutinitas ini belum memiliki video yang siap diputar.';
+  String get playerNoVideosReady => 'Rutinitas ini belum memiliki video yang siap diputar.';
 
   @override
-  String get playerPlaybackFailed =>
-      'Tidak dapat memutar video ini sekarang. Silakan coba lagi.';
+  String get playerPlaybackFailed => 'Tidak dapat memutar video ini sekarang. Silakan coba lagi.';
 
   @override
   String get libraryTabCurated => 'Pilihan';
@@ -846,12 +812,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get clubSheetTitle => 'Join The Fit Club';
 
   @override
-  String get clubSheetBody =>
-      'The club has its own app, where members meet and follow the community.';
+  String get clubSheetBody => 'The club has its own app, where members meet and follow the community.';
 
   @override
-  String get clubSheetNote =>
-      'This is an early version and will be replaced by the full club app soon. It opens in your browser.';
+  String get clubSheetNote => 'This is an early version and will be replaced by the full club app soon. It opens in your browser.';
 
   @override
   String get clubOpenButton => 'Open the club';
@@ -863,15 +827,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get updateAvailableTitle => 'Update available';
 
   @override
-  String get updateAvailableBody =>
-      'A newer version of Celia is ready. Update to get the latest improvements.';
+  String get updateAvailableBody => 'A newer version of Celia is ready. Update to get the latest improvements.';
 
   @override
   String get updateRequiredTitle => 'Update required';
 
   @override
-  String get updateRequiredBody =>
-      'This version of Celia is no longer supported. Please update to continue.';
+  String get updateRequiredBody => 'This version of Celia is no longer supported. Please update to continue.';
 
   @override
   String get updateNow => 'Update';
@@ -880,15 +842,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get updateLater => 'Later';
 
   @override
-  String get updateOpenFailed =>
-      'Could not start the update. Please try again.';
+  String get updateOpenFailed => 'Could not start the update. Please try again.';
 
   @override
   String get libraryTabHowTo => 'How to';
 
   @override
-  String get libraryHowToIntro =>
-      'Type an exercise, or a series like \"dumbbell chest and triceps\", to see how to do it properly with full demonstrations.';
+  String get libraryHowToIntro => 'Type an exercise, or a series like \"dumbbell chest and triceps\", to see how to do it properly with full demonstrations.';
 
   @override
   String get libraryHowToSearchHint => 'e.g. dumbbell row, or back and biceps';
@@ -916,8 +876,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get howToUpNextBadge => 'Up next';
 
   @override
-  String get howToChooseNextHint =>
-      'Tap an exercise to choose what plays next.';
+  String get howToChooseNextHint => 'Tap an exercise to choose what plays next.';
 
   @override
   String get howToSeriesDone => 'Series complete';
@@ -1039,8 +998,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get nutritionSetGoalsTitle => 'Tetapkan sasaran nutrisi harian';
 
   @override
-  String get nutritionSetGoalsBody =>
-      'Tambahkan berat badan, tinggi badan, usia, dan jenis kelamin agar Celia dapat menghitung jumlah kalori dan nutrisi yang perlu Anda konsumsi setiap hari.';
+  String get nutritionSetGoalsBody => 'Tambahkan berat badan, tinggi badan, usia, dan jenis kelamin agar Celia dapat menghitung jumlah kalori dan nutrisi yang perlu Anda konsumsi setiap hari.';
 
   @override
   String get nutritionSetUpGoals => 'Atur Sasaran';
@@ -1160,48 +1118,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get scannerButtonLogMeal => 'Catat Makanan';
 
   @override
-  String get scannerNoClearFood =>
-      'Belum ada makanan yang terdeteksi dengan jelas. Coba gunakan pencahayaan yang lebih baik atau mendekat.';
+  String get scannerNoClearFood => 'Belum ada makanan yang terdeteksi dengan jelas. Coba gunakan pencahayaan yang lebih baik atau mendekat.';
 
   @override
-  String get scannerReviewLowConfidence =>
-      'Kepercayaan rendah — tinjau item dan porsi sebelum mencatat.';
+  String get scannerReviewLowConfidence => 'Kepercayaan rendah — tinjau item dan porsi sebelum mencatat.';
 
   @override
-  String get scannerErrorCameraPermission =>
-      'Izin kamera diperlukan untuk memindai makanan.';
+  String get scannerErrorCameraPermission => 'Izin kamera diperlukan untuk memindai makanan.';
 
   @override
-  String get scannerErrorBackendMissing =>
-      'Backend pemindai kalori belum dikonfigurasi.';
+  String get scannerErrorBackendMissing => 'Backend pemindai kalori belum dikonfigurasi.';
 
   @override
-  String get scannerErrorApiKeyInvalid =>
-      'Kunci API OpenAI untuk pemindaian kalori tidak valid. Ganti di lingkungan backend, lakukan deploy ulang, lalu coba lagi.';
+  String get scannerErrorApiKeyInvalid => 'Kunci API OpenAI untuk pemindaian kalori tidak valid. Ganti di lingkungan backend, lakukan deploy ulang, lalu coba lagi.';
 
   @override
-  String get scannerErrorApiKeyMissing =>
-      'Kunci API OpenAI diperlukan untuk pemindaian kalori. Tambahkan di Vercel, lakukan deploy ulang, lalu coba lagi.';
+  String get scannerErrorApiKeyMissing => 'Kunci API OpenAI diperlukan untuk pemindaian kalori. Tambahkan di Vercel, lakukan deploy ulang, lalu coba lagi.';
 
   @override
-  String get scannerErrorQuotaExhausted =>
-      'Kredit OpenAI untuk pemindaian kalori telah habis. Tambahkan kredit API atau naikkan batas penagihan, lalu coba lagi.';
+  String get scannerErrorQuotaExhausted => 'Kredit OpenAI untuk pemindaian kalori telah habis. Tambahkan kredit API atau naikkan batas penagihan, lalu coba lagi.';
 
   @override
-  String get scannerErrorTimeout =>
-      'Celia memerlukan waktu lebih lama untuk menganalisis makanan ini. Pegang kamera tetap stabil dan pindai lagi.';
+  String get scannerErrorTimeout => 'Celia memerlukan waktu lebih lama untuk menganalisis makanan ini. Pegang kamera tetap stabil dan pindai lagi.';
 
   @override
-  String get scannerErrorNotSignedIn =>
-      'Silakan masuk sebelum memindai makanan.';
+  String get scannerErrorNotSignedIn => 'Silakan masuk sebelum memindai makanan.';
 
   @override
-  String get scannerErrorMealTableMissing =>
-      'Tabel pencatatan makanan belum siap. Hasil pemindaian tetap tersedia.';
+  String get scannerErrorMealTableMissing => 'Tabel pencatatan makanan belum siap. Hasil pemindaian tetap tersedia.';
 
   @override
-  String get scannerErrorGeneric =>
-      'Celia belum dapat menganalisis makanan ini. Pegang kamera tetap stabil, posisikan makanan di tengah, lalu pindai lagi.';
+  String get scannerErrorGeneric => 'Celia belum dapat menganalisis makanan ini. Pegang kamera tetap stabil, posisikan makanan di tengah, lalu pindai lagi.';
 
   @override
   String nutritionGrams(String grams) {
@@ -1231,8 +1178,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get nutritionNeedsOneItem =>
-      'Makanan harus memiliki setidaknya satu item makanan.';
+  String get nutritionNeedsOneItem => 'Makanan harus memiliki setidaknya satu item makanan.';
 
   @override
   String get nutritionMealUpdated => 'Makanan diperbarui';
@@ -1246,8 +1192,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get nutritionDeleteMealTitle => 'Hapus makanan?';
 
   @override
-  String get nutritionDeleteMealBody =>
-      'Ini akan menghapus makanan dari riwayat nutrisi Anda.';
+  String get nutritionDeleteMealBody => 'Ini akan menghapus makanan dari riwayat nutrisi Anda.';
 
   @override
   String get nutritionDeleteMeal => 'Hapus makanan';
@@ -1267,22 +1212,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get nutritionLoadFailed => 'Tidak dapat memuat makanan';
 
   @override
-  String get nutritionLoadFailedBody =>
-      'Tarik untuk menyegarkan atau periksa koneksi backend.';
+  String get nutritionLoadFailedBody => 'Tarik untuk menyegarkan atau periksa koneksi backend.';
 
   @override
   String get nutritionNoMeals => 'Belum ada makanan yang dicatat';
 
   @override
-  String get nutritionNoMealsBody =>
-      'Pindai makanan pertama Anda dan Celia akan membuat riwayat nutrisi Anda.';
+  String get nutritionNoMealsBody => 'Pindai makanan pertama Anda dan Celia akan membuat riwayat nutrisi Anda.';
 
   @override
   String get progressToday => 'Hari ini';
 
   @override
-  String get progressSetGoals =>
-      'Tetapkan sasaran nutrisi untuk membuka pelacakan kalori dan makro.';
+  String get progressSetGoals => 'Tetapkan sasaran nutrisi untuk membuka pelacakan kalori dan makro.';
 
   @override
   String progressOfTarget(int target) {
@@ -1389,8 +1331,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get onboardingTargetsReady =>
-      'Target nutrisi harian Anda siap. Pilih cara untuk memulai.';
+  String get onboardingTargetsReady => 'Target nutrisi harian Anda siap. Pilih cara untuk memulai.';
 
   @override
   String get onboardingWeightKg => 'Berat (kg)';
@@ -1408,12 +1349,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingInvalidHeight => 'Masukkan tinggi yang valid dalam cm.';
 
   @override
-  String get onboardingInvalidAge =>
-      'Masukkan usia yang valid antara 13 dan 100.';
+  String get onboardingInvalidAge => 'Masukkan usia yang valid antara 13 dan 100.';
 
   @override
-  String get onboardingSaveFailed =>
-      'Tidak dapat menyimpan profil nutrisi Anda.';
+  String get onboardingSaveFailed => 'Tidak dapat menyimpan profil nutrisi Anda.';
 
   @override
   String get genderMale => 'Laki-laki';
@@ -1428,26 +1367,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get nutritionSetupTitle => 'Sasaran Nutrisi Harian';
 
   @override
-  String get nutritionSetupBody =>
-      'Beri tahu Celia tentang tubuh Anda agar ia dapat menghitung kalori dan makro harian Anda.';
+  String get nutritionSetupBody => 'Beri tahu Celia tentang tubuh Anda agar ia dapat menghitung kalori dan makro harian Anda.';
 
   @override
   String get nutritionSetupGender => 'Jenis Kelamin';
 
   @override
-  String get nutritionSetupFootnote =>
-      'Celia menggunakan berat, tinggi, usia, dan jenis kelamin Anda untuk memperkirakan target kalori dan makro harian dengan tingkat aktivitas sedang.';
+  String get nutritionSetupFootnote => 'Celia menggunakan berat, tinggi, usia, dan jenis kelamin Anda untuk memperkirakan target kalori dan makro harian dengan tingkat aktivitas sedang.';
 
   @override
   String get nutritionSourcesTitle => 'Bagaimana target ini dihitung';
 
   @override
-  String get nutritionSourcesBody =>
-      'Kalori harian menggunakan persamaan energi istirahat Mifflin–St Jeor dengan faktor aktivitas fisik sedang (sekitar 1,55). Protein diperkirakan mendekati 1,8 g per kg berat badan untuk orang dewasa aktif. Lemak ditetapkan mendekati 25% kalori, dengan karbohidrat mengisi sisanya — dalam rentang panduan diet yang umum.';
+  String get nutritionSourcesBody => 'Kalori harian menggunakan persamaan energi istirahat Mifflin–St Jeor dengan faktor aktivitas fisik sedang (sekitar 1,55). Protein diperkirakan mendekati 1,8 g per kg berat badan untuk orang dewasa aktif. Lemak ditetapkan mendekati 25% kalori, dengan karbohidrat mengisi sisanya — dalam rentang panduan diet yang umum.';
 
   @override
-  String get nutritionSourcesDisclaimer =>
-      'Angka-angka ini hanya perkiraan kesejahteraan umum. Bukan diagnosis, resep, atau pengganti saran dari dokter atau ahli gizi yang berkualifikasi.';
+  String get nutritionSourcesDisclaimer => 'Angka-angka ini hanya perkiraan kesejahteraan umum. Bukan diagnosis, resep, atau pengganti saran dari dokter atau ahli gizi yang berkualifikasi.';
 
   @override
   String get nutritionSetupSave => 'Simpan Sasaran';
@@ -1503,12 +1438,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get profileDeleteAccountConfirmTitle => 'Hapus akun Anda?';
 
   @override
-  String get profileDeleteAccountConfirmBody =>
-      'Ini menghapus secara permanen akun dan semua data Anda, termasuk rutinitas tersimpan, catatan makanan, dan riwayat chat. Tindakan ini tidak dapat dibatalkan.';
+  String get profileDeleteAccountConfirmBody => 'Ini menghapus secara permanen akun dan semua data Anda, termasuk rutinitas tersimpan, catatan makanan, dan riwayat chat. Tindakan ini tidak dapat dibatalkan.';
 
   @override
-  String get profileDeleteAccountPasswordPrompt =>
-      'Masukkan kata sandi Anda untuk mengonfirmasi.';
+  String get profileDeleteAccountPasswordPrompt => 'Masukkan kata sandi Anda untuk mengonfirmasi.';
 
   @override
   String get profileDeleteAccountPasswordLabel => 'Kata sandi';
@@ -1541,16 +1474,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get profileStatWorkouts => 'Latihan';
 
   @override
-  String get streakDayOneStarted =>
-      'Hari pertama dimulai — kembali besok untuk membangun rangkaian Anda.';
+  String get streakDayOneStarted => 'Hari pertama dimulai — kembali besok untuk membangun rangkaian Anda.';
 
   @override
-  String get streakRebuild =>
-      'Anda aktif kemarin — catat makanan atau selesaikan latihan hari ini untuk membangun kembali rangkaian Anda.';
+  String get streakRebuild => 'Anda aktif kemarin — catat makanan atau selesaikan latihan hari ini untuk membangun kembali rangkaian Anda.';
 
   @override
-  String get streakStart =>
-      'Catat makanan atau selesaikan latihan untuk memulai rangkaian aktif Anda.';
+  String get streakStart => 'Catat makanan atau selesaikan latihan untuk memulai rangkaian aktif Anda.';
 
   @override
   String streakLongRun(int days) {
@@ -1584,12 +1514,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get editProfileName => 'Nama';
 
   @override
-  String get editProfileFootnote =>
-      'Perubahan disimpan ke akun Anda dan akan ditampilkan di Beranda/Profil.';
+  String get editProfileFootnote => 'Perubahan disimpan ke akun Anda dan akan ditampilkan di Beranda/Profil.';
 
   @override
-  String get editProfileSaveFailed =>
-      'Profil tidak dapat diperbarui. Silakan coba lagi.';
+  String get editProfileSaveFailed => 'Profil tidak dapat diperbarui. Silakan coba lagi.';
 
   @override
   String get languageTitle => 'Bahasa';
@@ -1598,8 +1526,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get languageSystem => 'Bahasa perangkat';
 
   @override
-  String get languageSystemSubtitle =>
-      'Ikuti bahasa yang digunakan di ponsel Anda';
+  String get languageSystemSubtitle => 'Ikuti bahasa yang digunakan di ponsel Anda';
 
   @override
   String get languageEnglish => 'Bahasa Inggris';
@@ -1611,8 +1538,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get insightStartFuelingTitle => 'Mulai penuhi asupan hari ini';
 
   @override
-  String get insightStartFuelingBody =>
-      'Anda masih memiliki seluruh anggaran kalori. Pindai atau catat makanan pertama Anda agar tetap sesuai target.';
+  String get insightStartFuelingBody => 'Anda masih memiliki seluruh anggaran kalori. Pindai atau catat makanan pertama Anda agar tetap sesuai target.';
 
   @override
   String get insightAboveTargetTitle => 'Di atas target hari ini';
@@ -1650,8 +1576,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get insightWeeklyRhythmTitle => 'Bangun ritme mingguan';
 
   @override
-  String get insightWeeklyRhythmBody =>
-      'Catat makanan sepanjang minggu agar Celia dapat menemukan pola dan membimbing Anda dengan lebih baik.';
+  String get insightWeeklyRhythmBody => 'Catat makanan sepanjang minggu agar Celia dapat menemukan pola dan membimbing Anda dengan lebih baik.';
 
   @override
   String get insightWeeklyTrendTitle => 'Tren mingguan';
@@ -1690,48 +1615,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanConsentTitle => 'Sebelum memindai';
 
   @override
-  String get bodyScanConsentBody =>
-      'Pemindaian tubuh memperkirakan komposisi tubuh Anda dari dua foto. Berikut yang terjadi pada foto tersebut.';
+  String get bodyScanConsentBody => 'Pemindaian tubuh memperkirakan komposisi tubuh Anda dari dua foto. Berikut yang terjadi pada foto tersebut.';
 
   @override
   String get bodyScanConsentPhotosTitle => 'Dua foto, diambil oleh Anda';
 
   @override
-  String get bodyScanConsentPhotosBody =>
-      'Satu menghadap kamera, satu lagi dari sisi kanan Anda. Kenakan pakaian yang pas di badan agar garis tubuh Anda terlihat jelas.';
+  String get bodyScanConsentPhotosBody => 'Satu menghadap kamera, satu lagi dari sisi kanan Anda. Kenakan pakaian yang pas di badan agar garis tubuh Anda terlihat jelas.';
 
   @override
   String get bodyScanConsentProcessingTitle => 'Dianalisis oleh Bodygram';
 
   @override
-  String get bodyScanConsentProcessingBody =>
-      'Foto Anda dikirim ke penyedia layanan pemindaian kami, Bodygram, untuk memperkirakan ukuran tubuh Anda. Foto tersebut tidak digunakan untuk hal lain.';
+  String get bodyScanConsentProcessingBody => 'Foto Anda dikirim ke penyedia layanan pemindaian kami, Bodygram, untuk memperkirakan ukuran tubuh Anda. Foto tersebut tidak digunakan untuk hal lain.';
 
   @override
   String get bodyScanConsentStorageTitle => 'Foto Anda tidak pernah disimpan';
 
   @override
-  String get bodyScanConsentStorageBody =>
-      'Celia tidak menyimpannya. Hanya ukuran dari pemindaian yang disimpan ke akun, dan menghapus akun akan menghapusnya.';
+  String get bodyScanConsentStorageBody => 'Celia tidak menyimpannya. Hanya ukuran dari pemindaian yang disimpan ke akun, dan menghapus akun akan menghapusnya.';
 
   @override
-  String get bodyScanConsentAgeTitle =>
-      'Anda harus berusia 18 tahun atau lebih';
+  String get bodyScanConsentAgeTitle => 'Anda harus berusia 18 tahun atau lebih';
 
   @override
-  String get bodyScanConsentAgeBody =>
-      'Pemindaian tubuh tidak tersedia bagi yang berusia di bawah 18 tahun.';
+  String get bodyScanConsentAgeBody => 'Pemindaian tubuh tidak tersedia bagi yang berusia di bawah 18 tahun.';
 
   @override
-  String get bodyScanConsentAgree =>
-      'Saya memahami dan menyetujui foto saya dianalisis';
+  String get bodyScanConsentAgree => 'Saya memahami dan menyetujui foto saya dianalisis';
 
   @override
   String get bodyScanStatsTitle => 'Konfirmasi detail Anda';
 
   @override
-  String get bodyScanStatsBody =>
-      'Data ini langsung digunakan dalam perkiraan, jadi berat badan yang sudah tidak terbaru akan memengaruhi hasil Anda.';
+  String get bodyScanStatsBody => 'Data ini langsung digunakan dalam perkiraan, jadi berat badan yang sudah tidak terbaru akan memengaruhi hasil Anda.';
 
   @override
   String get bodyScanStatsHeight => 'Tinggi badan';
@@ -1746,8 +1663,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanStatsSex => 'Jenis kelamin';
 
   @override
-  String get bodyScanStatsSexNote =>
-      'Model pemindaian ini hanya dibuat berdasarkan dua kelompok referensi. Pilih yang paling mendekati tubuh Anda; pilihan ini memengaruhi perkiraan, bukan cara Celia memperlakukan Anda.';
+  String get bodyScanStatsSexNote => 'Model pemindaian ini hanya dibuat berdasarkan dua kelompok referensi. Pilih yang paling mendekati tubuh Anda; pilihan ini memengaruhi perkiraan, bukan cara Celia memperlakukan Anda.';
 
   @override
   String get bodyScanStatsFemale => 'Perempuan';
@@ -1756,23 +1672,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanStatsMale => 'Laki-laki';
 
   @override
-  String get bodyScanStatsInvalid =>
-      'Masukkan tinggi badan, berat badan, dan usia yang valid. Anda harus berusia 18 tahun atau lebih untuk melakukan pemindaian.';
+  String get bodyScanStatsInvalid => 'Masukkan tinggi badan, berat badan, dan usia yang valid. Anda harus berusia 18 tahun atau lebih untuk melakukan pemindaian.';
 
   @override
   String get bodyScanCaptureFrontTitle => 'Menghadap kamera';
 
   @override
-  String get bodyScanCaptureRightTitle =>
-      'Berputar ke kiri, sisi kanan menghadap kamera';
+  String get bodyScanCaptureRightTitle => 'Berputar ke kiri, sisi kanan menghadap kamera';
 
   @override
-  String get bodyScanCaptureHowTo =>
-      'Letakkan ponsel Anda sekitar 3 m dari posisi Anda, mundur hingga seluruh tubuh masuk dalam garis panduan, lalu mulai timer.';
+  String get bodyScanCaptureHowTo => 'Letakkan ponsel Anda sekitar 3 m dari posisi Anda, mundur hingga seluruh tubuh masuk dalam garis panduan, lalu mulai timer.';
 
   @override
-  String get bodyScanCaptureTips =>
-      'Kenakan pakaian yang pas di badan, gunakan latar belakang polos dan pencahayaan yang baik serta merata, lalu jauhkan lengan sedikit dari sisi tubuh.';
+  String get bodyScanCaptureTips => 'Kenakan pakaian yang pas di badan, gunakan latar belakang polos dan pencahayaan yang baik serta merata, lalu jauhkan lengan sedikit dari sisi tubuh.';
 
   @override
   String get bodyScanLevelOk => 'Phone is upright — hold still';
@@ -1808,15 +1720,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanProcessingTitle => 'Menganalisis pemindaian Anda';
 
   @override
-  String get bodyScanProcessingBody =>
-      'Memperkirakan ukuran tubuh Anda. Proses ini membutuhkan waktu hingga satu menit.';
+  String get bodyScanProcessingBody => 'Memperkirakan ukuran tubuh Anda. Proses ini membutuhkan waktu hingga satu menit.';
 
   @override
   String get bodyScanResultTitle => 'Pemindaian tubuh Anda';
 
   @override
-  String get bodyScanResultSubtitle =>
-      'Diperkirakan dari foto Anda. Sebaiknya gunakan untuk mengikuti tren dari waktu ke waktu.';
+  String get bodyScanResultSubtitle => 'Diperkirakan dari foto Anda. Sebaiknya gunakan untuk mengikuti tren dari waktu ke waktu.';
 
   @override
   String get bodyScanBodyFat => 'Lemak tubuh';
@@ -1888,8 +1798,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanEmptyTitle => 'Lihat perubahan tubuh Anda';
 
   @override
-  String get bodyScanEmptyBody =>
-      'Dua foto memberikan perkiraan lemak tubuh, massa tanpa lemak, dan pengukuran utama tubuh Anda, ditampilkan pada gambar tubuh yang dapat dibandingkan dari waktu ke waktu.';
+  String get bodyScanEmptyBody => 'Dua foto memberikan perkiraan lemak tubuh, massa tanpa lemak, dan pengukuran utama tubuh Anda, ditampilkan pada gambar tubuh yang dapat dibandingkan dari waktu ke waktu.';
 
   @override
   String get bodyScanLatestTitle => 'Pemindaian terbaru';
@@ -1904,8 +1813,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanRescanCta => 'Pindai lagi';
 
   @override
-  String get bodyScanRescanHint =>
-      'Komposisi tubuh berubah secara perlahan. Pemindaian sekitar sebulan sekali memberikan perbandingan yang paling bermakna.';
+  String get bodyScanRescanHint => 'Komposisi tubuh berubah secara perlahan. Pemindaian sekitar sebulan sekali memberikan perbandingan yang paling bermakna.';
 
   @override
   String bodyScanDeltaSinceLast(String value) {
@@ -1919,52 +1827,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanSourcesTitle => 'Cara penghitungan ini dilakukan';
 
   @override
-  String get bodyScanSourcesBody =>
-      'Foto Anda digunakan untuk memperkirakan bentuk tubuh, lalu lemak tubuh dan massa tanpa lemak diperkirakan berdasarkan bentuk tersebut serta tinggi, berat, usia, dan jenis kelamin Anda. Massa tanpa lemak mencakup otot, air, tulang, dan organ secara keseluruhan, bukan protein saja.';
+  String get bodyScanSourcesBody => 'Foto Anda digunakan untuk memperkirakan bentuk tubuh, lalu lemak tubuh dan massa tanpa lemak diperkirakan berdasarkan bentuk tersebut serta tinggi, berat, usia, dan jenis kelamin Anda. Massa tanpa lemak mencakup otot, air, tulang, dan organ secara keseluruhan, bukan protein saja.';
 
   @override
-  String get bodyScanDisclaimer =>
-      'Ini adalah perkiraan, bukan pengukuran medis. Studi tentang metode ini melaporkan kesalahan rata-rata sekitar 3,5% lemak tubuh dibandingkan pemindaian DXA klinis, dan kesesuaiannya lebih rendah untuk melacak perubahan daripada satu hasil pengukuran. Bukan untuk diagnosis. Bicarakan keputusan terkait kesehatan dengan tenaga kesehatan profesional.';
+  String get bodyScanDisclaimer => 'Ini adalah perkiraan, bukan pengukuran medis. Studi tentang metode ini melaporkan kesalahan rata-rata sekitar 3,5% lemak tubuh dibandingkan pemindaian DXA klinis, dan kesesuaiannya lebih rendah untuk melacak perubahan daripada satu hasil pengukuran. Bukan untuk diagnosis. Bicarakan keputusan terkait kesehatan dengan tenaga kesehatan profesional.';
 
   @override
-  String get bodyScanErrorCameraPermission =>
-      'Celia memerlukan akses kamera untuk memindai tubuh Anda.';
+  String get bodyScanErrorCameraPermission => 'Celia memerlukan akses kamera untuk memindai tubuh Anda.';
 
   @override
-  String get bodyScanErrorNoCamera =>
-      'Tidak ada kamera yang tersedia di perangkat ini.';
+  String get bodyScanErrorNoCamera => 'Tidak ada kamera yang tersedia di perangkat ini.';
 
   @override
-  String get bodyScanErrorFraming =>
-      'Seluruh tubuh Anda harus terlihat dalam bingkai. Jauhkan ponsel dan pastikan kepala serta kaki Anda terlihat.';
+  String get bodyScanErrorFraming => 'Seluruh tubuh Anda harus terlihat dalam bingkai. Jauhkan ponsel dan pastikan kepala serta kaki Anda terlihat.';
 
   @override
-  String get bodyScanErrorQuality =>
-      'Foto terlalu gelap atau buram. Cari pencahayaan yang lebih terang dan merata, lalu tetap diam saat penghitung waktu berjalan.';
+  String get bodyScanErrorQuality => 'Foto terlalu gelap atau buram. Cari pencahayaan yang lebih terang dan merata, lalu tetap diam saat penghitung waktu berjalan.';
 
   @override
-  String get bodyScanErrorPose =>
-      'Posisi Anda kurang tepat. Berdirilah tegak menghadap kamera dengan lengan sedikit menjauh dari sisi tubuh, lalu berputar sepenuhnya ke kanan untuk foto kedua.';
+  String get bodyScanErrorPose => 'Posisi Anda kurang tepat. Berdirilah tegak menghadap kamera dengan lengan sedikit menjauh dari sisi tubuh, lalu berputar sepenuhnya ke kanan untuk foto kedua.';
 
   @override
-  String get bodyScanErrorClothing =>
-      'Pakaian longgar menyamarkan bentuk tubuh Anda. Pakaian yang pas memberikan hasil pemindaian yang dapat digunakan.';
+  String get bodyScanErrorClothing => 'Pakaian longgar menyamarkan bentuk tubuh Anda. Pakaian yang pas memberikan hasil pemindaian yang dapat digunakan.';
 
   @override
-  String get bodyScanErrorPhotoUnknown =>
-      'Foto tersebut tidak dapat digunakan. Coba lagi dengan latar belakang polos dan pencahayaan yang baik.';
+  String get bodyScanErrorPhotoUnknown => 'Foto tersebut tidak dapat digunakan. Coba lagi dengan latar belakang polos dan pencahayaan yang baik.';
 
   @override
-  String get bodyScanErrorCaptureFailed =>
-      'Could not save that photo. Start the timer and try again.';
+  String get bodyScanErrorCaptureFailed => 'Could not save that photo. Start the timer and try again.';
 
   @override
-  String get bodyScanErrorPhotosTooLarge =>
-      'Foto tersebut terlalu besar untuk diunggah. Coba lagi.';
+  String get bodyScanErrorPhotosTooLarge => 'Foto tersebut terlalu besar untuk diunggah. Coba lagi.';
 
   @override
-  String get bodyScanErrorQuota =>
-      'Kuota pemindaian Anda untuk periode ini telah habis. Anda dapat memindai lagi setelah kuota diatur ulang.';
+  String get bodyScanErrorQuota => 'Kuota pemindaian Anda untuk periode ini telah habis. Anda dapat memindai lagi setelah kuota diatur ulang.';
 
   @override
   String get bodyScanPaywallTitle => 'Body scan access';
@@ -1973,8 +1869,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanPaywallHeadline => 'Buy one body scan';
 
   @override
-  String get bodyScanPaywallBody =>
-      'Each scan costs a store purchase. Premium membership does not include body scans — anyone can buy them separately.';
+  String get bodyScanPaywallBody => 'Each scan costs a store purchase. Premium membership does not include body scans — anyone can buy them separately.';
 
   @override
   String bodyScanPaywallRemaining(int count) {
@@ -1990,15 +1885,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanPaywallPriceFallback => '€7.99';
 
   @override
-  String get bodyScanPaywallStoreUnavailable =>
-      'The store product is not available on this device yet. You can still redeem a code below.';
+  String get bodyScanPaywallStoreUnavailable => 'The store product is not available on this device yet. You can still redeem a code below.';
 
   @override
   String get bodyScanPaywallCodeTitle => 'Have a free code?';
 
   @override
-  String get bodyScanPaywallCodeBody =>
-      'Coaches and trials can unlock scans with a code. Enter it here.';
+  String get bodyScanPaywallCodeBody => 'Coaches and trials can unlock scans with a code. Enter it here.';
 
   @override
   String get bodyScanPaywallCodeHint => 'CODE';
@@ -2007,12 +1900,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanPaywallRedeem => 'Redeem code';
 
   @override
-  String get bodyScanPaywallLoadFailed =>
-      'Could not load scan access. Pull to refresh or try again.';
+  String get bodyScanPaywallLoadFailed => 'Could not load scan access. Pull to refresh or try again.';
 
   @override
-  String get bodyScanPaywallPurchaseFailed =>
-      'Purchase could not be completed. Try again.';
+  String get bodyScanPaywallPurchaseFailed => 'Purchase could not be completed. Try again.';
 
   @override
   String bodyScanPaywallPurchaseOk(int count) {
@@ -2031,31 +1922,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get bodyScanPaywallOpen => 'Buy or redeem a scan';
 
   @override
-  String get bodyScanErrorAge =>
-      'Pemindaian tubuh hanya tersedia bagi pengguna berusia 18 tahun ke atas.';
+  String get bodyScanErrorAge => 'Pemindaian tubuh hanya tersedia bagi pengguna berusia 18 tahun ke atas.';
 
   @override
-  String get bodyScanErrorStats =>
-      'Periksa tinggi, berat, usia, dan jenis kelamin Anda, lalu coba lagi.';
+  String get bodyScanErrorStats => 'Periksa tinggi, berat, usia, dan jenis kelamin Anda, lalu coba lagi.';
 
   @override
   String get bodyScanErrorSignedIn => 'Silakan masuk lagi untuk memindai.';
 
   @override
-  String get bodyScanErrorUnavailable =>
-      'Pemindaian tubuh sedang tidak tersedia.';
+  String get bodyScanErrorUnavailable => 'Pemindaian tubuh sedang tidak tersedia.';
 
   @override
-  String get bodyScanErrorNetwork =>
-      'Tidak dapat terhubung ke Celia. Periksa koneksi Anda dan coba lagi.';
+  String get bodyScanErrorNetwork => 'Tidak dapat terhubung ke Celia. Periksa koneksi Anda dan coba lagi.';
 
   @override
-  String get bodyScanErrorServer =>
-      'Terjadi masalah dengan pemindaian Anda. Silakan coba lagi.';
+  String get bodyScanErrorServer => 'Terjadi masalah dengan pemindaian Anda. Silakan coba lagi.';
 
   @override
-  String get bodyScanErrorLoadHistory =>
-      'Tidak dapat memuat pemindaian sebelumnya.';
+  String get bodyScanErrorLoadHistory => 'Tidak dapat memuat pemindaian sebelumnya.';
 
   @override
   String get profileBodyScan => 'Pemindaian tubuh';
@@ -2099,23 +1984,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get obConsentTitle => 'Before we start';
 
   @override
-  String get obConsentBody =>
-      'Celia builds your nutrition, training and coaching plans from what you tell us here. You can change any answer later in your profile.';
+  String get obConsentBody => 'Celia builds your nutrition, training and coaching plans from what you tell us here. You can change any answer later in your profile.';
 
   @override
   String get obDisclaimerTitle => 'Not medical advice';
 
   @override
-  String get obDisclaimerBody =>
-      'Celia is a wellbeing coach, not a doctor. It does not diagnose, treat or prescribe. Speak to a health professional before changing your diet or training if you are pregnant, injured, or managing a medical condition.';
+  String get obDisclaimerBody => 'Celia is a wellbeing coach, not a doctor. It does not diagnose, treat or prescribe. Speak to a health professional before changing your diet or training if you are pregnant, injured, or managing a medical condition.';
 
   @override
-  String get obAcceptTerms =>
-      'I accept the Terms & Conditions and the Privacy Policy';
+  String get obAcceptTerms => 'I accept the Terms & Conditions and the Privacy Policy';
 
   @override
-  String get obAcceptDisclaimer =>
-      'I understand Celia does not provide medical advice';
+  String get obAcceptDisclaimer => 'I understand Celia does not provide medical advice';
 
   @override
   String get obConsentRequired => 'Please accept both to continue';
@@ -2124,8 +2005,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get obPhysicalTitle => 'Your body';
 
   @override
-  String get obPhysicalBody =>
-      'Used to estimate how much energy you burn at rest.';
+  String get obPhysicalBody => 'Used to estimate how much energy you burn at rest.';
 
   @override
   String get obBmrTitle => 'Estimated basal metabolism';
@@ -2136,15 +2016,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get obBmrExplainer =>
-      'Mifflin–St Jeor formula. Your daily target adds your activity and your goal on top of this.';
+  String get obBmrExplainer => 'Mifflin–St Jeor formula. Your daily target adds your activity and your goal on top of this.';
 
   @override
   String get obGoalTitle => 'Your main goal';
 
   @override
-  String get obGoalBody =>
-      'This decides whether your plan runs at a deficit, at maintenance, or at a surplus.';
+  String get obGoalBody => 'This decides whether your plan runs at a deficit, at maintenance, or at a surplus.';
 
   @override
   String get obGoalLoseWeight => 'Lose weight';
@@ -2189,12 +2067,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get obAllergiesLabel => 'Food allergies';
 
   @override
-  String get obEatingDisorderQuestion =>
-      'Have you ever been treated for an eating disorder?';
+  String get obEatingDisorderQuestion => 'Have you ever been treated for an eating disorder?';
 
   @override
-  String get obEatingDisorderWhy =>
-      'If yes, Celia keeps your calories at maintenance instead of suggesting a deficit, and avoids weight-focused language.';
+  String get obEatingDisorderWhy => 'If yes, Celia keeps your calories at maintenance instead of suggesting a deficit, and avoids weight-focused language.';
 
   @override
   String get obNutritionMode => 'Who plans your meals?';
@@ -2370,8 +2246,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get obNotificationsTitle => 'Notifications';
 
   @override
-  String get obNotificationsBody =>
-      'Choose what you want to hear about. You can change this any time.';
+  String get obNotificationsBody => 'Choose what you want to hear about. You can change this any time.';
 
   @override
   String get obNotifyMeals => 'Meal reminders';
@@ -2389,15 +2264,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get obNotifyCoach => 'Messages from Celia';
 
   @override
-  String get obNotificationsPending =>
-      'We are saving your choices now. Reminders start arriving when delivery is switched on in a coming update.';
+  String get obNotificationsPending => 'We are saving your choices now. Reminders start arriving when delivery is switched on in a coming update.';
 
   @override
   String get obWearablesTitle => 'Connect a wearable';
 
   @override
-  String get obWearablesBody =>
-      'Optional. Tell us what you use and we will connect it as soon as support is ready.';
+  String get obWearablesBody => 'Optional. Tell us what you use and we will connect it as soon as support is ready.';
 
   @override
   String get obWearableNone => 'Not now';
@@ -2423,8 +2296,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get obSummaryCoaching => 'Coaching';
 
   @override
-  String get obSummaryEditLater =>
-      'You can change any of this later in your profile.';
+  String get obSummaryEditLater => 'You can change any of this later in your profile.';
 
   @override
   String get obFirstRecommendation => 'Your first step today';
@@ -2445,8 +2317,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get obRecoCheckIn =>
-      'Take five minutes to check in with how you feel.';
+  String get obRecoCheckIn => 'Take five minutes to check in with how you feel.';
 
   @override
   String get obEquipmentMode => 'Do you train with equipment?';
@@ -2461,8 +2332,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get obEquipmentWhich => 'What do you have?';
 
   @override
-  String get obEquipmentRequired =>
-      'Choose bodyweight or pick at least one item';
+  String get obEquipmentRequired => 'Choose bodyweight or pick at least one item';
 
   @override
   String get obEquipDumbbell => 'Dumbbells';

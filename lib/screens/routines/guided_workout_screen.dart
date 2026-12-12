@@ -177,6 +177,10 @@ class _GuidedWorkoutScreenState extends State<GuidedWorkoutScreen>
 
       _plan = WorkoutPlan.from(prepared);
       _phaseIndex = 0;
+      final voice = _voiceCoach;
+      if (voice != null) {
+        unawaited(voice.prefetchPlan(_plan));
+      }
 
       setState(() => _isLoading = false);
       await WakelockPlus.enable();

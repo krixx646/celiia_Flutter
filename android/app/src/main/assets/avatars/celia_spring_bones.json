@@ -1,0 +1,1457 @@
+{
+  "version": 1,
+  "specVersion": "1.0",
+  "humanoid": {
+    "hips": {
+      "node": 1,
+      "name": "J_Bip_C_Hips"
+    },
+    "spine": {
+      "node": 2,
+      "name": "J_Bip_C_Spine"
+    },
+    "chest": {
+      "node": 3,
+      "name": "J_Bip_C_Chest"
+    },
+    "upperChest": {
+      "node": 4,
+      "name": "J_Bip_C_UpperChest"
+    },
+    "neck": {
+      "node": 9,
+      "name": "J_Bip_C_Neck"
+    },
+    "head": {
+      "node": 10,
+      "name": "J_Bip_C_Head"
+    },
+    "leftEye": {
+      "node": 11,
+      "name": "J_Adj_L_FaceEye"
+    },
+    "rightEye": {
+      "node": 12,
+      "name": "J_Adj_R_FaceEye"
+    },
+    "leftUpperLeg": {
+      "node": 96,
+      "name": "J_Bip_L_UpperLeg"
+    },
+    "leftLowerLeg": {
+      "node": 97,
+      "name": "J_Bip_L_LowerLeg"
+    },
+    "leftFoot": {
+      "node": 98,
+      "name": "J_Bip_L_Foot"
+    },
+    "leftToes": {
+      "node": 99,
+      "name": "J_Bip_L_ToeBase"
+    },
+    "rightUpperLeg": {
+      "node": 100,
+      "name": "J_Bip_R_UpperLeg"
+    },
+    "rightLowerLeg": {
+      "node": 101,
+      "name": "J_Bip_R_LowerLeg"
+    },
+    "rightFoot": {
+      "node": 102,
+      "name": "J_Bip_R_Foot"
+    },
+    "rightToes": {
+      "node": 103,
+      "name": "J_Bip_R_ToeBase"
+    },
+    "leftShoulder": {
+      "node": 58,
+      "name": "J_Bip_L_Shoulder"
+    },
+    "leftUpperArm": {
+      "node": 59,
+      "name": "J_Bip_L_UpperArm"
+    },
+    "leftLowerArm": {
+      "node": 60,
+      "name": "J_Bip_L_LowerArm"
+    },
+    "leftHand": {
+      "node": 61,
+      "name": "J_Bip_L_Hand"
+    },
+    "rightShoulder": {
+      "node": 77,
+      "name": "J_Bip_R_Shoulder"
+    },
+    "rightUpperArm": {
+      "node": 78,
+      "name": "J_Bip_R_UpperArm"
+    },
+    "rightLowerArm": {
+      "node": 79,
+      "name": "J_Bip_R_LowerArm"
+    },
+    "rightHand": {
+      "node": 80,
+      "name": "J_Bip_R_Hand"
+    },
+    "leftThumbMetacarpal": {
+      "node": 74,
+      "name": "J_Bip_L_Thumb1"
+    },
+    "leftThumbProximal": {
+      "node": 75,
+      "name": "J_Bip_L_Thumb2"
+    },
+    "leftThumbDistal": {
+      "node": 76,
+      "name": "J_Bip_L_Thumb3"
+    },
+    "leftIndexProximal": {
+      "node": 62,
+      "name": "J_Bip_L_Index1"
+    },
+    "leftIndexIntermediate": {
+      "node": 63,
+      "name": "J_Bip_L_Index2"
+    },
+    "leftIndexDistal": {
+      "node": 64,
+      "name": "J_Bip_L_Index3"
+    },
+    "leftMiddleProximal": {
+      "node": 68,
+      "name": "J_Bip_L_Middle1"
+    },
+    "leftMiddleIntermediate": {
+      "node": 69,
+      "name": "J_Bip_L_Middle2"
+    },
+    "leftMiddleDistal": {
+      "node": 70,
+      "name": "J_Bip_L_Middle3"
+    },
+    "leftRingProximal": {
+      "node": 71,
+      "name": "J_Bip_L_Ring1"
+    },
+    "leftRingIntermediate": {
+      "node": 72,
+      "name": "J_Bip_L_Ring2"
+    },
+    "leftRingDistal": {
+      "node": 73,
+      "name": "J_Bip_L_Ring3"
+    },
+    "leftLittleProximal": {
+      "node": 65,
+      "name": "J_Bip_L_Little1"
+    },
+    "leftLittleIntermediate": {
+      "node": 66,
+      "name": "J_Bip_L_Little2"
+    },
+    "leftLittleDistal": {
+      "node": 67,
+      "name": "J_Bip_L_Little3"
+    },
+    "rightThumbMetacarpal": {
+      "node": 93,
+      "name": "J_Bip_R_Thumb1"
+    },
+    "rightThumbProximal": {
+      "node": 94,
+      "name": "J_Bip_R_Thumb2"
+    },
+    "rightThumbDistal": {
+      "node": 95,
+      "name": "J_Bip_R_Thumb3"
+    },
+    "rightIndexProximal": {
+      "node": 81,
+      "name": "J_Bip_R_Index1"
+    },
+    "rightIndexIntermediate": {
+      "node": 82,
+      "name": "J_Bip_R_Index2"
+    },
+    "rightIndexDistal": {
+      "node": 83,
+      "name": "J_Bip_R_Index3"
+    },
+    "rightMiddleProximal": {
+      "node": 87,
+      "name": "J_Bip_R_Middle1"
+    },
+    "rightMiddleIntermediate": {
+      "node": 88,
+      "name": "J_Bip_R_Middle2"
+    },
+    "rightMiddleDistal": {
+      "node": 89,
+      "name": "J_Bip_R_Middle3"
+    },
+    "rightRingProximal": {
+      "node": 90,
+      "name": "J_Bip_R_Ring1"
+    },
+    "rightRingIntermediate": {
+      "node": 91,
+      "name": "J_Bip_R_Ring2"
+    },
+    "rightRingDistal": {
+      "node": 92,
+      "name": "J_Bip_R_Ring3"
+    },
+    "rightLittleProximal": {
+      "node": 84,
+      "name": "J_Bip_R_Little1"
+    },
+    "rightLittleIntermediate": {
+      "node": 85,
+      "name": "J_Bip_R_Little2"
+    },
+    "rightLittleDistal": {
+      "node": 86,
+      "name": "J_Bip_R_Little3"
+    }
+  },
+  "colliders": [
+    {
+      "node": 2,
+      "name": "J_Bip_C_Spine",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.137731642
+    },
+    {
+      "node": 4,
+      "name": "J_Bip_C_UpperChest",
+      "offset": [
+        0.0,
+        0.0,
+        0.0114776371
+      ],
+      "radius": 0.114776373
+    },
+    {
+      "node": 4,
+      "name": "J_Bip_C_UpperChest",
+      "offset": [
+        0.0573881865,
+        0.07460464,
+        -0.0114776371
+      ],
+      "radius": 0.08034346
+    },
+    {
+      "node": 4,
+      "name": "J_Bip_C_UpperChest",
+      "offset": [
+        -0.0573881865,
+        0.07460464,
+        -0.0114776371
+      ],
+      "radius": 0.08034346
+    },
+    {
+      "node": 9,
+      "name": "J_Bip_C_Neck",
+      "offset": [
+        0.0,
+        0.03443291,
+        0.0149209285
+      ],
+      "radius": 0.0573881865
+    },
+    {
+      "node": 10,
+      "name": "J_Bip_C_Head",
+      "offset": [
+        0.0,
+        0.116851859,
+        -0.0168266669
+      ],
+      "radius": 0.116851859
+    },
+    {
+      "node": 59,
+      "name": "J_Bip_L_UpperArm",
+      "offset": [
+        0.0,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 59,
+      "name": "J_Bip_L_UpperArm",
+      "offset": [
+        0.0860823,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 59,
+      "name": "J_Bip_L_UpperArm",
+      "offset": [
+        0.1721646,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 60,
+      "name": "J_Bip_L_LowerArm",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 60,
+      "name": "J_Bip_L_LowerArm",
+      "offset": [
+        0.0573881976,
+        0.0,
+        0.0
+      ],
+      "radius": 0.04017174
+    },
+    {
+      "node": 60,
+      "name": "J_Bip_L_LowerArm",
+      "offset": [
+        0.114776395,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 60,
+      "name": "J_Bip_L_LowerArm",
+      "offset": [
+        0.1721646,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 61,
+      "name": "J_Bip_L_Hand",
+      "offset": [
+        0.0229552779,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 78,
+      "name": "J_Bip_R_UpperArm",
+      "offset": [
+        0.0,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 78,
+      "name": "J_Bip_R_UpperArm",
+      "offset": [
+        -0.0860823,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 78,
+      "name": "J_Bip_R_UpperArm",
+      "offset": [
+        -0.1721646,
+        -0.011477639,
+        0.0
+      ],
+      "radius": 0.0573881976
+    },
+    {
+      "node": 79,
+      "name": "J_Bip_R_LowerArm",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 79,
+      "name": "J_Bip_R_LowerArm",
+      "offset": [
+        -0.0573881976,
+        0.0,
+        0.0
+      ],
+      "radius": 0.04017174
+    },
+    {
+      "node": 79,
+      "name": "J_Bip_R_LowerArm",
+      "offset": [
+        -0.114776395,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 79,
+      "name": "J_Bip_R_LowerArm",
+      "offset": [
+        -0.1721646,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    },
+    {
+      "node": 80,
+      "name": "J_Bip_R_Hand",
+      "offset": [
+        -0.0229552779,
+        0.0,
+        0.0
+      ],
+      "radius": 0.0344329178
+    }
+  ],
+  "colliderGroups": [
+    {
+      "name": "J_Bip_C_Spine",
+      "colliders": [
+        0
+      ]
+    },
+    {
+      "name": "J_Bip_C_UpperChest",
+      "colliders": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "J_Bip_C_Neck",
+      "colliders": [
+        4
+      ]
+    },
+    {
+      "name": "J_Bip_C_Head",
+      "colliders": [
+        5
+      ]
+    },
+    {
+      "name": "J_Bip_L_UpperArm",
+      "colliders": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "J_Bip_L_LowerArm",
+      "colliders": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "J_Bip_L_Hand",
+      "colliders": [
+        13
+      ]
+    },
+    {
+      "name": "J_Bip_R_UpperArm",
+      "colliders": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "name": "J_Bip_R_LowerArm",
+      "colliders": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "name": "J_Bip_R_Hand",
+      "colliders": [
+        21
+      ]
+    }
+  ],
+  "springs": [
+    {
+      "name": "Bust",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [],
+      "joints": [
+        {
+          "node": 5,
+          "name": "J_Sec_L_Bust1",
+          "hitRadius": 0.03136427,
+          "stiffness": 0.75,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.05
+        },
+        {
+          "node": 6,
+          "name": "J_Sec_L_Bust2",
+          "hitRadius": 0.03136427,
+          "stiffness": 0.75,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.05
+        },
+        {
+          "node": 107,
+          "name": "J_Sec_L_Bust2_end"
+        }
+      ]
+    },
+    {
+      "name": "Bust",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [],
+      "joints": [
+        {
+          "node": 7,
+          "name": "J_Sec_R_Bust1",
+          "hitRadius": 0.03136427,
+          "stiffness": 0.75,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.05
+        },
+        {
+          "node": 8,
+          "name": "J_Sec_R_Bust2",
+          "hitRadius": 0.03136427,
+          "stiffness": 0.75,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.05
+        },
+        {
+          "node": 108,
+          "name": "J_Sec_R_Bust2_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 13,
+          "name": "J_Sec_Hair1_01",
+          "hitRadius": 0.00431234157,
+          "stiffness": 0.802927136,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 14,
+          "name": "J_Sec_Hair2_01",
+          "hitRadius": 0.00431234157,
+          "stiffness": 0.802927136,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 15,
+          "name": "J_Sec_Hair3_01",
+          "hitRadius": 0.00431234157,
+          "stiffness": 0.802927136,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 109,
+          "name": "J_Sec_Hair3_01_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 16,
+          "name": "J_Sec_Hair1_02",
+          "hitRadius": 0.00663034432,
+          "stiffness": 0.8014948,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 17,
+          "name": "J_Sec_Hair2_02",
+          "hitRadius": 0.00663034432,
+          "stiffness": 0.8014948,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 18,
+          "name": "J_Sec_Hair3_02",
+          "hitRadius": 0.00663034432,
+          "stiffness": 0.8014948,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 110,
+          "name": "J_Sec_Hair3_02_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 19,
+          "name": "J_Sec_Hair1_03",
+          "hitRadius": 0.02831915,
+          "stiffness": 0.8036094,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 20,
+          "name": "J_Sec_Hair2_03",
+          "hitRadius": 0.02831915,
+          "stiffness": 0.8036094,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 21,
+          "name": "J_Sec_Hair3_03",
+          "hitRadius": 0.02831915,
+          "stiffness": 0.8036094,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 111,
+          "name": "J_Sec_Hair3_03_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 22,
+          "name": "J_Sec_Hair1_04",
+          "hitRadius": 0.00579736056,
+          "stiffness": 0.8,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 23,
+          "name": "J_Sec_Hair2_04",
+          "hitRadius": 0.00579736056,
+          "stiffness": 0.8,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 24,
+          "name": "J_Sec_Hair3_04",
+          "hitRadius": 0.00579736056,
+          "stiffness": 0.8,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 112,
+          "name": "J_Sec_Hair3_04_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 25,
+          "name": "J_Sec_Hair1_05",
+          "hitRadius": 0.004775753,
+          "stiffness": 0.800369263,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 26,
+          "name": "J_Sec_Hair2_05",
+          "hitRadius": 0.004775753,
+          "stiffness": 0.800369263,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 27,
+          "name": "J_Sec_Hair3_05",
+          "hitRadius": 0.004775753,
+          "stiffness": 0.800369263,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 113,
+          "name": "J_Sec_Hair3_05_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 28,
+          "name": "J_Sec_Hair1_06",
+          "hitRadius": 0.0116828643,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 29,
+          "name": "J_Sec_Hair2_06",
+          "hitRadius": 0.0116828643,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 30,
+          "name": "J_Sec_Hair3_06",
+          "hitRadius": 0.0116828643,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 114,
+          "name": "J_Sec_Hair3_06_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 31,
+          "name": "J_Sec_Hair1_07",
+          "hitRadius": 0.011682447,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 32,
+          "name": "J_Sec_Hair2_07",
+          "hitRadius": 0.011682447,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 33,
+          "name": "J_Sec_Hair3_07",
+          "hitRadius": 0.011682447,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 115,
+          "name": "J_Sec_Hair3_07_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 34,
+          "name": "J_Sec_Hair1_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 35,
+          "name": "J_Sec_Hair2_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 36,
+          "name": "J_Sec_Hair3_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 37,
+          "name": "J_Sec_Hair4_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 38,
+          "name": "J_Sec_Hair5_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 39,
+          "name": "J_Sec_Hair6_08",
+          "hitRadius": 0.04557197,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 116,
+          "name": "J_Sec_Hair6_08_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 40,
+          "name": "J_Sec_Hair1_09",
+          "hitRadius": 0.01869344,
+          "stiffness": 0.254934222,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 41,
+          "name": "J_Sec_Hair2_09",
+          "hitRadius": 0.01869344,
+          "stiffness": 0.254934222,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 42,
+          "name": "J_Sec_Hair3_09",
+          "hitRadius": 0.01869344,
+          "stiffness": 0.254934222,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 43,
+          "name": "J_Sec_Hair4_09",
+          "hitRadius": 0.01869344,
+          "stiffness": 0.254934222,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 44,
+          "name": "J_Sec_Hair5_09",
+          "hitRadius": 0.01869344,
+          "stiffness": 0.254934222,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 117,
+          "name": "J_Sec_Hair5_09_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 45,
+          "name": "J_Sec_Hair1_10",
+          "hitRadius": 0.0268672686,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 46,
+          "name": "J_Sec_Hair2_10",
+          "hitRadius": 0.0268672686,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 47,
+          "name": "J_Sec_Hair3_10",
+          "hitRadius": 0.0268672686,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 48,
+          "name": "J_Sec_Hair4_10",
+          "hitRadius": 0.0268672686,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 49,
+          "name": "J_Sec_Hair5_10",
+          "hitRadius": 0.0268672686,
+          "stiffness": 0.2519737,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 118,
+          "name": "J_Sec_Hair5_10_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 50,
+          "name": "J_Sec_Hair1_11",
+          "hitRadius": 0.0116851851,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 51,
+          "name": "J_Sec_Hair2_11",
+          "hitRadius": 0.0116851851,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 52,
+          "name": "J_Sec_Hair3_11",
+          "hitRadius": 0.0116851851,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 53,
+          "name": "J_Sec_Hair4_11",
+          "hitRadius": 0.0116851851,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 119,
+          "name": "J_Sec_Hair4_11_end"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "center": 0,
+      "centerName": "Root",
+      "colliderGroups": [
+        3,
+        4,
+        7,
+        5,
+        8,
+        6,
+        9,
+        1,
+        0,
+        2
+      ],
+      "joints": [
+        {
+          "node": 54,
+          "name": "J_Sec_Hair1_12",
+          "hitRadius": 0.0116851814,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 55,
+          "name": "J_Sec_Hair2_12",
+          "hitRadius": 0.0116851814,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 56,
+          "name": "J_Sec_Hair3_12",
+          "hitRadius": 0.0116851814,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 57,
+          "name": "J_Sec_Hair4_12",
+          "hitRadius": 0.0116851814,
+          "stiffness": 0.4,
+          "gravityPower": 0.0,
+          "gravityDir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "dragForce": 0.4
+        },
+        {
+          "node": 120,
+          "name": "J_Sec_Hair4_12_end"
+        }
+      ]
+    }
+  ]
+}

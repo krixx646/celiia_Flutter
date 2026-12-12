@@ -294,6 +294,7 @@ void main() {
     final google = MockGoogleSignIn();
     final account = MockGoogleAccount();
     final googleAuth = MockGoogleAuth();
+    when(() => google.signOut()).thenAnswer((_) async {});
     when(() => google.authenticate()).thenAnswer((_) async => account);
     when(() => account.authentication).thenReturn(googleAuth);
     when(() => googleAuth.idToken).thenReturn('idtoken');

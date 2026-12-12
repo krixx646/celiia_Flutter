@@ -333,7 +333,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatSpeechUnavailable => 'Rozpoznawanie mowy nie jest dostępne na tym urządzeniu.';
 
   @override
+  String get chatVoiceEmpty => 'Couldn\'t catch that. Hold the mic a bit longer and speak clearly.';
+
+  @override
+  String get chatVoiceFailed => 'Voice failed. Check your connection and try again.';
+
+  @override
   String get avatarModeReady => 'Gotowa';
+
+  @override
+  String get avatarModeGreeting => 'Hej! Jestem Celia. Gotowy na trening, zapisanie posiłku albo zaplanowanie dnia?';
 
   @override
   String get avatarModeThinking => 'Myśli…';

@@ -1,4 +1,4 @@
-package eu.thefit.celia.avatar
+                                                                                                        package eu.thefit.celia.avatar
 
 import android.content.Context
 import android.view.Choreographer
@@ -49,6 +49,8 @@ class CeliaAvatarPlatformView(
 
         /** Fraction of the model's height to show: head, shoulders, upper torso. */
         private const val BUST_FRACTION = 0.48f
+        /** Whole figure, head to toes, with a little headroom. */
+        private const val FULL_BODY_FRACTION = 1.04f
 
         /** How much of the viewport the bust fills, leaving a little margin. */
         private const val BUST_FILL = 0.85f
@@ -140,14 +142,25 @@ class CeliaAvatarPlatformView(
     private val channel = MethodChannel(messenger, CHANNEL)
     private val contextRef = context.applicationContext
 
-    private var faceEntity = 0
+    /** Every renderable with morph targets (Face can be several primitives). */
+    private var faceEntities: IntArray = IntArray(0)
     private var morphNames: List<String> = emptyList()
     private var morphWeights: FloatArray = FloatArray(0)
     private var framePosted = false
     private var avatarState = "idle"
+    private var fullBody = false
     private var swayPhase = 0f
+    private var lastFrameNanos = 0L
     /** Bust framing matrix; idle sway is applied on top of this each frame. */
     private var baseTransform: FloatArray? = null
+    private val springBones = CeliaSpringBones(context.applicationContext)
+    private var idleAnimStartNanos = 0L
+    private var idleAnimIndex = -1
+    private var talkAnimIndices = IntArray(0)
+    private var activeAnimIndex = -1
+    private var clipTime = 0f
+    /** Seconds each talk clip has already been on screen, so the mix stays even. */
+    private val talkPlayedSeconds = HashMap<Int, Float>()
 
     /**
      * False once the view leaves the window. ModelViewer installs its own
@@ -167,7 +180,8 @@ class CeliaAvatarPlatformView(
         modelViewer.scene.skybox = null
         modelViewer.renderer.clearOptions = modelViewer.renderer.clearOptions.apply {
             clear = true
-            clearColor = doubleArrayOf(1.0, 1.0, 1.0, 1.0)
+            // Soft warm gray — pure white made pale skin / white pants disappear.
+            clearColor = doubleArrayOf(0.17, 0.23, 0.34, 1.0)
         }
         // Post-processing tone maps the whole frame, and Filament's default
         // ACES curve turned the white clear colour beige and shifted the
@@ -235,6 +249,11 @@ class CeliaAvatarPlatformView(
                 avatarState = call.argument<String>("state") ?: "idle"
                 result.success(null)
             }
+            "setFraming" -> {
+                fullBody = call.argument<Boolean>("fullBody") ?: false
+                frameBust()
+                result.success(null)
+            }
             "setMorphs" -> {
                 val morphs = call.argument<Map<String, Any>>("morphs") ?: emptyMap()
                 applyMorphs(morphs)
@@ -263,6 +282,36 @@ class CeliaAvatarPlatformView(
         // or we mix unit-cube space with model-space head height and drift.
         frameBust()
         discoverFaceMorphs()
+        val asset = modelViewer.asset
+        idleAnimIndex = -1
+        talkAnimIndices = IntArray(0)
+        talkPlayedSeconds.clear()
+        activeAnimIndex = -1
+        clipTime = 0f
+        idleAnimStartNanos = 0L
+        if (asset != null) {
+            springBones.load(asset)
+            val tm = modelViewer.engine.transformManager
+            springBones.resetRestPose(tm)
+            val animator = modelViewer.animator
+            if (animator != null && animator.animationCount > 0) {
+                val talks = ArrayList<Int>()
+                for (i in 0 until animator.animationCount) {
+                    val name = try {
+                        animator.getAnimationName(i)
+                    } catch (_: Throwable) {
+                        continue
+                    } ?: continue
+                    when {
+                        name.equals("Idle", ignoreCase = true) -> idleAnimIndex = i
+                        name.startsWith("Talk", ignoreCase = true) -> talks.add(i)
+                    }
+                }
+                if (idleAnimIndex < 0) idleAnimIndex = 0
+                talkAnimIndices = talks.toIntArray()
+                activeAnimIndex = idleAnimIndex
+            }
+        }
         startFrames()
     }
 
@@ -289,7 +338,7 @@ class CeliaAvatarPlatformView(
         val maxY = center[1] + half[1]
         val height = (half[1] * 2f).coerceAtLeast(0.001f)
 
-        val bustHeight = height * BUST_FRACTION
+        val bustHeight = height * (if (fullBody) FULL_BODY_FRACTION else BUST_FRACTION)
         val focusY = maxY - bustHeight * 0.5f
         val tanHalfFov = SENSOR_HALF_HEIGHT_MM / modelViewer.cameraFocalLength
         val distance = bustHeight / (2f * tanHalfFov * BUST_FILL)
@@ -308,29 +357,36 @@ class CeliaAvatarPlatformView(
     }
 
     private fun discoverFaceMorphs() {
-        faceEntity = 0
+        faceEntities = IntArray(0)
         morphNames = emptyList()
         morphWeights = FloatArray(0)
 
         val asset = modelViewer.asset ?: return
         val rm = modelViewer.engine.renderableManager
+        val found = ArrayList<Int>()
+        var sharedCount = -1
 
         for (entity in asset.entities) {
             if (!rm.hasComponent(entity)) continue
             val ri = rm.getInstance(entity)
             val count = rm.getMorphTargetCount(ri)
             if (count <= 0) continue
-
-            faceEntity = entity
-            // Filament 1.71 does not expose morph names on FilamentAsset.
-            morphNames = CELIA_FACE_MORPHS.take(count)
-            morphWeights = FloatArray(count)
-            break
+            // Face is split across several primitives with the same target list.
+            if (sharedCount < 0) sharedCount = count
+            if (count != sharedCount) continue
+            found.add(entity)
         }
+
+        if (found.isEmpty() || sharedCount <= 0) return
+
+        faceEntities = found.toIntArray()
+        // Filament 1.71 does not expose morph names on FilamentAsset.
+        morphNames = CELIA_FACE_MORPHS.take(sharedCount)
+        morphWeights = FloatArray(sharedCount)
     }
 
     private fun applyMorphs(morphs: Map<String, Any>) {
-        if (!viewerValid || faceEntity == 0 || morphWeights.isEmpty()) return
+        if (!viewerValid || faceEntities.isEmpty() || morphWeights.isEmpty()) return
         for (i in morphWeights.indices) morphWeights[i] = 0f
         for ((name, raw) in morphs) {
             val idx = morphNames.indexOf(name)
@@ -342,9 +398,36 @@ class CeliaAvatarPlatformView(
             morphWeights[idx] = value
         }
         val rm = modelViewer.engine.renderableManager
-        if (!rm.hasComponent(faceEntity)) return
-        val ri = rm.getInstance(faceEntity)
-        rm.setMorphWeights(ri, morphWeights, 0)
+        for (entity in faceEntities) {
+            if (!rm.hasComponent(entity)) continue
+            val ri = rm.getInstance(entity)
+            rm.setMorphWeights(ri, morphWeights, 0)
+        }
+    }
+
+    /**
+     * Picks the talk clip that has been on screen less. A tie goes to the clip
+     * that is not already playing, so the two stay an even mix.
+     */
+    private fun pickBalancedTalk(): Int {
+        var best = Float.POSITIVE_INFINITY
+        val tied = ArrayList<Int>()
+        for (index in talkAnimIndices) {
+            val played = talkPlayedSeconds[index] ?: 0f
+            if (played < best - 0.05f) {
+                best = played
+                tied.clear()
+                tied.add(index)
+            } else if (kotlin.math.abs(played - best) <= 0.05f) {
+                tied.add(index)
+            }
+        }
+        val pool = if (tied.size > 1 && activeAnimIndex in tied) {
+            tied.filter { it != activeAnimIndex }
+        } else {
+            tied
+        }
+        return pool[kotlin.random.Random.nextInt(pool.size)]
     }
 
     private fun startFrames() {
@@ -361,25 +444,72 @@ class CeliaAvatarPlatformView(
     override fun doFrame(frameTimeNanos: Long) {
         if (!framePosted || !viewerValid) return
         choreographer.postFrameCallback(this)
-        modelViewer.animator?.apply {
-            updateBoneMatrices()
+
+        val dt = if (lastFrameNanos == 0L) {
+            1f / 60f
+        } else {
+            ((frameTimeNanos - lastFrameNanos).coerceAtLeast(0L) / 1_000_000_000f)
+                .coerceIn(1f / 120f, 1f / 20f)
         }
-        val base = baseTransform
+        lastFrameNanos = frameTimeNanos
+
         val asset = modelViewer.asset
-        if (base != null && asset != null) {
-            val tm = modelViewer.engine.transformManager
-            val rootInstance = tm.getInstance(asset.root)
-            if (rootInstance != 0) {
-                val framed = base.copyOf()
-                if (avatarState == "idle" ||
-                    avatarState == "listening" ||
-                    avatarState == "thinking"
-                ) {
-                    swayPhase += 0.02f
-                    framed[12] += kotlin.math.sin(swayPhase.toDouble()).toFloat() * 0.015f
+        val tm = modelViewer.engine.transformManager
+        if (asset != null) {
+            // Root framing first so bone world matrices are correct afterward.
+            val base = baseTransform
+            if (base != null) {
+                val rootInstance = tm.getInstance(asset.root)
+                if (rootInstance != 0) {
+                    val framed = base.copyOf()
+                    // Reduced root sway — skeletal idle carries most of the life.
+                    if (avatarState == "idle" ||
+                        avatarState == "listening" ||
+                        avatarState == "thinking"
+                    ) {
+                        swayPhase += dt * 1.2f
+                        framed[12] += kotlin.math.sin(swayPhase.toDouble()).toFloat() * 0.006f
+                    }
+                    tm.setTransform(rootInstance, framed)
                 }
-                tm.setTransform(rootInstance, framed)
             }
+        }
+
+        // Idle clip first (arms-down standing + breathe), then spring secondary
+        // bones so hair can still bounce on top of the authored pose.
+        modelViewer.animator?.let { animator ->
+            val speaking = avatarState == "speaking" && talkAnimIndices.isNotEmpty()
+            if (speaking && activeAnimIndex !in talkAnimIndices) {
+                activeAnimIndex = pickBalancedTalk()
+                clipTime = 0f
+            } else if (!speaking && idleAnimIndex >= 0 && activeAnimIndex != idleAnimIndex) {
+                activeAnimIndex = idleAnimIndex
+                clipTime = 0f
+            }
+            if (activeAnimIndex >= 0) {
+                val duration = animator.getAnimationDuration(activeAnimIndex)
+                if (duration > 0f) {
+                    clipTime += dt
+                    if (speaking && activeAnimIndex in talkAnimIndices) {
+                        talkPlayedSeconds[activeAnimIndex] =
+                            (talkPlayedSeconds[activeAnimIndex] ?: 0f) + dt
+                    }
+                    if (speaking && clipTime >= duration) {
+                        activeAnimIndex = pickBalancedTalk()
+                        clipTime = 0f
+                    } else if (!speaking) {
+                        clipTime %= duration
+                    }
+                    animator.applyAnimation(
+                        activeAnimIndex,
+                        clipTime.coerceAtMost(duration),
+                    )
+                }
+            }
+            if (asset != null) {
+                springBones.update(tm, dt)
+            }
+            animator.updateBoneMatrices()
         }
         modelViewer.render(frameTimeNanos)
     }

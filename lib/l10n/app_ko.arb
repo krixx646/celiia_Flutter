@@ -1032,6 +1032,7 @@
   "profileAvatarMode": "아바타 모드",
   "profileAvatarModeSubtitle": "Celia와 전체 화면으로 대화",
   "avatarModeReady": "준비됨",
+  "avatarModeGreeting": "안녕! 나는 셀리아야. 운동할까, 식단을 기록할까, 아니면 오늘 일정을 짜볼까?",
   "avatarModeThinking": "생각 중…",
   "avatarModeSpeaking": "말하는 중…",
   "avatarModeHoldToTalk": "길게 눌러 말하기",

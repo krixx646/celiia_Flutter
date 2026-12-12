@@ -23,9 +23,16 @@ class FirebaseService {
     return Firebase.initializeApp(options: options);
   };
 
+  /// Web OAuth client from Firebase/`google-services.json` (client_type 3).
+  /// Required by google_sign_in 7+ on Android so `authenticate()` returns an
+  /// `idToken` Firebase Auth can exchange. Without this, Play/release builds
+  /// often fail Google sign-in even when debug works.
+  static const String googleServerClientId =
+      '968661818830-dsmtnb9b40p8319tcd02vo4p27p20kii.apps.googleusercontent.com';
+
   @visibleForTesting
   static Future<void> Function() googleSignInInitialize = () =>
-      GoogleSignIn.instance.initialize();
+      GoogleSignIn.instance.initialize(serverClientId: googleServerClientId);
 
   @visibleForTesting
   static Future<void> Function({

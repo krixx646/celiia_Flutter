@@ -15,8 +15,12 @@
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
-# Sign in with Apple / Google
+# Sign in with Apple / Google / Credential Manager
 -dontwarn com.aboutyou.dart_packages.sign_in_with_apple.**
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn androidx.credentials.**
+-dontwarn com.google.android.libraries.identity.googleid.**
 
 # Keep native methods used by plugins
 -keepclassmembers class * {

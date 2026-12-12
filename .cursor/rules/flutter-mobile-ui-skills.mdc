@@ -1,0 +1,25 @@
+---
+description: Use installed Flutter mobile UI skills before layout, theming, or polish work
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Flutter mobile UI skills (required for UI work)
+
+Celia is a **native Flutter** app (not web). For any UI, layout, theming, polish, overflow, or responsive work, **read and follow these project skills first** (do not improvise web-page patterns):
+
+| Skill | Path | Use when |
+|-------|------|----------|
+| `flutter-fix-layout-issues` | `.agents/skills/flutter-fix-layout-issues/SKILL.md` | Overflows, unbounded constraints, yellow/black stripes, RenderFlex errors |
+| `flutter-build-responsive-layout` | `.agents/skills/flutter-build-responsive-layout/SKILL.md` | Phone/tablet adaptation, `LayoutBuilder` / breakpoints, large-screen layout |
+| `flutter-add-widget-preview` | `.agents/skills/flutter-add-widget-preview/SKILL.md` | Adding `@Preview` widget previews for UI iteration |
+| `ui-ux-pro-max` | `.agents/skills/ui-ux-pro-max/SKILL.md` | Design/UX review, Flutter stack guidance, mobile pre-delivery checklist |
+| `material3-expressive-flutter` | `.agents/skills/material3-expressive-flutter/SKILL.md` | Material 3 / M3E theming, motion, shapes, modern component polish |
+
+## Hard rules for this project
+
+- Prefer **Flutter / Material 3** patterns: `ThemeData` / `ColorScheme`, 8pt spacing, `SafeArea`, ≥44×44 touch targets, accessible contrast.
+- Base layout on **available space** (`LayoutBuilder`, `MediaQuery.sizeOf`) — not device type labels or locked orientation.
+- Fix constraint bugs with `flutter-fix-layout-issues` before restyling.
+- Before shipping UI changes, run the **ui-ux-pro-max Flutter / mobile** checklist (touch, contrast, safe areas, no horizontal scroll).
+- Do not treat screens as CSS/web pages; no web-only layout metaphors.

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celia · 01 Home</title>
+<link rel="stylesheet" href="_tokens.css">
+<style>
+/* ── HOME · PRESENCE ────────────────────────────────────────────
+   No hero card · no bento grid · no header avatar · no gradient panel.
+   Vertical map (393 × 852 · safe top 59 · nav 750):
+      0–59    top rail          date + one hairline glyph
+     72       coach line        lead / ink-100 / centred / one line
+    106–406  figure            200×300, SOLID to the soles — she stands, she does not dissolve
+    404      floor pool        grounds her
+    428–472  the key           hairline rect, r1, ember
+    492      day label         TODAY · REMAINING        STREAK 07
+    514      kcal progress     3px full bleed + head dot
+    526–616  instrument strip  3 channels, equal thirds, rules @131,262, inset 16
+    610      log label
+    631–732  ledger            2 rows @50, hairline separated
+    750      nav               4 equal typographic slots, zero icons
+   ────────────────────────────────────────────────────────────── */
+
+.figure{position:absolute;left:50%;top:106px;transform:translateX(-50%);
+  width:200px;height:300px;pointer-events:none;
+  filter:drop-shadow(-1.2px 0 0.6px rgba(255,196,164,.95)) drop-shadow(-6px 0 15px rgba(255,90,31,.48));}
+
+.spoken{position:absolute;left:0;right:0;top:72px;text-align:center;}
+.spoken span{display:inline-block;max-width:341px;}
+
+.speak{position:absolute;left:0;right:0;top:428px;text-align:center;}
+
+.strip{position:absolute;left:0;right:0;top:526px;height:90px;}
+.strip .cell{position:absolute;top:0;width:131px;height:90px;}
+.strip .divider{position:absolute;top:0;width:1px;height:90px;background:var(--line);}
+.strip .m{position:absolute;top:0;left:16px;}
+.strip .u{position:absolute;top:52px;left:16px;}
+
+.ledger{position:absolute;left:0;right:0;}
+.row{position:absolute;left:0;right:0;height:50px;}
+.row .t{position:absolute;left:20px;top:15px;width:52px;}
+.row .n{position:absolute;left:84px;right:76px;top:4px;}
+.row .m{position:absolute;left:84px;right:76px;top:25px;}
+.row .v{position:absolute;right:20px;top:4px;text-align:right;}
+.row .u2{position:absolute;right:20px;top:25px;text-align:right;}
+.row .done{position:absolute;left:0;top:1px;width:2px;height:48px;background:var(--ember);}
+.rowline{position:absolute;left:20px;right:0;height:1px;background:var(--line-soft);}
+</style>
+</head><body>
+<div class="board">
+
+  <div class="board-col">
+    <div class="board-label"><span>01 · Home</span><span>393 × 852</span></div>
+
+    <div class="device">
+
+      <div class="aurora"><i class="a1"></i><i class="a2"></i></div>
+      <div class="stage" style="left:50%;top:180px;width:430px;height:300px;"></div>
+      <div class="floor" style="left:50%;top:376px;transform:translateX(-50%);width:250px;height:56px;"></div>
+      <div class="grain"></div>
+      <div class="vignette"></div>
+
+      <!-- top rail · date + one glyph. No greeting, no avatar, no streak pill. -->
+      <div class="rail rise">
+        <span class="micro ink-45">Tue · 11 Sep</span>
+        <span class="grow"></span>
+        <span class="ink-45">
+          <svg class="gl" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4.4 14.2h11.2M6.6 14.2V9.3a3.4 3.4 0 0 1 6.8 0v4.9M8.6 16.4h2.8"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Celia · 200×300, standing, feet on the floor pool. Stand-in for the VRoid render. -->
+      <div class="figure">
+        <svg viewBox="0 0 200 300" width="200" height="300" aria-hidden="true">
+          <defs>
+            <linearGradient id="skin" x1="0.05" y1="0" x2="0.95" y2="0.45">
+              <stop offset="0"    stop-color="#0A0C0E"/>
+              <stop offset="0.28" stop-color="#272E34"/>
+              <stop offset="0.52" stop-color="#1C2228"/>
+              <stop offset="0.80" stop-color="#12161A"/>
+              <stop offset="1"    stop-color="#090B0D"/>
+            </linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="0.9" y2="0.6">
+              <stop offset="0"   stop-color="#05060A"/>
+              <stop offset="0.5" stop-color="#191E24"/>
+              <stop offset="1"   stop-color="#07090B"/>
+            </linearGradient>
+          </defs>
+
+          <!-- hair · bob, behind the head -->
+          <path fill="url(#hair)" d="M100 3c18 0 29 12 29 31 0 13-3 23-7 30l-2 14c-2 4-4 2-4-2l-1-12H85l-1 12c0 4-2 6-4 2l-2-14c-4-7-7-17-7-30 0-19 11-31 29-31z"/>
+
+          <!-- legs · thigh 20 wide at the hip → 6 at the ankle -->
+          <path fill="url(#skin)" d="M71.5 146c1.5 40 3.5 64 4.5 86 1 22 3 40 4 52h6c1-12 2-30 2.5-52 .5-22 1.5-46 2.5-86z"/>
+          <path fill="url(#skin)" d="M128.5 146c-1.5 40-3.5 64-4.5 86-1 22-3 40-4 52h-6c-1-12-2-30-2.5-52-.5-22-1.5-46-2.5-86z"/>
+          <!-- feet · soles land at y=298, standing on the floor pool -->
+          <path fill="url(#skin)" d="M80 284h7c1 5 4 10 1 12H78c-3 0-1-7 2-12z"/>
+          <path fill="url(#skin)" d="M120 284h-7c-1 5-4 10-1 12h10c3 0 1-7-2-12z"/>
+
+          <!-- torso · shoulder 68 wide, waist 52, hip 58 -->
+          <path fill="url(#skin)" d="M66 64c8-6 60-6 68 0 3 12 0 32-6 44-2 6-2 10 0 16 4 11 4 23 1 33-8 7-50 7-58 0-3-10-3-22 1-33 2-6 2-10 0-16-6-12-9-32-6-44z"/>
+
+          <!-- arms · held clear of the torso, elbow at y=120, hand at y=176 -->
+          <path fill="url(#skin)" d="M67 68c-7 18-10 40-11.5 58-1 20-1 38 0 48 .5 5 5 5 6 0 1-10 1.5-28 3-46 2-20 5-40 8-54z"/>
+          <path fill="url(#skin)" d="M133 68c7 18 10 40 11.5 58 1 20 1 38 0 48-.5 5-5 5-6 0-1-10-1.5-28-3-46-2-20-5-40-8-54z"/>
+
+          <!-- neck + head · head 33 tall = 1/9 of the figure -->
+          <rect fill="url(#skin)" x="94.5" y="40" width="11" height="28" rx="5"/>
+          <ellipse fill="url(#skin)" cx="100" cy="29" rx="12.5" ry="16.5"/>
+        </svg>
+      </div>
+
+      <div class="spoken rise d2"><span class="lead ink-100">You have 18 minutes before dinner.</span></div>
+
+      <!-- the one primary action on this screen -->
+      <div class="speak rise d3">
+        <span class="key">
+          <svg class="gl gl-16" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 3.2a2.4 2.4 0 0 1 2.4 2.4v4.2a2.4 2.4 0 0 1-4.8 0V5.6A2.4 2.4 0 0 1 10 3.2zM5.4 9.6a4.6 4.6 0 0 0 9.2 0M10 14.2v2.6"/>
+          </svg>
+          <span class="micro">Tap to speak</span>
+        </span>
+      </div>
+
+      <!-- day label · REMAINING is stated once, in the group label -->
+      <div class="grouplabel rise d4" style="top:492px;">
+        <span class="micro ink-45">Today · Remaining</span>
+        <span class="r"><span class="micro ink-45">Streak</span><span class="num ink-70">07</span></span>
+      </div>
+
+      <div class="progress rise d4" style="top:514px;"><i style="width:48%"></i></div>
+
+      <!-- instrument strip · units live in the labels, uniform across all three -->
+      <div class="strip rise d5">
+        <div class="cell" style="left:0;">
+          <div class="metric-40 ink-100 m">1240</div>
+          <div class="micro ink-45 u">Kcal</div>
+        </div>
+        <div class="divider" style="left:131px;"></div>
+        <div class="cell" style="left:131px;">
+          <div class="metric-40 ink-100 m">44</div>
+          <div class="micro ink-45 u">Protein g</div>
+        </div>
+        <div class="divider" style="left:262px;"></div>
+        <div class="cell" style="left:262px;">
+          <div class="metric-40 ink-100 m">2</div>
+          <div class="micro ink-45 u">Sessions</div>
+        </div>
+      </div>
+
+      <div class="grouplabel rise d6" style="top:610px;">
+        <span class="micro ink-45">Log</span>
+        <span class="micro ember">See all</span>
+      </div>
+
+      <div class="ledger rise d7">
+        <div class="rowline" style="top:630px;"></div>
+        <div class="row" style="top:631px;">
+          <span class="done"></span>
+          <span class="t num ink-45">06:40</span>
+          <span class="n body ink-100">Upper Push</span>
+          <span class="m micro ink-45">12 moves · 4 sets</span>
+          <span class="v num ink-70">42</span>
+          <span class="u2 micro ink-45">Min</span>
+        </div>
+        <div class="rowline" style="top:681px;"></div>
+        <div class="row" style="top:682px;">
+          <span class="t num ink-45">12:15</span>
+          <span class="n body ink-100">Chicken, rice, greens</span>
+          <span class="m micro ink-45">Scanned · lunch</span>
+          <span class="v num ink-70">640</span>
+          <span class="u2 micro ink-45">Kcal</span>
+        </div>
+        <div class="rowline" style="top:732px;"></div>
+      </div>
+
+      <!-- nav · four equal slots, all typographic, no icons anywhere -->
+      <div class="nav rise d8">
+        <ul>
+          <li class="on">Home</li>
+          <li>Library</li>
+          <li>Celia</li>
+          <li>Profile</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body></html>

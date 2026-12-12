@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Celia · VRM render rig</title>
+<style>
+  html,body{margin:0;background:#07080A;overflow:hidden}
+  #stage{position:absolute;top:0;left:0}
+  #status{position:fixed;left:8px;bottom:8px;color:#8A8E90;font:11px monospace;z-index:9}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head><body>
+<canvas id="stage"></canvas>
+<div id="status">boot</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const P = new URLSearchParams(location.search);
+const W        = +(P.get('w') || 400);
+const H        = +(P.get('h') || 600);
+const TEX      = P.get('tex') || 'celia.glb';
+// pose: arm swing down from T, in degrees
+const ARM_DOWN = +(P.get('arm') || 66);
+const ARM_OUT  = +(P.get('out') || 6);
+const YAW      = +(P.get('yaw') || 0);
+const FRAME    = P.get('frame') || 'full';     // full | upper
+const RIM      = +(P.get('rim') || 1.0);
+const KEY      = +(P.get('key') || 0.32);
+const AMB      = +(P.get('amb') || 0.10);
+const BGC      = P.get('bg') || 'transparent'; // transparent | hex
+
+const canvas = document.getElementById('stage');
+canvas.width = W; canvas.height = H;
+const status = document.getElementById('status');
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:BGC==='transparent',
+  preserveDrawingBuffer:true});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+if (BGC !== 'transparent') renderer.setClearColor(new THREE.Color(BGC), 1);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(FRAME === 'upper' ? 24 : 20, W/H, 0.1, 100);
+
+/* ── lighting: dim ambient, weak neutral key, strong ember rim ── */
+scene.add(new THREE.AmbientLight(0xffffff, AMB));
+
+const key = new THREE.DirectionalLight(0xB9C4D0, KEY);
+key.position.set(-1.1, 1.5, 2.2);
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0xFF7A2E, RIM);
+rim.position.set(-2.4, 1.1, -1.5);
+scene.add(rim);
+
+const rim2 = new THREE.DirectionalLight(0xFFB08A, RIM * 0.45);
+rim2.position.set(2.6, 0.4, -1.2);
+scene.add(rim2);
+
+const loader = new GLTFLoader();
+loader.load(TEX, (gltf) => {
+  const root = gltf.scene;
+  scene.add(root);
+
+  // VRM 0.x faces -Z relative to glTF; flip so she faces the camera
+  root.rotation.y = Math.PI + THREE.MathUtils.degToRad(YAW);
+
+  // ── restyle: unlit VRM mats → standard PBR so light & rim actually read ──
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const out = mats.map((m) => {
+      const n = (m.name || '').toLowerCase();
+      const keepFlat = /eye|highlight|iris/.test(n);
+      const std = new THREE.MeshStandardMaterial({
+        map: m.map || null,
+        color: m.color ? m.color.clone() : new THREE.Color(0xffffff),
+        roughness: keepFlat ? 0.35 : 0.88,
+        metalness: 0.0,
+        transparent: m.transparent,
+        alphaTest: m.alphaTest || (m.transparent ? 0 : 0.5),
+        side: THREE.FrontSide,
+        emissive: keepFlat ? new THREE.Color(0xffffff) : new THREE.Color(0x000000),
+        emissiveMap: keepFlat ? (m.map || null) : null,
+        emissiveIntensity: keepFlat ? 0.55 : 0,
+      });
+      std.name = m.name;
+      return std;
+    });
+    o.material = Array.isArray(o.material) ? out : out[0];
+    o.frustumCulled = false;
+  });
+
+  // ── pose: bring the arms down out of the T/A rest pose ──
+  const B = {};
+  root.traverse((o) => { if (o.isBone) B[o.name] = o; });
+  const swing = (name, deg) => {
+    const b = B[name]; if (!b) return;
+    b.rotation.set(0, 0, 0);
+    b.rotateZ(THREE.MathUtils.degToRad(deg));
+  };
+  swing('J_Bip_L_UpperArm',  ARM_DOWN);
+  swing('J_Bip_R_UpperArm', -ARM_DOWN);
+  ['J_Bip_L_LowerArm','J_Bip_R_LowerArm'].forEach((n,i) => {
+    const b = B[n]; if (!b) return;
+    b.rotateZ(THREE.MathUtils.degToRad(i ? -7 : 7));
+  });
+  if (B['J_Bip_L_Shoulder']) B['J_Bip_L_Shoulder'].rotateZ(THREE.MathUtils.degToRad(ARM_OUT));
+  if (B['J_Bip_R_Shoulder']) B['J_Bip_R_Shoulder'].rotateZ(THREE.MathUtils.degToRad(-ARM_OUT));
+  root.updateMatrixWorld(true);
+
+  // ── frame her ──
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const mid  = box.getCenter(new THREE.Vector3());
+  const target = FRAME === 'upper'
+    ? new THREE.Vector3(mid.x, box.max.y - size.y * 0.20, mid.z)
+    : new THREE.Vector3(mid.x, mid.y, mid.z);
+  const span = FRAME === 'upper' ? size.y * 0.50 : size.y * 1.04;
+  const dist = (span / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  camera.position.set(target.x, target.y, target.z + dist);
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+
+  window.__celia = {size: size.toArray().map(v=>+v.toFixed(3)), box:[box.min.toArray(),box.max.toArray()],
+                     bones: Object.keys(B).length};
+  renderer.render(scene, camera);
+  status.textContent = 'ready · h=' + size.y.toFixed(2) + ' · bones=' + Object.keys(B).length;
+  window.__ready = true;
+}, (e) => {
+  status.textContent = 'loading ' + Math.round(e.loaded/(e.total||1)*100) + '%';
+}, (err) => {
+  status.textContent = 'ERROR ' + err;
+  window.__error = String(err);
+});
+</script>
+</body></html>

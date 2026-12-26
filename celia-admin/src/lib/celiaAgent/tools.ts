@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { ensureSavedToLibrary, findMatchingRoutine } from '@/lib/routineDedupe';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { HOW_TO_CLIP_SOURCE, isWorkoutFriendlyEquipment } from '@/lib/clipSources';
+import { memoryTools } from '@/lib/celiaAgent/memoryTools';
+
 /**
  * Per-request context handed to every tool by the route via `toolsContext`.
  *
@@ -193,6 +195,7 @@ async function resolveNearMissSlugs(unknown: string[]): Promise<{
 }
 
 export const celiaTools = {
+  ...memoryTools,
   get_my_progress: tool({
     description:
       "The user's current activity: day streak, total workouts completed, how many routines they have saved, and whether they have already worked out or logged a meal today. Use this before giving encouragement or judging whether they are on track.",
@@ -410,7 +413,7 @@ export const celiaTools = {
       if (!data) return { error: 'Routine not found' };
 
       // Private routines belong to whoever generated them.
-      if (!data.is_published && data.created_by && data.created_by !== context.uid) {
+      if (!data.is_published && data.created_by !== context.uid) {
         return { error: 'Routine not found' };
       }
 
@@ -789,6 +792,18 @@ export const celiaTools = {
 
       if (existing) return { saved: true, alreadySaved: true };
 
+      const { data: routine } = await supabase
+        .from('routines')
+        .select('id,is_published,created_by')
+        .eq('id', routineId)
+        .maybeSingle();
+      if (
+        !routine ||
+        (!routine.is_published && routine.created_by !== context.uid)
+      ) {
+        return { saved: false, error: 'Routine not found' };
+      }
+
       const { error } = await supabase.from('user_routines').insert({
         user_id: context.uid,
         routine_id: routineId,
@@ -813,6 +828,9 @@ export type CeliaToolContext = { uid: string; tzOffsetMinutes: number };
  */
 export function celiaToolsContext(context: CeliaToolContext) {
   return {
+    remember_memory: context,
+    forget_memory: context,
+    recall_memory: context,
     get_my_progress: context,
     get_today_nutrition: context,
     list_my_meals: context,

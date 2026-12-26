@@ -6,6 +6,8 @@ import {
   normalizeDifficulty,
 } from '@/lib/routineGenerator';
 import { loadOnboardingFacts } from '@/lib/celiaAgent/onboardingFacts';
+import { consumeRateLimit, rateLimitResponse } from '@/lib/rateLimit';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -25,6 +27,9 @@ export async function POST(req: NextRequest) {
     const user = await verifyFirebaseUser(req);
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!(await consumeRateLimit(`generate-routine:${user.uid}`, 10, 60_000))) {
+      return rateLimitResponse();
     }
 
     const body = (await req.json()) as GenerateBody;
@@ -48,10 +53,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (!result.ok) {
-      return NextResponse.json(
-        { error: result.error, details: result.details },
-        { status: result.status }
-      );
+      return publicError(result.error, result.status, {
+        logLabel: '[generate-routine]',
+        details: result.details,
+      });
     }
 
     return NextResponse.json({
@@ -59,9 +64,9 @@ export async function POST(req: NextRequest) {
       alreadyExisted: result.alreadyExisted === true,
     });
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[generate-routine]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

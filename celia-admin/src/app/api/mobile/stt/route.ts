@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseUser } from '@/lib/firebaseAuth';
+import { consumeRateLimit, rateLimitResponse } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -223,6 +224,9 @@ export async function POST(req: NextRequest) {
   const user = await verifyFirebaseUser(req);
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (!(await consumeRateLimit(`stt:${user.uid}`, 20, 60_000))) {
+    return rateLimitResponse();
   }
 
   const apiKey = getGeminiApiKey();

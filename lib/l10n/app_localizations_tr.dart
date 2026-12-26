@@ -2509,4 +2509,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get genEquipmentWith => 'With equipment';
+
+  @override
+  String get profileMemory => 'What Celia remembers';
+
+  @override
+  String get memoryTitle => 'What Celia remembers';
+
+  @override
+  String get memoryIntro =>
+      'Celia remembers you automatically from text chat and Avatar Mode: who you are, what you do, and what you talked about. You can delete anything here.';
+
+  @override
+  String get memoryFactsHeading => 'Remembered facts';
+
+  @override
+  String get memorySavedExplicit => 'Remembered';
+
+  @override
+  String memoryLearnedFact(String category) {
+    return 'Remembered · $category';
+  }
+
+  @override
+  String get memoryEpisodesHeading => 'Recent conversations';
+
+  @override
+  String get memoryEmpty => 'Celia has not saved any memories yet.';
+
+  @override
+  String get memoryLoadError => 'Could not load what Celia remembers.';
+
+  @override
+  String get memoryDeleteError => 'Could not delete that memory.';
+
+  @override
+  String get memoryClearAll => 'Clear all memory';
+
+  @override
+  String get memoryClearConfirmTitle => 'Clear everything Celia remembers?';
+
+  @override
+  String get memoryClearConfirmBody =>
+      'This removes remembered facts and conversation summaries. Chat history stays. This cannot be undone.';
+
+  @override
+  String get memoryClearConfirmButton => 'Clear memory';
+
+  @override
+  String get memoryCleared => 'Memory cleared.';
+
+  @override
+  String get memoryFromChat => 'From chat';
+
+  @override
+  String get memoryFromAvatar => 'From Avatar Mode';
+
+  @override
+  String get memoryDeleteFact => 'Delete this fact';
+
+  @override
+  String get memoryDeleteEpisode => 'Delete this summary';
 }

@@ -1,38 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { verifyFirebaseUser } from '@/lib/firebaseAuth';
+import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
-
-const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
-const FIREBASE_JWKS = createRemoteJWKSet(
-  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
-);
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-);
-
-async function verifyFirebaseUser(req: NextRequest): Promise<{ uid: string } | null> {
-  if (!FIREBASE_PROJECT_ID) return null;
-
-  const auth = req.headers.get('authorization') || '';
-  const [scheme, token] = auth.split(' ');
-  if (scheme !== 'Bearer' || !token) return null;
-
-  try {
-    const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
-      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
-      audience: FIREBASE_PROJECT_ID,
-    });
-    const uid = typeof payload.sub === 'string' ? payload.sub : '';
-    return uid ? { uid } : null;
-  } catch {
-    return null;
-  }
-}
 
 function safeLimit(value: string | null) {
   const parsed = Number(value);
@@ -51,6 +23,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const supabase = getSupabaseAdmin();
     const limit = safeLimit(req.nextUrl.searchParams.get('limit'));
     const { data, error } = await supabase
       .from('user_meals')
@@ -60,14 +33,17 @@ export async function GET(req: NextRequest) {
       .limit(limit);
 
     if (error) {
-      return NextResponse.json({ error: 'Failed to load meals', details: error.message }, { status: 500 });
+      return publicError('Failed to load meals', 500, {
+        logLabel: '[meals]',
+        details: error.message,
+      });
     }
 
     return NextResponse.json({ meals: data || [] });
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[meals]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

@@ -10,6 +10,7 @@ import {
   type BodygramGender,
   type BodygramMeasurement,
 } from '@/lib/bodygram';
+import { publicError } from '@/lib/apiError';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
@@ -65,10 +66,10 @@ export async function POST(req: NextRequest) {
   try {
     supabase = getSupabaseAdmin();
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Supabase service is not configured', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Supabase service is not configured', 500, {
+      logLabel: '[body-scan]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 
   const body = (await req.json().catch(() => null)) as BodyScanRequest | null;
@@ -121,10 +122,10 @@ export async function POST(req: NextRequest) {
     p_user_id: user.uid,
   });
   if (quotaError) {
-    return NextResponse.json(
-      { error: 'Could not check your scan allowance', details: quotaError.message },
-      { status: 500 }
-    );
+    return publicError('Could not check your scan allowance', 500, {
+      logLabel: '[body-scan]',
+      details: quotaError.message,
+    });
   }
 
   const quota = Array.isArray(quotaRows) ? quotaRows[0] : quotaRows;
@@ -170,12 +171,12 @@ export async function POST(req: NextRequest) {
       // always the photo file (size, resolution, format). That is fixable by
       // retaking, so say so instead of reporting a server fault.
       if (e.status === 400 || e.status === 422) {
+        console.error('[body-scan] vendor rejected photos:', e.body.slice(0, 200));
         return NextResponse.json(
           {
             error: 'The scan service rejected these photos',
             code: 'vendorRejectedRequest',
             category: 'quality',
-            details: e.body.slice(0, 200),
           },
           { status: 422 }
         );
@@ -219,10 +220,10 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (insertError) {
-    return NextResponse.json(
-      { error: 'Scan succeeded but could not be saved', details: insertError.message },
-      { status: 500 }
-    );
+    return publicError('Scan succeeded but could not be saved', 500, {
+      logLabel: '[body-scan]',
+      details: insertError.message,
+    });
   }
 
   let meshUrl: string | null = null;
@@ -259,10 +260,10 @@ export async function GET(req: NextRequest) {
   try {
     supabase = getSupabaseAdmin();
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Supabase service is not configured', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Supabase service is not configured', 500, {
+      logLabel: '[body-scan]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 
   const limitParam = Number(req.nextUrl.searchParams.get('limit'));
@@ -276,7 +277,10 @@ export async function GET(req: NextRequest) {
     .limit(limit);
 
   if (error) {
-    return NextResponse.json({ error: 'Could not load scans', details: error.message }, { status: 500 });
+    return publicError('Could not load scans', 500, {
+      logLabel: '[body-scan]',
+      details: error.message,
+    });
   }
 
   const scans = await Promise.all(

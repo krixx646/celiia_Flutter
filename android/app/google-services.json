@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "968661818830-3t0nbp14jv5h08loq6ikksobdrdqdo2r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "eu.thefit.celia",
+            "certificate_hash": "0a6c0edd2ffc431cef20933a806e339b996329ca"
+          }
+        },
+        {
           "client_id": "968661818830-5q59lodslfht64aep0t8419me6osr9lo.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -27,6 +35,14 @@
           "android_info": {
             "package_name": "eu.thefit.celia",
             "certificate_hash": "c36f83cbc635ba5ba969de0caa85644e2ff7ea48"
+          }
+        },
+        {
+          "client_id": "968661818830-a3e6fik8asuodsj51ih4l6sucho33qve.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "eu.thefit.celia",
+            "certificate_hash": "1aa8c093ba482f8a6096e079b39b6ccfb725393c"
           }
         },
         {
@@ -45,6 +61,13 @@
             {
               "client_id": "968661818830-dsmtnb9b40p8319tcd02vo4p27p20kii.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "968661818830-ak3lmme07u30uqtaj5gnejvoh7hul7ci.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "eu.thefit.celia"
+              }
             }
           ]
         }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseUser } from '@/lib/firebaseAuth';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 
@@ -34,10 +35,10 @@ export async function GET(req: NextRequest) {
     }
 
     if (error) {
-      return NextResponse.json(
-        { error: 'Could not load conversations', details: error.message },
-        { status: 500 }
-      );
+      return publicError('Could not load conversations', 500, {
+        logLabel: '[conversations]',
+        details: error.message,
+      });
     }
 
     return NextResponse.json({
@@ -48,9 +49,9 @@ export async function GET(req: NextRequest) {
       })),
     });
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[conversations]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

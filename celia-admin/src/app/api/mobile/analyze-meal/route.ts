@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { verifyFirebaseUser } from '@/lib/firebaseAuth';
 import { groundMealAnalysis } from '@/lib/nutrition/groundMealAnalysis';
+import { consumeRateLimit, rateLimitResponse } from '@/lib/rateLimit';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -22,7 +24,6 @@ function usesMaxCompletionTokens(model: string): boolean {
   return /^(gpt-5|gpt-6)/.test(model);
 }
 
-const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_VISION_ENDPOINT = process.env.DEEPSEEK_VISION_ENDPOINT;
 const DEEPSEEK_VISION_MODEL = process.env.DEEPSEEK_VISION_MODEL;
@@ -37,12 +38,6 @@ const OPENAI_VISION_FALLBACK_MODEL = resolveOpenAiVisionFallback(
 /** Prefer DeepSeek only when explicitly opted in; default is OpenAI-first for speed. */
 const DEEPSEEK_VISION_PREFERRED = process.env.DEEPSEEK_VISION_PREFERRED === 'true';
 const DEEPSEEK_VISION_TIMEOUT_MS = Number(process.env.DEEPSEEK_VISION_TIMEOUT_MS || 6000);
-
-const FIREBASE_JWKS = createRemoteJWKSet(
-  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
-);
-
-type User = { uid: string };
 
 type AnalyzeMealBody = {
   imageBase64?: string;
@@ -83,26 +78,6 @@ type MealAnalysis = {
 
 function hasDeepSeekVisionConfig() {
   return Boolean(DEEPSEEK_API_KEY && DEEPSEEK_VISION_ENDPOINT && DEEPSEEK_VISION_MODEL);
-}
-
-async function verifyFirebaseUser(req: NextRequest): Promise<User | null> {
-  if (!FIREBASE_PROJECT_ID) return null;
-
-  const auth = req.headers.get('authorization') || '';
-  const [scheme, token] = auth.split(' ');
-  if (scheme !== 'Bearer' || !token) return null;
-
-  try {
-    const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
-      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
-      audience: FIREBASE_PROJECT_ID,
-    });
-    const uid = typeof payload.sub === 'string' ? payload.sub : '';
-    if (!uid) return null;
-    return { uid };
-  } catch {
-    return null;
-  }
 }
 
 function safeNumber(value: unknown, fallback: number, min = 0, max = Number.MAX_SAFE_INTEGER) {
@@ -392,6 +367,9 @@ export async function POST(req: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+    if (!(await consumeRateLimit(`analyze-meal:${user.uid}`, 15, 60_000))) {
+      return rateLimitResponse();
+    }
 
     const body = (await req.json()) as Partial<AnalyzeMealBody>;
     const dataUrl = normalizeDataUrl(body);
@@ -425,24 +403,22 @@ export async function POST(req: NextRequest) {
       const missingKey = message.includes('OPENAI_API_KEY');
       const invalidKey = message.includes('invalid_api_key') || message.includes('Incorrect API key');
       const quotaExceeded = message.includes('insufficient_quota') || message.includes('exceeded your current quota');
-      return NextResponse.json(
-        {
-          error: missingKey
-            ? 'OpenAI vision API key is not configured'
-            : invalidKey
-              ? 'OpenAI vision API key is invalid'
-              : quotaExceeded
-                ? 'OpenAI vision quota is exhausted'
-                : 'Meal analysis failed',
-          details: missingKey || invalidKey || quotaExceeded ? undefined : message,
-        },
-        { status: missingKey || invalidKey ? 500 : quotaExceeded ? 402 : 502 }
+      return publicError(
+        missingKey
+          ? 'OpenAI vision API key is not configured'
+          : invalidKey
+            ? 'OpenAI vision API key is invalid'
+            : quotaExceeded
+              ? 'OpenAI vision quota is exhausted'
+              : 'Meal analysis failed',
+        missingKey || invalidKey ? 500 : quotaExceeded ? 402 : 502,
+        { logLabel: '[analyze-meal]', details: message }
       );
     }
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[analyze-meal]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

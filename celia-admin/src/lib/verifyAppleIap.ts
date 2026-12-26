@@ -14,6 +14,34 @@ function expectedBundleId(): string {
   return (process.env.APPLE_BUNDLE_ID || '').trim() || 'eu.thefit.celia';
 }
 
+/** TestFlight still uses Sandbox. Production rejects those unless explicitly allowed. */
+export function allowAppleSandboxPurchases(): boolean {
+  const flag = (process.env.APPLE_IAP_ALLOW_SANDBOX || '').trim().toLowerCase();
+  if (flag === 'true') return true;
+  if (flag === 'false') return false;
+  if ((process.env.APPLE_IAP_ENVIRONMENT || '').trim().toLowerCase() === 'production') {
+    return false;
+  }
+  return process.env.VERCEL_ENV !== 'production';
+}
+
+function assertAllowedEnvironment(tx: AppleTransaction): void {
+  const environment = tx.environment.trim().toLowerCase();
+  if (environment === 'production') return;
+  if (
+    (environment === 'sandbox' || environment === 'legacyreceipt' || !environment) &&
+    allowAppleSandboxPurchases()
+  ) {
+    return;
+  }
+  if (environment === 'legacyreceipt' && !allowAppleSandboxPurchases()) {
+    // Production legacy receipts are labelled LegacyReceipt after Apple
+    // accepts them on the production verifyReceipt endpoint.
+    return;
+  }
+  throw new Error(`Apple ${tx.environment || 'unknown'} transactions are not accepted`);
+}
+
 /**
  * Verifies an App Store purchase.
  * Prefers App Store Server API when APPLE_IAP_* credentials are set.
@@ -31,10 +59,12 @@ export async function verifyAppleTransaction(input: {
     const fromApi = await tryAppStoreServerApi(raw);
     if (fromApi) {
       assertMatchesProduct(fromApi, input.productId);
+      assertAllowedEnvironment(fromApi);
       return fromApi;
     }
     const local = await verifyAppleJwsLocally(raw);
     assertMatchesProduct(local, input.productId);
+    assertAllowedEnvironment(local);
     return local;
   }
 
@@ -43,6 +73,7 @@ export async function verifyAppleTransaction(input: {
     receiptData: raw,
   });
   assertMatchesProduct(legacy, input.productId);
+  assertAllowedEnvironment(legacy);
   return legacy;
 }
 
@@ -84,14 +115,14 @@ async function tryAppStoreServerApi(
 
   const envHint = (process.env.APPLE_IAP_ENVIRONMENT || '').trim().toLowerCase();
   const hosts =
-    envHint === 'sandbox'
-      ? ['https://api.storekit-sandbox.itunes.apple.com']
-      : envHint === 'production'
-        ? ['https://api.storekit.itunes.apple.com']
+    envHint === 'sandbox' || (allowAppleSandboxPurchases() && envHint !== 'production')
+      ? envHint === 'sandbox'
+        ? ['https://api.storekit-sandbox.itunes.apple.com']
         : [
             'https://api.storekit.itunes.apple.com',
             'https://api.storekit-sandbox.itunes.apple.com',
-          ];
+          ]
+      : ['https://api.storekit.itunes.apple.com'];
 
   let lastError = '';
   for (const host of hosts) {
@@ -231,7 +262,12 @@ async function verifyAppleLegacyReceipt(input: {
       body: JSON.stringify(body),
     });
     json = (await res.json()) as Record<string, unknown>;
-    if (Number(json.status) === 21007) continue;
+    if (Number(json.status) === 21007) {
+      if (!allowAppleSandboxPurchases()) {
+        throw new Error('Apple sandbox receipts are not accepted');
+      }
+      continue;
+    }
     break;
   }
   if (!json) throw new Error('Apple verifyReceipt returned no body');

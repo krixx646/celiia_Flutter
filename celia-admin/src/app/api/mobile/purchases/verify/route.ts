@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { isBodyScanProductId, scansForProduct } from '@/lib/billingProducts';
 import { verifyGooglePlayPurchase } from '@/lib/verifyGooglePlay';
 import { verifyAppleTransaction } from '@/lib/verifyAppleIap';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -72,14 +73,11 @@ export async function POST(req: NextRequest) {
         rawPayload = verified.raw;
       }
     } catch (e) {
-      return NextResponse.json(
-        {
-          error: 'Purchase could not be verified',
-          code: 'verifyFailed',
-          details: e instanceof Error ? e.message : String(e),
-        },
-        { status: 402 }
-      );
+      return publicError('Purchase could not be verified', 402, {
+        logLabel: '[purchases]',
+        details: e instanceof Error ? e.message : String(e),
+        extra: { code: 'verifyFailed' },
+      });
     }
 
     const supabase = getSupabaseAdmin();
@@ -94,10 +92,11 @@ export async function POST(req: NextRequest) {
     });
 
     if (error) {
-      return NextResponse.json(
-        { error: 'Could not record purchase', code: 'persistFailed', details: error.message },
-        { status: 500 }
-      );
+      return publicError('Could not record purchase', 500, {
+        logLabel: '[purchases]',
+        details: error.message,
+        extra: { code: 'persistFailed' },
+      });
     }
 
     const row = Array.isArray(data) ? data[0] : data;
@@ -109,12 +108,9 @@ export async function POST(req: NextRequest) {
       remaining: Number(row?.remaining ?? 0),
     });
   } catch (e) {
-    return NextResponse.json(
-      {
-        error: 'Unexpected error',
-        details: e instanceof Error ? e.message : String(e),
-      },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[purchases]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseUser } from '@/lib/firebaseAuth';
+import { isMissingRelation } from '@/lib/celiaAgent/conversationHistory';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -19,6 +21,13 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const firestoreDeleted = await deleteFirestoreNutritionProfile(req, user.uid);
+    if (!firestoreDeleted) {
+      return publicError('Could not delete nutrition profile', 500, {
+        logLabel: '[account]',
+      });
+    }
+
     const supabase = getSupabaseAdmin();
 
     // Body scan meshes live in Storage rather than a table, so they need
@@ -28,10 +37,10 @@ export async function DELETE(req: NextRequest) {
       .list(user.uid);
 
     if (meshListError) {
-      return NextResponse.json(
-        { error: 'Could not list body scan meshes', details: meshListError.message },
-        { status: 500 }
-      );
+      return publicError('Could not list body scan meshes', 500, {
+        logLabel: '[account]',
+        details: meshListError.message,
+      });
     }
 
     if (meshes && meshes.length > 0) {
@@ -40,15 +49,20 @@ export async function DELETE(req: NextRequest) {
         .remove(meshes.map((file) => `${user.uid}/${file.name}`));
 
       if (error) {
-        return NextResponse.json(
-          { error: 'Could not delete body scan meshes', details: error.message },
-          { status: 500 }
-        );
+        return publicError('Could not delete body scan meshes', 500, {
+          logLabel: '[account]',
+          details: error.message,
+        });
       }
     }
 
-    // chat_messages cascades from chat_conversations.
+    // Memory is deleted before conversations so a missing memory table cannot
+    // leave summaries behind after the chat rows are gone. chat_messages
+    // cascades from chat_conversations. user_profiles is the onboarding row
+    // keyed by the same Firebase uid.
     const tables = [
+      'user_memory_facts',
+      'user_memory_episodes',
       'chat_conversations',
       'user_meals',
       'user_routines',
@@ -57,6 +71,7 @@ export async function DELETE(req: NextRequest) {
       'scanner_code_redemptions',
       'purchases',
       'user_entitlements',
+      'user_profiles',
     ] as const;
 
     for (const table of tables) {
@@ -66,18 +81,50 @@ export async function DELETE(req: NextRequest) {
         .eq('user_id', user.uid);
 
       if (error) {
-        return NextResponse.json(
-          { error: `Could not delete ${table}`, details: error.message },
-          { status: 500 }
-        );
+        // Memory tables land in a later migration. Account deletion must still
+        // succeed on a database that has not run it yet.
+        if (
+          (table === 'user_memory_facts' || table === 'user_memory_episodes') &&
+          isMissingRelation(error)
+        ) {
+          continue;
+        }
+        return publicError(`Could not delete ${table}`, 500, {
+          logLabel: '[account]',
+          details: error.message,
+        });
       }
     }
 
     return NextResponse.json({ ok: true });
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
+    return publicError('Unexpected error', 500, {
+      logLabel: '[account]',
+      details: e instanceof Error ? e.message : String(e),
+    });
+  }
+}
+
+/** Uses the caller's own ID token so Firestore owner rules can delete the doc. */
+async function deleteFirestoreNutritionProfile(req: NextRequest, uid: string) {
+  const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
+  const auth = req.headers.get('authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!projectId || !token) return false;
+
+  try {
+    const res = await fetch(
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/users/${encodeURIComponent(uid)}`,
+      {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      }
     );
+    if (res.ok || res.status === 404) return true;
+    console.error('[account] firestore delete failed', res.status);
+    return false;
+  } catch (error) {
+    console.error('[account] firestore delete failed', error);
+    return false;
   }
 }

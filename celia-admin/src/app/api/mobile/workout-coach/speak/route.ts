@@ -1,22 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { createHash } from 'crypto';
+import { verifyFirebaseUser } from '@/lib/firebaseAuth';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
 
 // OpenAI TTS for future avatar / persona speech — not used by the guided
 // workout counter (that uses on-device TTS in the mobile app).
-const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const OPENAI_TTS_MODEL = process.env.OPENAI_TTS_MODEL || 'tts-1';
 const OPENAI_TTS_VOICE = process.env.OPENAI_TTS_VOICE || 'nova';
-
-const FIREBASE_JWKS = createRemoteJWKSet(
-  new URL(
-    'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com',
-  ),
-);
 
 // Short coaching cues are requested over and over in a single workout. Keeping
 // the recent responses in memory means the second set of a squat does not pay
@@ -26,32 +19,10 @@ const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hour
 const CACHE_MAX_ENTRIES = 200;
 const MAX_INPUT_CHARS = 280;
 
-type User = { uid: string };
-
 type SpeakBody = {
   text?: unknown;
   locale?: unknown;
 };
-
-async function verifyFirebaseUser(req: NextRequest): Promise<User | null> {
-  if (!FIREBASE_PROJECT_ID) return null;
-
-  const auth = req.headers.get('authorization') || '';
-  const [scheme, token] = auth.split(' ');
-  if (scheme !== 'Bearer' || !token) return null;
-
-  try {
-    const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
-      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
-      audience: FIREBASE_PROJECT_ID,
-    });
-    const uid = typeof payload.sub === 'string' ? payload.sub : '';
-    if (!uid) return null;
-    return { uid };
-  } catch {
-    return null;
-  }
-}
 
 function cacheKey(text: string, locale: string, voice: string, model: string) {
   return createHash('sha256')

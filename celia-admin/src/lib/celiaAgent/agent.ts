@@ -6,6 +6,10 @@ import {
   WRITE_TOOLS,
   type CeliaToolContext,
 } from '@/lib/celiaAgent/tools';
+import {
+  formatMemorySection,
+  type UserMemory,
+} from '@/lib/celiaAgent/memory';
 
 // `deepseek-chat` is the documented DeepSeek model with tool calling and tool
 // streaming support, which the agent loop depends on. Overridable in case the
@@ -32,6 +36,7 @@ You have tools that read and change this user's real data in the app. Use them i
 - The app's exercise library: around 100 filmed bodyweight exercises Celia demonstrates and coaches the user through.
 - Creating a real, playable workout routine that appears in their library.
 - Logging a meal against their daily nutrition.
+- Automatically remembering who this user is, what they do, and what you talked about in earlier chats and Avatar Mode.
 
 Rules for tools:
 - Before advising on food, check what they have already eaten today. Before commenting on their consistency or streak, check it. Do not ask them to tell you things the tools can answer.
@@ -44,6 +49,10 @@ Rules for tools:
 - When you create a routine, do not also write the whole exercise list out in the message. They will see it on the confirmation and in their library. Say what it is and why it suits them, in a couple of lines.
 - If a tool call is declined, that is the user choosing not to save it — not a technical failure. Do not call it again, do not tell them the save "didn't go through", and do not ask them to tap to approve. Acknowledge it in a few words and carry on with the conversation.
 - If a tool returns an error, say plainly that it did not work. Never pretend an action succeeded.
+- You already remember this user. Use what you know about them and earlier conversations without being asked, and without announcing that you remembered.
+- Do not wait for the user to say "remember". Durable details are saved automatically after the conversation.
+- If they ask you to forget something, call forget_memory. If they ask what you know, or this question depends on an earlier conversation that is not already in your notes, call recall_memory. Memory tools do not need a confirmation card.
+- Memory is shared with Avatar Mode: what they tell you here can be used there, and what they say in Avatar Mode can be used here.
 
 ## Your three core jobs
 1. **Personalized workout routines.** Build a bodyweight routine that fits the individual — their goal, available time, their experience level, and any injury or medical limitation they mention. Ask for what you genuinely need, one or two questions at a time, conversationally. Do not interrogate them with a checklist, and do not ask for something they have already told you or that a tool can tell you. When you have enough, create the routine.
@@ -107,6 +116,11 @@ export type UserStateSnapshot = {
    * app cannot misreport it.
    */
   onboarding?: OnboardingFacts | null;
+  /**
+   * Facts and conversation summaries remembered from earlier chats, including
+   * Avatar Mode. Loaded by the backend, never taken from the request body.
+   */
+  memory?: UserMemory | null;
 };
 
 /** The subset of `user_profiles` that changes how Celia should answer. */
@@ -283,5 +297,12 @@ export function buildUserStateSection(
 
   if (snapshot.onboarding) lines.push(...onboardingLines(snapshot.onboarding));
 
-  return `## Current user (from the app)\n${lines.join('\n')}`;
+  const currentUser =
+    lines.length > 0 ? `## Current user (from the app)\n${lines.join('\n')}` : null;
+  const memorySection = formatMemorySection(snapshot.memory, {
+    disorderedEatingHistory: snapshot.onboarding?.disorderedEatingHistory,
+  });
+
+  if (currentUser && memorySection) return `${currentUser}\n\n${memorySection}`;
+  return currentUser || memorySection;
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseUser } from '@/lib/firebaseAuth';
+import { publicError } from '@/lib/apiError';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 
 export const runtime = 'nodejs';
@@ -187,10 +188,10 @@ export async function GET(req: NextRequest) {
   try {
     supabase = getSupabaseAdmin();
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Supabase service is not configured', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Supabase service is not configured', 500, {
+      logLabel: '[profile]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 
   const { data, error } = await supabase
@@ -200,10 +201,10 @@ export async function GET(req: NextRequest) {
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json(
-      { error: 'Failed to load profile', details: error.message },
-      { status: 500 }
-    );
+    return publicError('Failed to load profile', 500, {
+      logLabel: '[profile]',
+      details: error.message,
+    });
   }
 
   // A user who has never onboarded has no row yet. That is not an error: the
@@ -219,10 +220,10 @@ export async function PUT(req: NextRequest) {
   try {
     supabase = getSupabaseAdmin();
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Supabase service is not configured', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Supabase service is not configured', 500, {
+      logLabel: '[profile]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
@@ -257,10 +258,10 @@ export async function PUT(req: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json(
-      { error: 'Failed to save profile', details: error.message },
-      { status: 500 }
-    );
+    return publicError('Failed to save profile', 500, {
+      logLabel: '[profile]',
+      details: error.message,
+    });
   }
 
   // `rejected` is returned rather than failing the whole save: one bad field

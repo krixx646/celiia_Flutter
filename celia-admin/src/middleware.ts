@@ -1,4 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import {
+  adminBasicAuthConfigured,
+  isProductionRuntime,
+  verifyAdminBasicAuth,
+} from '@/lib/adminAuth';
 
 function unauthorized() {
   return new NextResponse('Unauthorized', {
@@ -16,27 +21,15 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const user = process.env.ADMIN_BASIC_AUTH_USER;
-  const pass = process.env.ADMIN_BASIC_AUTH_PASS;
+  // Local dev can run without credentials. Production must fail closed.
+  if (!adminBasicAuthConfigured()) {
+    return isProductionRuntime() ? unauthorized() : NextResponse.next();
+  }
 
-  // If not configured, do not block (dev / local).
-  if (!user || !pass) return NextResponse.next();
-
-  const auth = req.headers.get('authorization') || '';
-  const [scheme, encoded] = auth.split(' ');
-  if (scheme !== 'Basic' || !encoded) return unauthorized();
-
-  try {
-    const decoded = Buffer.from(encoded, 'base64').toString('utf8');
-    const idx = decoded.indexOf(':');
-    if (idx < 0) return unauthorized();
-    const u = decoded.slice(0, idx);
-    const p = decoded.slice(idx + 1);
-    if (u !== user || p !== pass) return unauthorized();
-    return NextResponse.next();
-  } catch {
+  if (!verifyAdminBasicAuth(req.headers.get('authorization'))) {
     return unauthorized();
   }
+  return NextResponse.next();
 }
 
 export const config = {
@@ -47,5 +40,3 @@ export const config = {
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 };
-
-

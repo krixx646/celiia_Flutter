@@ -1435,5 +1435,29 @@
   "obEquipMat": "Yoga mat",
   "genEquipmentMode": "Equipment",
   "genEquipmentBodyweight": "Bodyweight only",
-  "genEquipmentWith": "With equipment"
+  "genEquipmentWith": "With equipment",
+  "profileMemory": "What Celia remembers",
+  "memoryTitle": "What Celia remembers",
+  "memoryIntro": "Celia remembers you automatically from text chat and Avatar Mode: who you are, what you do, and what you talked about. You can delete anything here.",
+  "memoryFactsHeading": "Remembered facts",
+  "memorySavedExplicit": "Remembered",
+  "memoryLearnedFact": "Remembered · {category}",
+  "@memoryLearnedFact": {
+    "placeholders": {
+      "category": { "type": "String" }
+    }
+  },
+  "memoryEpisodesHeading": "Recent conversations",
+  "memoryEmpty": "Celia has not saved any memories yet.",
+  "memoryLoadError": "Could not load what Celia remembers.",
+  "memoryDeleteError": "Could not delete that memory.",
+  "memoryClearAll": "Clear all memory",
+  "memoryClearConfirmTitle": "Clear everything Celia remembers?",
+  "memoryClearConfirmBody": "This removes remembered facts and conversation summaries. Chat history stays. This cannot be undone.",
+  "memoryClearConfirmButton": "Clear memory",
+  "memoryCleared": "Memory cleared.",
+  "memoryFromChat": "From chat",
+  "memoryFromAvatar": "From Avatar Mode",
+  "memoryDeleteFact": "Delete this fact",
+  "memoryDeleteEpisode": "Delete this summary"
 }

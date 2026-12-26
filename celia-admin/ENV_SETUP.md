@@ -60,6 +60,12 @@ GEMINI_API_KEY=...
 # GEMINI_STT_MODEL=gemini-3.5-transcribe
 
 FIREBASE_PROJECT_ID=...
+# Optional: lets the backend confirm Firebase Auth still accepts the ID token.
+# FIREBASE_WEB_API_KEY=...
+# Optional: Firebase Admin service account JSON, as one line. When set, the
+# backend rejects disabled users and ID tokens issued before a password reset
+# or refresh-token revoke.
+# FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
 
 # Body Scan (Bodygram Platform)
 # Sign up at https://platform.bodygram.com — the account page shows both
@@ -85,7 +91,9 @@ BODYGRAM_API_KEY=...
 # APPLE_IAP_ISSUER_ID=...
 # APPLE_IAP_KEY_ID=...
 # APPLE_IAP_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
-# APPLE_IAP_ENVIRONMENT=sandbox
+# APPLE_IAP_ENVIRONMENT=production
+# TestFlight purchases are Sandbox. Production rejects those unless:
+# APPLE_IAP_ALLOW_SANDBOX=true
 # Legacy StoreKit 1 receipts only:
 # APPLE_IAP_SHARED_SECRET=...
 ```
@@ -118,12 +126,18 @@ on the way to Bodygram, and only the derived measurements and the converted
 
 ### Protect the dashboard (recommended for cloud)
 
-If you deploy this publicly, you MUST protect it (otherwise anyone can hit the API routes and burn your credits).
+If you deploy this publicly, you MUST protect it (otherwise anyone can hit the API routes and burn your credits). Production refuses dashboard and admin API traffic when these are missing.
 
 ```bash
 ADMIN_BASIC_AUTH_USER=celia
 ADMIN_BASIC_AUTH_PASS=choose-a-strong-password
 ```
+
+The Gemini health probe lives at `/api/admin/gemini-health` and uses the same Basic Auth. `/api/mobile/gemini-health` now returns 404.
+
+After deploying this backend, run `supabase/migrations/20261224_security_hardening.sql` in the Supabase SQL editor. It locks scan billing functions to the service role and drops leftover routines write policies.
+
+Then run `supabase/migrations/20261224_low_severity_hardening.sql`. It adds a shared API rate-limit table that only the service role can use.
 
 ### Kling model selection (audio toggle)
 

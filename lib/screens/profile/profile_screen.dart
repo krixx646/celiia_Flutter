@@ -18,6 +18,7 @@ import '../tools/nutrition_screen.dart';
 import 'club_sheet.dart';
 import 'edit_profile_screen.dart';
 import 'language_screen.dart';
+import 'memory_screen.dart';
 import 'saved_routines_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -458,6 +459,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const LanguageScreen()));
+          },
+        ),
+        const SizedBox(height: 8),
+        _buildMenuItem(
+          theme: theme,
+          icon: Icons.psychology_outlined,
+          title: l10n.profileMemory,
+          onTap: () {
+            Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const MemoryScreen()));
           },
         ),
         // Debug-only: the label is untranslated and the screen is a test rig,

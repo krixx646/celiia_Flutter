@@ -10,12 +10,17 @@ import { verifyFirebaseUser } from '@/lib/firebaseAuth';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { createAvatarAgent } from '@/lib/celiaAgent/avatarAgent';
 import type { UserStateSnapshot } from '@/lib/celiaAgent/agent';
+import { loadRecentConversationHistory } from '@/lib/celiaAgent/conversationHistory';
+import { scheduleMemoryExtraction } from '@/lib/celiaAgent/memoryExtractor';
+import { loadUserMemory } from '@/lib/celiaAgent/memory';
 import { loadOnboardingFacts } from '@/lib/celiaAgent/onboardingFacts';
+import { chatMessageTooLong } from '@/lib/chatLimits';
+import { consumeRateLimit, rateLimitResponse } from '@/lib/rateLimit';
+import { publicError } from '@/lib/apiError';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-const MAX_HISTORY_MESSAGES = 40;
 /** Separates Avatar Mode threads from the manual chat tab. */
 const CONVERSATION_MODE = 'avatar';
 
@@ -82,12 +87,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    if (!(await consumeRateLimit(`avatar:${user.uid}`, 30, 60_000))) {
+      return rateLimitResponse();
+    }
+
     const body = (await req.json()) as AvatarBody;
     const messageText = String(body.message || '').trim();
     const approvals = Array.isArray(body.approvals) ? body.approvals : [];
 
     if (!messageText && approvals.length === 0) {
       return NextResponse.json({ error: 'Missing message' }, { status: 400 });
+    }
+    if (chatMessageTooLong(messageText)) {
+      return NextResponse.json({ error: 'Message is too long' }, { status: 400 });
     }
 
     const tzOffsetMinutes = Number.isFinite(body.tzOffsetMinutes)
@@ -135,26 +147,18 @@ export async function POST(req: NextRequest) {
       }
 
       if (createErr || !created) {
-        return NextResponse.json(
-          { error: 'Could not start conversation', details: createErr?.message },
-          { status: 500 }
-        );
+        return publicError('Could not start conversation', 500, {
+          logLabel: '[avatar]',
+          details: createErr?.message,
+        });
       }
       conversationId = String(created.id);
     }
 
-    const { data: historyRows } = await supabase
-      .from('chat_messages')
-      .select('id,role,parts')
-      .eq('conversation_id', conversationId)
-      .order('created_at', { ascending: true })
-      .limit(MAX_HISTORY_MESSAGES);
-
-    const history: UIMessage[] = (historyRows || []).map((row) => ({
-      id: String(row.id),
-      role: row.role as UIMessage['role'],
-      parts: (Array.isArray(row.parts) ? row.parts : []) as UIMessage['parts'],
-    }));
+    const history: UIMessage[] = await loadRecentConversationHistory(
+      supabase,
+      conversationId
+    );
 
     if (approvals.length > 0) {
       const changed = applyApprovals(history, approvals);
@@ -162,7 +166,9 @@ export async function POST(req: NextRequest) {
         await supabase
           .from('chat_messages')
           .update({ parts: message.parts })
-          .eq('id', message.id);
+          .eq('id', message.id)
+          .eq('conversation_id', conversationId)
+          .eq('user_id', user.uid);
       }
     }
 
@@ -184,14 +190,25 @@ export async function POST(req: NextRequest) {
         content: messageText,
         parts: [{ type: 'text', text: messageText }],
       });
+      scheduleMemoryExtraction({
+        uid: user.uid,
+        conversationId,
+        mode: 'avatar',
+      });
     }
 
     // Same as the chat route: the onboarding constraints are read here rather
-    // than trusted from the request body.
-    const onboarding = await loadOnboardingFacts(user.uid);
+    // than trusted from the request body. Memory is shared across both modes.
+    const [onboarding, memory] = await Promise.all([
+      loadOnboardingFacts(user.uid),
+      loadUserMemory(user.uid, {
+        query: messageText,
+        conversationId,
+      }),
+    ]);
     const agent = createAvatarAgent(
       { uid: user.uid, tzOffsetMinutes },
-      { ...body.state, onboarding }
+      { ...body.state, onboarding, memory }
     );
     const result = await agent.stream({ messages });
 
@@ -234,13 +251,19 @@ export async function POST(req: NextRequest) {
             .from('chat_conversations')
             .update({ updated_at: new Date().toISOString() })
             .eq('id', conversationId);
+
+          scheduleMemoryExtraction({
+            uid: user.uid,
+            conversationId,
+            mode: 'avatar',
+          });
         },
       }),
     });
   } catch (e) {
-    return NextResponse.json(
-      { error: 'Unexpected error', details: e instanceof Error ? e.message : String(e) },
-      { status: 500 }
-    );
+    return publicError('Unexpected error', 500, {
+      logLabel: '[avatar]',
+      details: e instanceof Error ? e.message : String(e),
+    });
   }
 }

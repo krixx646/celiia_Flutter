@@ -4419,6 +4419,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With equipment'**
   String get genEquipmentWith;
+
+  /// No description provided for @profileMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'What Celia remembers'**
+  String get profileMemory;
+
+  /// No description provided for @memoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What Celia remembers'**
+  String get memoryTitle;
+
+  /// No description provided for @memoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Celia remembers you automatically from text chat and Avatar Mode: who you are, what you do, and what you talked about. You can delete anything here.'**
+  String get memoryIntro;
+
+  /// No description provided for @memoryFactsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered facts'**
+  String get memoryFactsHeading;
+
+  /// No description provided for @memorySavedExplicit.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered'**
+  String get memorySavedExplicit;
+
+  /// No description provided for @memoryLearnedFact.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered · {category}'**
+  String memoryLearnedFact(String category);
+
+  /// No description provided for @memoryEpisodesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent conversations'**
+  String get memoryEpisodesHeading;
+
+  /// No description provided for @memoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Celia has not saved any memories yet.'**
+  String get memoryEmpty;
+
+  /// No description provided for @memoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load what Celia remembers.'**
+  String get memoryLoadError;
+
+  /// No description provided for @memoryDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that memory.'**
+  String get memoryDeleteError;
+
+  /// No description provided for @memoryClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all memory'**
+  String get memoryClearAll;
+
+  /// No description provided for @memoryClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear everything Celia remembers?'**
+  String get memoryClearConfirmTitle;
+
+  /// No description provided for @memoryClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes remembered facts and conversation summaries. Chat history stays. This cannot be undone.'**
+  String get memoryClearConfirmBody;
+
+  /// No description provided for @memoryClearConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear memory'**
+  String get memoryClearConfirmButton;
+
+  /// No description provided for @memoryCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory cleared.'**
+  String get memoryCleared;
+
+  /// No description provided for @memoryFromChat.
+  ///
+  /// In en, this message translates to:
+  /// **'From chat'**
+  String get memoryFromChat;
+
+  /// No description provided for @memoryFromAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'From Avatar Mode'**
+  String get memoryFromAvatar;
+
+  /// No description provided for @memoryDeleteFact.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this fact'**
+  String get memoryDeleteFact;
+
+  /// No description provided for @memoryDeleteEpisode.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this summary'**
+  String get memoryDeleteEpisode;
 }
 
 class _AppLocalizationsDelegate

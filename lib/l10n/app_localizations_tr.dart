@@ -376,6 +376,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Selam! Ben Celia. Antrenman yapmaya, öğün kaydetmeye veya gününü planlamaya hazır mısın?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'Selam $name! Ben Celia. Antrenman yapmaya, öğün kaydetmeye veya gününü planlamaya hazır mısın?';
+  }
+
+  @override
   String get avatarModeThinking => 'Düşünüyor…';
 
   @override

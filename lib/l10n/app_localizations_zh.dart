@@ -345,6 +345,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get avatarModeGreeting => '嗨！我是 Celia。准备好训练、记录饮食，还是规划今天了吗？';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return '嗨，$name！我是 Celia。准备好训练、记录饮食，还是规划今天了吗？';
+  }
+
+  @override
   String get avatarModeThinking => '思考中…';
 
   @override

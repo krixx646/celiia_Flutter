@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "Nói với Celia toàn màn hình",
   "avatarModeReady": "Sẵn sàng",
   "avatarModeGreeting": "Chào bạn! Mình là Celia. Sẵn sàng tập luyện, ghi lại bữa ăn hay lên kế hoạch cho hôm nay chưa?",
+  "avatarModeGreetingNamed": "Chào {name}! Mình là Celia. Sẵn sàng tập luyện, ghi lại bữa ăn hay lên kế hoạch cho hôm nay chưa?",
   "avatarModeThinking": "Đang nghĩ…",
   "avatarModeSpeaking": "Đang nói…",
   "avatarModeHoldToTalk": "Giữ để nói",

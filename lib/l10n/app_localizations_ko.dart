@@ -349,6 +349,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '안녕! 나는 셀리아야. 운동할까, 식단을 기록할까, 아니면 오늘 일정을 짜볼까?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return '안녕, $name! 나는 셀리아야. 운동할까, 식단을 기록할까, 아니면 오늘 일정을 짜볼까?';
+  }
+
+  @override
   String get avatarModeThinking => '생각 중…';
 
   @override

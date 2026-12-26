@@ -377,6 +377,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Привет! Я Селия. Готовы потренироваться, записать приём пищи или спланировать день?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'Привет, $name! Я Селия. Готовы потренироваться, записать приём пищи или спланировать день?';
+  }
+
+  @override
   String get avatarModeThinking => 'Думает…';
 
   @override

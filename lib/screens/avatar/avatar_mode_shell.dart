@@ -21,6 +21,7 @@ import '../../providers/chat_provider.dart' show buildUserState;
 import '../../providers/nutrition_profile_provider.dart';
 import '../../services/chat_stt_service.dart';
 import '../../services/chat_tts_service.dart';
+import '../../utils/spoken_name.dart';
 
 /// Full-screen, voice-only Avatar Mode shell.
 ///
@@ -108,8 +109,7 @@ class _AvatarHomeState extends State<_AvatarHome> {
       if (!mounted) return;
       _publishUserState();
       final locale = Localizations.localeOf(context).toLanguageTag();
-      final greeting = AppLocalizations.of(context).avatarModeGreeting;
-      unawaited(_greetOnOpen(locale: locale, greeting: greeting));
+      unawaited(_greetOnOpen(locale: locale, greeting: _openingGreeting()));
     });
   }
 
@@ -155,6 +155,14 @@ class _AvatarHomeState extends State<_AvatarHome> {
       }
       _scheduleNextBlink();
     });
+  }
+
+  String _openingGreeting() {
+    final l10n = AppLocalizations.of(context);
+    final user = context.read<AuthProvider>().uiState.currentUser;
+    final name = spokenFirstName(user?.displayName);
+    if (name == null) return l10n.avatarModeGreeting;
+    return l10n.avatarModeGreetingNamed(name);
   }
 
   void _publishUserState() {

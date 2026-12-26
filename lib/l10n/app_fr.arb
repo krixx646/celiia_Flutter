@@ -1062,6 +1062,7 @@
   "profileAvatarModeSubtitle": "Parlez à Celia en plein écran",
   "avatarModeReady": "Prête",
   "avatarModeGreeting": "Salut ! Je suis Celia. Prêt à t’entraîner, enregistrer un repas ou planifier ta journée ?",
+  "avatarModeGreetingNamed": "Salut {name} ! Je suis Celia. Prêt à t’entraîner, enregistrer un repas ou planifier ta journée ?",
   "avatarModeThinking": "Réflexion…",
   "avatarModeSpeaking": "Elle parle…",
   "avatarModeHoldToTalk": "Maintenir pour parler",

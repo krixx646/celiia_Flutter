@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "Bicara dengan Celia layar penuh",
   "avatarModeReady": "Siap",
   "avatarModeGreeting": "Hai! Aku Celia. Siap latihan, catat makanan, atau rencanakan harimu?",
+  "avatarModeGreetingNamed": "Hai {name}! Aku Celia. Siap latihan, catat makanan, atau rencanakan harimu?",
   "avatarModeThinking": "Berpikir…",
   "avatarModeSpeaking": "Berbicara…",
   "avatarModeHoldToTalk": "Tahan untuk berbicara",

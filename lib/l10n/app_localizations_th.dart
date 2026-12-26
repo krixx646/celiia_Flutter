@@ -367,6 +367,11 @@ class AppLocalizationsTh extends AppLocalizations {
       'สวัสดี! ฉันคือซีเลีย พร้อมออกกำลังกาย บันทึกมื้ออาหาร หรือวางแผนวันนี้หรือยัง?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'สวัสดี $name! ฉันคือซีเลีย พร้อมออกกำลังกาย บันทึกมื้ออาหาร หรือวางแผนวันนี้หรือยัง?';
+  }
+
+  @override
   String get avatarModeThinking => 'กำลังคิด…';
 
   @override

@@ -373,6 +373,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'हाय! मैं सीलिया हूँ। वर्कआउट करने, खाना लॉग करने या अपना दिन प्लान करने के लिए तैयार हैं?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'हाय $name! मैं सीलिया हूँ। वर्कआउट करने, खाना लॉग करने या अपना दिन प्लान करने के लिए तैयार हैं?';
+  }
+
+  @override
   String get avatarModeThinking => 'सोच रही है…';
 
   @override

@@ -348,6 +348,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get avatarModeGreeting => 'こんにちは！セリアです。トレーニング、食事の記録、それとも今日の予定を立てますか？';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'こんにちは、$nameさん！セリアです。トレーニング、食事の記録、それとも今日の予定を立てますか？';
+  }
+
+  @override
   String get avatarModeThinking => '考え中…';
 
   @override

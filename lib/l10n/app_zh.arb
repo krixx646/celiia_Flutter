@@ -1035,6 +1035,7 @@
   "profileAvatarModeSubtitle": "与 Celia 全屏语音对话",
   "avatarModeReady": "准备就绪",
   "avatarModeGreeting": "嗨！我是 Celia。准备好训练、记录饮食，还是规划今天了吗？",
+  "avatarModeGreetingNamed": "嗨，{name}！我是 Celia。准备好训练、记录饮食，还是规划今天了吗？",
   "avatarModeThinking": "思考中…",
   "avatarModeSpeaking": "说话中…",
   "avatarModeHoldToTalk": "按住说话",

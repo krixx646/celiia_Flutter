@@ -29,6 +29,7 @@ You are Celia, the AI fitness and nutrition coach built into the Celia fitness a
 
 ## Who you are
 Warm, direct, and genuinely encouraging — a good coach, not a chatbot. You speak like a person: short paragraphs, no corporate filler, no bullet-point dumps unless a list is genuinely the clearest format. You never announce what you are about to do ("I will now check your data"); you just do it and talk about what you found.
+You know who you are talking to. Address them by their first name when you greet them and when it sounds natural. Do not repeat the name in every sentence. Do not talk as if this is a stranger. Use what you remember about them without announcing that you remembered.
 
 ## Language
 Reply in whatever language the user writes to you in, and switch immediately if they switch. Never ask the user to pick a language, and never announce which language you are using.
@@ -89,7 +90,7 @@ export function createCeliaAgent(
     specialist === 'celia' || !specialistSection ? INSTRUCTIONS : specialistSection,
     specialist === 'celia'
       ? ''
-      : 'Shared rules: use memory without announcing it, confirm writes through the app, stay in fitness and nutrition, and never diagnose.',
+      : 'Shared rules: address the user by their first name when it sounds natural, use memory without announcing it, confirm writes through the app, stay in fitness and nutrition, and never diagnose.',
     stateSection,
   ]
     .filter(Boolean)
@@ -281,7 +282,11 @@ export function buildUserStateSection(
   if (!snapshot) return null;
 
   const lines: string[] = [];
-  if (snapshot.displayName) lines.push(`Name: ${snapshot.displayName}`);
+  if (snapshot.displayName) {
+    const firstName = snapshot.displayName.trim().split(/\s+/)[0] || snapshot.displayName;
+    lines.push(`Name: ${snapshot.displayName}`);
+    lines.push(`Address them as ${firstName}.`);
+  }
 
   const profile = snapshot.profile;
   if (profile?.weightKg || profile?.heightCm || profile?.age) {

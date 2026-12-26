@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "Celiaと全画面で話す",
   "avatarModeReady": "待機中",
   "avatarModeGreeting": "こんにちは！セリアです。トレーニング、食事の記録、それとも今日の予定を立てますか？",
+  "avatarModeGreetingNamed": "こんにちは、{name}さん！セリアです。トレーニング、食事の記録、それとも今日の予定を立てますか？",
   "avatarModeThinking": "考え中…",
   "avatarModeSpeaking": "話しています…",
   "avatarModeHoldToTalk": "長押しで話す",

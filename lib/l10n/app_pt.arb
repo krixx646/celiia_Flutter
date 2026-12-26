@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "Fale com a Celia em ecrã inteiro",
   "avatarModeReady": "Pronta",
   "avatarModeGreeting": "Olá! Sou a Celia. Pronto para treinar, registar uma refeição ou planear o teu dia?",
+  "avatarModeGreetingNamed": "Olá, {name}! Sou a Celia. Pronto para treinar, registar uma refeição ou planear o teu dia?",
   "avatarModeThinking": "Pensando…",
   "avatarModeSpeaking": "Falando…",
   "avatarModeHoldToTalk": "Segure para falar",

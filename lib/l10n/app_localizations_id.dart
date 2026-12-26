@@ -375,6 +375,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Hai! Aku Celia. Siap latihan, catat makanan, atau rencanakan harimu?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'Hai $name! Aku Celia. Siap latihan, catat makanan, atau rencanakan harimu?';
+  }
+
+  @override
   String get avatarModeThinking => 'Berpikir…';
 
   @override

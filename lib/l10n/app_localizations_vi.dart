@@ -371,6 +371,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chào bạn! Mình là Celia. Sẵn sàng tập luyện, ghi lại bữa ăn hay lên kế hoạch cho hôm nay chưa?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'Chào $name! Mình là Celia. Sẵn sàng tập luyện, ghi lại bữa ăn hay lên kế hoạch cho hôm nay chưa?';
+  }
+
+  @override
   String get avatarModeThinking => 'Đang nghĩ…';
 
   @override

@@ -383,6 +383,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Salut ! Je suis Celia. Prêt à t’entraîner, enregistrer un repas ou planifier ta journée ?';
 
   @override
+  String avatarModeGreetingNamed(String name) {
+    return 'Salut $name ! Je suis Celia. Prêt à t’entraîner, enregistrer un repas ou planifier ta journée ?';
+  }
+
+  @override
   String get avatarModeThinking => 'Réflexion…';
 
   @override

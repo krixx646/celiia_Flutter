@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "Rozmawiaj z Celią na pełnym ekranie",
   "avatarModeReady": "Gotowa",
   "avatarModeGreeting": "Hej! Jestem Celia. Gotowy na trening, zapisanie posiłku albo zaplanowanie dnia?",
+  "avatarModeGreetingNamed": "Hej, {name}! Jestem Celia. Gotowy na trening, zapisanie posiłku albo zaplanowanie dnia?",
   "avatarModeThinking": "Myśli…",
   "avatarModeSpeaking": "Mówi…",
   "avatarModeHoldToTalk": "Przytrzymaj, aby mówić",

@@ -790,6 +790,12 @@ abstract class AppLocalizations {
   /// **'Hey! I\'m Celia. Ready to train, log a meal, or plan your day?'**
   String get avatarModeGreeting;
 
+  /// No description provided for @avatarModeGreetingNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {name}! I\'m Celia. Ready to train, log a meal, or plan your day?'**
+  String avatarModeGreetingNamed(String name);
+
   /// No description provided for @avatarModeThinking.
   ///
   /// In en, this message translates to:

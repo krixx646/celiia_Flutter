@@ -1033,6 +1033,7 @@
   "profileAvatarModeSubtitle": "تحدث مع سيليا بملء الشاشة",
   "avatarModeReady": "جاهزة",
   "avatarModeGreeting": "مرحبًا! أنا سيليا. هل أنت مستعد للتمرين، أو تسجيل وجبة، أو التخطيط ليومك؟",
+  "avatarModeGreetingNamed": "مرحبًا {name}! أنا سيليا. هل أنت مستعد للتمرين، أو تسجيل وجبة، أو التخطيط ليومك؟",
   "avatarModeThinking": "تفكّر…",
   "avatarModeSpeaking": "تتحدث…",
   "avatarModeHoldToTalk": "اضغط مع الاستمرار للتحدث",

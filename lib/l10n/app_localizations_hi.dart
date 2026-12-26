@@ -511,6 +511,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get activityWorking => 'इस पर काम हो रहा है';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return '\"$name\" को $count एक्सरसाइज़ के साथ अपनी लाइब्रेरी में सेव करें?';
   }

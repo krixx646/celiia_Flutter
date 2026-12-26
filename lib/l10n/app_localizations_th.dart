@@ -501,6 +501,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get activityWorking => 'กำลังดำเนินการ';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return 'บันทึก \"$name\" ซึ่งมีท่าออกกำลังกาย $count ท่าลงในคลังของคุณไหม';
   }

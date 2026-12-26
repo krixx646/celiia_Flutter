@@ -21,7 +21,14 @@ extension ChatToolCallText on ChatToolCall {
       case 'get_routine_details':
         return l10n.activityReadingRoutine;
       case 'search_exercises':
+      case 'get_exercise_details':
+      case 'list_safe_exercises':
         return l10n.activitySearchingLibrary;
+      case 'lookup_food':
+      case 'estimate_meal_macros':
+      case 'get_remaining_macros':
+      case 'check_food_safety':
+        return l10n.activityCheckingNutrition;
       case 'create_routine':
         return l10n.activityBuildingRoutine;
       case 'log_meal':

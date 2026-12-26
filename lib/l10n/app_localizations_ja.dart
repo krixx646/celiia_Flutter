@@ -480,6 +480,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get activityWorking => '処理しています';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return '「$name」を$count個のエクササイズ付きでライブラリに保存しますか？';
   }

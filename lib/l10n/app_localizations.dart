@@ -1030,6 +1030,18 @@ abstract class AppLocalizations {
   /// **'Working on it'**
   String get activityWorking;
 
+  /// No description provided for @specialistPatriciaHelping.
+  ///
+  /// In en, this message translates to:
+  /// **'Patricia is helping with nutrition'**
+  String get specialistPatriciaHelping;
+
+  /// No description provided for @specialistCarlosHelping.
+  ///
+  /// In en, this message translates to:
+  /// **'Carlos is helping with training'**
+  String get specialistCarlosHelping;
+
   /// No description provided for @approvalSaveRoutineWithCount.
   ///
   /// In en, this message translates to:

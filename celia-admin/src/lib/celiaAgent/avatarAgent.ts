@@ -1,11 +1,15 @@
 import { ToolLoopAgent, isStepCount } from 'ai';
 import { deepSeek } from '@ai-sdk/deepseek';
 import {
-  celiaTools,
-  celiaToolsContext,
-  WRITE_TOOLS,
+  toolsContextForSpecialist,
+  toolsForSpecialist,
+  writeToolsForSpecialist,
   type CeliaToolContext,
 } from '@/lib/celiaAgent/tools';
+import {
+  specialistInstructions,
+  type SpecialistId,
+} from '@/lib/celiaAgent/specialistRouter';
 import {
   APP_CONTROL_TOOLS,
   avatarAppControlTools,
@@ -57,25 +61,38 @@ You are not a doctor. For pain, injury, pregnancy, eating disorders, or medicati
  */
 export function createAvatarAgent(
   context: CeliaToolContext,
-  userState?: UserStateSnapshot | null
+  userState?: UserStateSnapshot | null,
+  specialist: SpecialistId = 'celia'
 ) {
   const stateSection = buildUserStateSection(userState);
+  const specialistSection = specialistInstructions(specialist);
+  const instructions = [
+    AVATAR_INSTRUCTIONS,
+    specialistSection,
+    specialistSection
+      ? 'Stay in Avatar Mode while doing this specialist work: short spoken sentences, no Markdown, and drive the app with tools instead of telling the user to tap.'
+      : '',
+    stateSection,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
   return new ToolLoopAgent({
     model: deepSeek(CHAT_MODEL),
-    instructions: stateSection
-      ? `${AVATAR_INSTRUCTIONS}\n\n${stateSection}`
-      : AVATAR_INSTRUCTIONS,
+    instructions,
     tools: {
-      ...celiaTools,
+      ...toolsForSpecialist(specialist),
       ...avatarAppControlTools,
     },
     // Only tools that declare a context requirement belong here. The
     // app-control tools resolve from their own arguments, so listing them
     // is a type error rather than a no-op.
-    toolsContext: celiaToolsContext(context),
+    toolsContext: toolsContextForSpecialist(specialist, context),
     stopWhen: isStepCount(MAX_STEPS),
     toolApproval: Object.fromEntries(
-      WRITE_TOOLS.map((name) => [name, 'user-approval' as const])
+      writeToolsForSpecialist(specialist).map((name) => [
+        name,
+        'user-approval' as const,
+      ])
     ),
   });
 }

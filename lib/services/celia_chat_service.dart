@@ -20,6 +20,12 @@ class CeliaConversationStarted extends CeliaStreamEvent {
   const CeliaConversationStarted(this.conversationId);
 }
 
+/// Who the backend routed this turn to: Celia, Patricia, or Carlos.
+class CeliaSpecialistSelected extends CeliaStreamEvent {
+  final String specialist;
+  const CeliaSpecialistSelected(this.specialist);
+}
+
 class CeliaTextDelta extends CeliaStreamEvent {
   final String delta;
   const CeliaTextDelta(this.delta);
@@ -138,6 +144,11 @@ class CeliaChatService {
         final serverConversationId = response.headers['x-conversation-id'];
         if (serverConversationId != null && serverConversationId.isNotEmpty) {
           controller.add(CeliaConversationStarted(serverConversationId));
+        }
+
+        final specialist = response.headers['x-celia-specialist'];
+        if (specialist != null && specialist.isNotEmpty) {
+          controller.add(CeliaSpecialistSelected(specialist));
         }
 
         final state = _StreamState();

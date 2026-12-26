@@ -216,6 +216,8 @@
   "activityLoggingMeal": "Logging your meal",
   "activitySavingToLibrary": "Saving to your library",
   "activityWorking": "Working on it",
+  "specialistPatriciaHelping": "Patricia is helping with nutrition",
+  "specialistCarlosHelping": "Carlos is helping with training",
   "approvalSaveRoutineWithCount": "Save \"{name}\" with {count} exercises to your library?",
   "@approvalSaveRoutineWithCount": {
     "placeholders": {

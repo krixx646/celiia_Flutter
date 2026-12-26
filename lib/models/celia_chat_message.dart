@@ -77,6 +77,9 @@ class CeliaMessage {
   final bool isStreaming;
   final String? error;
 
+  /// Backend specialist for this turn: `patricia`, `carlos`, or `celia`.
+  final String? specialist;
+
   const CeliaMessage({
     required this.id,
     required this.role,
@@ -84,6 +87,7 @@ class CeliaMessage {
     this.toolCalls = const [],
     this.isStreaming = false,
     this.error,
+    this.specialist,
   });
 
   factory CeliaMessage.user(String text) {
@@ -137,6 +141,7 @@ class CeliaMessage {
     List<ChatToolCall>? toolCalls,
     bool? isStreaming,
     String? error,
+    String? specialist,
   }) {
     return CeliaMessage(
       id: id ?? this.id,
@@ -145,6 +150,7 @@ class CeliaMessage {
       toolCalls: toolCalls ?? this.toolCalls,
       isStreaming: isStreaming ?? this.isStreaming,
       error: error ?? this.error,
+      specialist: specialist ?? this.specialist,
     );
   }
 

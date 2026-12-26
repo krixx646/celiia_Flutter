@@ -47,6 +47,7 @@ class ChatMessageBubble extends StatelessWidget {
     final approval = message.pendingApproval;
     final routine = message.createdRoutine;
     final activity = _visibleActivity(message.toolCalls);
+    final specialistCue = _specialistCue(l10n, message.specialist);
 
     return _Bubble(
       alignment: Alignment.centerLeft,
@@ -54,6 +55,17 @@ class ChatMessageBubble extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (specialistCue != null) ...[
+            Text(
+              specialistCue,
+              style: TextStyle(
+                color: theme.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           for (final call in activity) _ToolActivityRow(call: call),
           if (activity.isNotEmpty && message.text.trim().isNotEmpty)
             const SizedBox(height: 10),
@@ -89,6 +101,20 @@ class ChatMessageBubble extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String? _specialistCue(AppLocalizations l10n, String? specialist) {
+    switch (specialist) {
+      case 'patricia':
+        return l10n.specialistPatriciaHelping;
+      case 'carlos':
+        return l10n.specialistCarlosHelping;
+      case 'celia':
+      case null:
+        return null;
+      default:
+        return null;
+    }
   }
 
   /// Reads are only interesting while they run; once Celia has answered, the

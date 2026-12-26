@@ -9,6 +9,7 @@ import {
 import { verifyFirebaseUser } from '@/lib/firebaseAuth';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { createAvatarAgent } from '@/lib/celiaAgent/avatarAgent';
+import { routeSpecialist } from '@/lib/celiaAgent/specialistRouter';
 import type { UserStateSnapshot } from '@/lib/celiaAgent/agent';
 import { loadRecentConversationHistory } from '@/lib/celiaAgent/conversationHistory';
 import { scheduleMemoryExtraction } from '@/lib/celiaAgent/memoryExtractor';
@@ -206,14 +207,28 @@ export async function POST(req: NextRequest) {
         conversationId,
       }),
     ]);
+    const specialist = routeSpecialist({
+      message: messageText,
+      history,
+      approvalIds: approvals.map((approval) => approval.approvalId),
+    });
     const agent = createAvatarAgent(
-      { uid: user.uid, tzOffsetMinutes },
-      { ...body.state, onboarding, memory }
+      {
+        uid: user.uid,
+        tzOffsetMinutes,
+        targets: body.state?.targets ?? null,
+        onboarding,
+      },
+      { ...body.state, onboarding, memory },
+      specialist
     );
     const result = await agent.stream({ messages });
 
     return createUIMessageStreamResponse({
-      headers: { 'x-conversation-id': conversationId },
+      headers: {
+        'x-conversation-id': conversationId,
+        'x-celia-specialist': specialist,
+      },
       stream: toUIMessageStream({
         stream: result.stream,
         originalMessages: history,

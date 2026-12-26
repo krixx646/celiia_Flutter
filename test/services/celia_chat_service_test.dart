@@ -65,6 +65,26 @@ void main() {
       );
     });
 
+    test('emits the specialist cue from the response header', () async {
+      final service = serviceReturning(
+        _sse([
+          {'type': 'text-delta', 'delta': 'Try eggs.'},
+        ]),
+        headers: {
+          'x-conversation-id': 'conv-1',
+          'x-celia-specialist': 'patricia',
+        },
+      );
+
+      final events = await service.send(message: 'what should I eat?').toList();
+
+      expect(events[1], isA<CeliaSpecialistSelected>());
+      expect(
+        (events[1] as CeliaSpecialistSelected).specialist,
+        'patricia',
+      );
+    });
+
     test('streams text deltas in order', () async {
       final service = serviceReturning(
         _sse([

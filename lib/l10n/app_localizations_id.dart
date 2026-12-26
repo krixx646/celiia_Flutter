@@ -510,6 +510,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get activityWorking => 'Sedang memproses';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return 'Simpan \"$name\" dengan $count latihan ke pustaka Anda?';
   }

@@ -468,12 +468,17 @@ class _AvatarHomeState extends State<_AvatarHome> {
 
   Widget _buildBody(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final helping = switch (_session.specialist) {
+      'patricia' => l10n.specialistPatriciaHelping,
+      'carlos' => l10n.specialistCarlosHelping,
+      _ => null,
+    };
     final status = _listening
         ? l10n.chatListening
         : _speaking
             ? l10n.avatarModeSpeaking
             : (_session.isStreaming || _transcribing || _awaitingTts)
-                ? l10n.avatarModeThinking
+                ? (helping ?? l10n.avatarModeThinking)
                 : l10n.avatarModeReady;
 
     return Scaffold(

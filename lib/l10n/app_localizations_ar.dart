@@ -501,6 +501,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityWorking => 'جارٍ العمل على ذلك';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return 'هل تريد حفظ \"$name\" مع $count من التمارين في مكتبتك؟';
   }

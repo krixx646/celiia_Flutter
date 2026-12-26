@@ -1,11 +1,15 @@
 import { ToolLoopAgent, isStepCount } from 'ai';
 import { deepSeek } from '@ai-sdk/deepseek';
 import {
-  celiaTools,
-  celiaToolsContext,
-  WRITE_TOOLS,
+  toolsContextForSpecialist,
+  toolsForSpecialist,
+  writeToolsForSpecialist,
   type CeliaToolContext,
 } from '@/lib/celiaAgent/tools';
+import {
+  specialistInstructions,
+  type SpecialistId,
+} from '@/lib/celiaAgent/specialistRouter';
 import {
   formatMemorySection,
   type UserMemory,
@@ -76,21 +80,33 @@ Use Markdown for structure when it helps: bold for key numbers, short lists for 
  */
 export function createCeliaAgent(
   context: CeliaToolContext,
-  userState?: UserStateSnapshot | null
+  userState?: UserStateSnapshot | null,
+  specialist: SpecialistId = 'celia'
 ) {
   const stateSection = buildUserStateSection(userState);
+  const specialistSection = specialistInstructions(specialist);
+  const instructions = [
+    specialist === 'celia' || !specialistSection ? INSTRUCTIONS : specialistSection,
+    specialist === 'celia'
+      ? ''
+      : 'Shared rules: use memory without announcing it, confirm writes through the app, stay in fitness and nutrition, and never diagnose.',
+    stateSection,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
   return new ToolLoopAgent({
     model: deepSeek(CHAT_MODEL),
-    instructions: stateSection
-      ? `${INSTRUCTIONS}\n\n${stateSection}`
-      : INSTRUCTIONS,
-    tools: celiaTools,
-    toolsContext: celiaToolsContext(context),
+    instructions,
+    tools: toolsForSpecialist(specialist),
+    toolsContext: toolsContextForSpecialist(specialist, context),
     stopWhen: isStepCount(MAX_STEPS),
     // Anything that writes to the user's data waits for an explicit
     // confirmation from the app before it runs.
     toolApproval: Object.fromEntries(
-      WRITE_TOOLS.map((name) => [name, 'user-approval' as const])
+      writeToolsForSpecialist(specialist).map((name) => [
+        name,
+        'user-approval' as const,
+      ])
     ),
   });
 }

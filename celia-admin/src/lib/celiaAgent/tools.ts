@@ -4,23 +4,22 @@ import { ensureSavedToLibrary, findMatchingRoutine } from '@/lib/routineDedupe';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { HOW_TO_CLIP_SOURCE, isWorkoutFriendlyEquipment } from '@/lib/clipSources';
 import { memoryTools } from '@/lib/celiaAgent/memoryTools';
+import { carlosTools, exerciseBlockedByInjury } from '@/lib/celiaAgent/carlosTools';
+import { patriciaTools } from '@/lib/celiaAgent/patriciaTools';
+import {
+  userContext,
+  type CeliaToolContext,
+} from '@/lib/celiaAgent/toolContext';
+import type { SpecialistId } from '@/lib/celiaAgent/specialistRouter';
+import {
+  estimateItemsAsync,
+  foodEvidence,
+  lookupFoods,
+  parseLoggedItem,
+} from '@/lib/nutrition/foodLookup';
+import { assessFoodTexts } from '@/lib/nutrition/foodSafety';
 
-/**
- * Per-request context handed to every tool by the route via `toolsContext`.
- *
- * `uid` comes from the verified Firebase token, never from the model or the
- * request body — otherwise a user could ask Celia to read someone else's data.
- */
-const userContext = z.object({
-  uid: z.string().min(1),
-  /**
-   * Minutes east of UTC on the user's device (Flutter's
-   * `DateTime.now().timeZoneOffset.inMinutes`). Day buckets are computed with
-   * this so "today's calories" matches what the app shows, instead of drifting
-   * to the server's UTC midnight.
-   */
-  tzOffsetMinutes: z.number(),
-});
+export type { CeliaToolContext };
 
 const MS_PER_DAY = 86_400_000;
 
@@ -196,6 +195,8 @@ async function resolveNearMissSlugs(unknown: string[]): Promise<{
 
 export const celiaTools = {
   ...memoryTools,
+  ...patriciaTools,
+  ...carlosTools,
   get_my_progress: tool({
     description:
       "The user's current activity: day streak, total workouts completed, how many routines they have saved, and whether they have already worked out or logged a meal today. Use this before giving encouragement or judging whether they are on track.",
@@ -564,7 +565,7 @@ export const celiaTools = {
 
       const { data: known, error: lookupError } = await supabase
         .from('exercise_clips')
-        .select('slug,name_en,step_type,clip_seconds,default_reps,default_hold_seconds,poster_url')
+        .select('slug,name_en,pattern,step_type,clip_seconds,default_reps,default_hold_seconds,poster_url')
         .eq('is_active', true)
         .neq('source', HOW_TO_CLIP_SOURCE)
         .in('slug', slugs);
@@ -575,6 +576,7 @@ export const celiaTools = {
 
       type ClipFacts = {
         name: string;
+        pattern: string | null;
         countedInReps: boolean;
         clipSeconds: number;
         defaultReps: number | null;
@@ -587,6 +589,7 @@ export const celiaTools = {
           String(row.slug),
           {
             name: String(row.name_en),
+            pattern: row.pattern ? String(row.pattern) : null,
             countedInReps: row.step_type !== 'hold',
             clipSeconds: Number(row.clip_seconds) || 3,
             defaultReps: row.default_reps == null ? null : Number(row.default_reps),
@@ -625,13 +628,14 @@ export const celiaTools = {
         if (corrected.length > 0) {
           const { data: extra } = await supabase
             .from('exercise_clips')
-            .select('slug,name_en,step_type,clip_seconds,default_reps,default_hold_seconds,poster_url')
+            .select('slug,name_en,pattern,step_type,clip_seconds,default_reps,default_hold_seconds,poster_url')
             .neq('source', HOW_TO_CLIP_SOURCE)
             .in('slug', corrected);
 
           for (const row of extra || []) {
             clipBySlug.set(String(row.slug), {
               name: String(row.name_en),
+              pattern: row.pattern ? String(row.pattern) : null,
               countedInReps: row.step_type !== 'hold',
               clipSeconds: Number(row.clip_seconds) || 3,
               defaultReps: row.default_reps == null ? null : Number(row.default_reps),
@@ -641,6 +645,25 @@ export const celiaTools = {
             });
           }
         }
+      }
+
+      const blocked = [...clipBySlug.values()]
+        .map((clip) => {
+          const reason = exerciseBlockedByInjury(
+            clip.name,
+            clip.pattern,
+            context.onboarding?.injuries
+          );
+          return reason ? { name: clip.name, blockedBy: reason } : null;
+        })
+        .filter((entry): entry is { name: string; blockedBy: string } => entry != null);
+      if (blocked.length > 0) {
+        return {
+          created: false,
+          error:
+            'Some exercises load an injury this user reported. Replace them with safer library moves, then call this tool again.',
+          blocked,
+        };
       }
 
       const steps = input.steps.map((step, index) => {
@@ -736,31 +759,67 @@ export const celiaTools = {
 
   log_meal: tool({
     description:
-      "Record a meal against the user's daily nutrition. Use the user's own description and your best nutrition estimate for the macros. Only call this when they have said they ate something and want it tracked.",
+      "Record a meal against the user's daily nutrition. Look the foods up first. Only call this when they have said they ate something and want it tracked. The app grounds macros from the nutrition table, USDA, or Open Food Facts when every item matches.",
     inputSchema: z.object({
-      title: z.string().min(1),
-      calories: z.number().min(0),
-      proteinGrams: z.number().min(0).default(0),
-      carbsGrams: z.number().min(0).default(0),
-      fatGrams: z.number().min(0).default(0),
-      items: z.array(z.string()).default([]),
+      title: z.string().min(1).max(120),
+      calories: z.number().min(0).max(5000),
+      proteinGrams: z.number().min(0).max(500).default(0),
+      carbsGrams: z.number().min(0).max(1000).default(0),
+      fatGrams: z.number().min(0).max(500).default(0),
+      items: z.array(z.string().min(1).max(120)).max(20).default([]),
     }),
     contextSchema: userContext,
     execute: async (input, { context }) => {
+      const foods = [input.title, ...input.items].slice(0, 8);
+      const evidence = (
+        await Promise.all(
+          foods.map(async (food) => {
+            const hits = await lookupFoods(food, 100, context.uid);
+            return [food, ...hits.slice(0, 1).map(foodEvidence)];
+          })
+        )
+      ).flat();
+      const report = assessFoodTexts(evidence, context.onboarding);
+      if (!report.safe) {
+        const hits = [
+          ...report.allergyHits,
+          ...report.intoleranceHits,
+          ...report.dietHits,
+        ];
+        return {
+          logged: false,
+          error: `This meal conflicts with a listed food restriction: ${hits.join(', ')}`,
+        };
+      }
+
+      // Grounding only replaces the model's numbers when every item resolved
+      // to a whole-food match. A partial match ("chicken" inside "chicken
+      // salad") would otherwise save the macros of one ingredient as the meal.
+      const grounded =
+        input.items.length > 0
+          ? await estimateItemsAsync(input.items.map(parseLoggedItem), context.uid)
+          : null;
+      const useGrounded = Boolean(
+        grounded && grounded.unmatched.length === 0 && grounded.items.length > 0
+      );
+      const calories = useGrounded ? grounded!.totals.calories : input.calories;
+      const proteinGrams = useGrounded ? grounded!.totals.proteinGrams : input.proteinGrams;
+      const carbsGrams = useGrounded ? grounded!.totals.carbsGrams : input.carbsGrams;
+      const fatGrams = useGrounded ? grounded!.totals.fatGrams : input.fatGrams;
+
       const supabase = getSupabaseAdmin();
       const { data, error } = await supabase
         .from('user_meals')
         .insert({
           user_id: context.uid,
           title: input.title,
-          calories: input.calories,
-          protein_grams: input.proteinGrams,
-          carbs_grams: input.carbsGrams,
-          fat_grams: input.fatGrams,
-          // Flags this row as a chat estimate rather than a photo scan, so the
-          // app can show where the numbers came from.
-          confidence: 0.6,
-          provider: 'celia_chat',
+          calories,
+          protein_grams: proteinGrams,
+          carbs_grams: carbsGrams,
+          fat_grams: fatGrams,
+          // Grounded chat meals are more reliable than a free estimate.
+          confidence: useGrounded ? 0.8 : 0.6,
+          provider: useGrounded ? 'celia_chat_grounded' : 'celia_chat',
           items: input.items.map((name) => ({ name })),
           warnings: [],
           logged_at: new Date().toISOString(),
@@ -769,7 +828,13 @@ export const celiaTools = {
         .single();
 
       if (error) return { logged: false, error: error.message };
-      return { logged: true, mealId: String(data.id), title: input.title, calories: input.calories };
+      return {
+        logged: true,
+        mealId: String(data.id),
+        title: input.title,
+        calories,
+        grounded: useGrounded,
+      };
     },
   }),
 
@@ -819,7 +884,64 @@ export const celiaTools = {
 /** Tools that change the user's data, and so need explicit confirmation. */
 export const WRITE_TOOLS = ['create_routine', 'log_meal', 'save_routine'] as const;
 
-export type CeliaToolContext = { uid: string; tzOffsetMinutes: number };
+const PATRICIA_TOOLS = {
+  remember_memory: celiaTools.remember_memory,
+  forget_memory: celiaTools.forget_memory,
+  recall_memory: celiaTools.recall_memory,
+  get_my_progress: celiaTools.get_my_progress,
+  get_today_nutrition: celiaTools.get_today_nutrition,
+  list_my_meals: celiaTools.list_my_meals,
+  lookup_food: celiaTools.lookup_food,
+  estimate_meal_macros: celiaTools.estimate_meal_macros,
+  get_remaining_macros: celiaTools.get_remaining_macros,
+  check_food_safety: celiaTools.check_food_safety,
+  log_meal: celiaTools.log_meal,
+};
+
+const CARLOS_TOOLS = {
+  remember_memory: celiaTools.remember_memory,
+  forget_memory: celiaTools.forget_memory,
+  recall_memory: celiaTools.recall_memory,
+  get_my_progress: celiaTools.get_my_progress,
+  list_my_routines: celiaTools.list_my_routines,
+  get_routine_details: celiaTools.get_routine_details,
+  search_exercises: celiaTools.search_exercises,
+  get_exercise_details: celiaTools.get_exercise_details,
+  list_safe_exercises: celiaTools.list_safe_exercises,
+  create_routine: celiaTools.create_routine,
+  save_routine: celiaTools.save_routine,
+};
+
+/** Nutrition tools for Patricia, workout tools for Carlos, everything for Celia. */
+export function toolsForSpecialist(specialist: SpecialistId) {
+  switch (specialist) {
+    case 'patricia':
+      return PATRICIA_TOOLS;
+    case 'carlos':
+      return CARLOS_TOOLS;
+    case 'celia':
+      return celiaTools;
+    default: {
+      const exhaustive: never = specialist;
+      return exhaustive;
+    }
+  }
+}
+
+export function writeToolsForSpecialist(specialist: SpecialistId) {
+  switch (specialist) {
+    case 'patricia':
+      return ['log_meal'] as const;
+    case 'carlos':
+      return ['create_routine', 'save_routine'] as const;
+    case 'celia':
+      return WRITE_TOOLS;
+    default: {
+      const exhaustive: never = specialist;
+      return exhaustive;
+    }
+  }
+}
 
 /**
  * Every tool takes the same context, but `toolsContext` is keyed by tool name.
@@ -834,11 +956,60 @@ export function celiaToolsContext(context: CeliaToolContext) {
     get_my_progress: context,
     get_today_nutrition: context,
     list_my_meals: context,
+    lookup_food: context,
+    estimate_meal_macros: context,
+    get_remaining_macros: context,
+    check_food_safety: context,
     list_my_routines: context,
     get_routine_details: context,
     search_exercises: context,
+    get_exercise_details: context,
+    list_safe_exercises: context,
     create_routine: context,
     log_meal: context,
     save_routine: context,
   };
+}
+
+export function toolsContextForSpecialist(
+  specialist: SpecialistId,
+  context: CeliaToolContext
+) {
+  const all = celiaToolsContext(context);
+  switch (specialist) {
+    case 'patricia':
+      return {
+        remember_memory: all.remember_memory,
+        forget_memory: all.forget_memory,
+        recall_memory: all.recall_memory,
+        get_my_progress: all.get_my_progress,
+        get_today_nutrition: all.get_today_nutrition,
+        list_my_meals: all.list_my_meals,
+        lookup_food: all.lookup_food,
+        estimate_meal_macros: all.estimate_meal_macros,
+        get_remaining_macros: all.get_remaining_macros,
+        check_food_safety: all.check_food_safety,
+        log_meal: all.log_meal,
+      };
+    case 'carlos':
+      return {
+        remember_memory: all.remember_memory,
+        forget_memory: all.forget_memory,
+        recall_memory: all.recall_memory,
+        get_my_progress: all.get_my_progress,
+        list_my_routines: all.list_my_routines,
+        get_routine_details: all.get_routine_details,
+        search_exercises: all.search_exercises,
+        get_exercise_details: all.get_exercise_details,
+        list_safe_exercises: all.list_safe_exercises,
+        create_routine: all.create_routine,
+        save_routine: all.save_routine,
+      };
+    case 'celia':
+      return all;
+    default: {
+      const exhaustive: never = specialist;
+      return exhaustive;
+    }
+  }
 }

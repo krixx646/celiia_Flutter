@@ -36,6 +36,11 @@ DEEPSEEK_TEXT_MODEL=deepseek-v4-pro
 # so generated routines prefer a real video per exercise when one exists.
 # SUSPEND_REAL_VIDEOS=true
 
+# Optional USDA FoodData Central key for Patricia's food lookup.
+# DEMO_KEY works for local tests but is limited to 30 requests/hour.
+# Get a free key at https://fdc.nal.usda.gov/api-key-signup.html
+# USDA_FDC_API_KEY=...
+
 # Mobile calorie scanner vision (OpenAI-first by default)
 OPENAI_API_KEY=...
 # Primary: stronger mini for food/label accuracy. Fallback: cheaper Luna.

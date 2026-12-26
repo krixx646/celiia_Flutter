@@ -139,6 +139,8 @@
   "activityLoggingMeal": "Registrando tu comida",
   "activitySavingToLibrary": "Guardando en tu biblioteca",
   "activityWorking": "Trabajando en ello",
+  "specialistPatriciaHelping": "Patricia te ayuda con la nutrición",
+  "specialistCarlosHelping": "Carlos te ayuda con el entrenamiento",
   "approvalSaveRoutineWithCount": "¿Guardar «{name}» con {count} ejercicios en tu biblioteca?",
   "approvalSaveRoutine": "¿Guardar «{name}» en tu biblioteca?",
   "approvalLogMealWithCalories": "¿Registrar «{name}» con {calories} kcal?",

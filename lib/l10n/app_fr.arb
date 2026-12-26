@@ -205,6 +205,8 @@
   "activityLoggingMeal": "Ajout de votre repas au journal",
   "activitySavingToLibrary": "Enregistrement dans votre bibliothèque",
   "activityWorking": "Traitement en cours",
+  "specialistPatriciaHelping": "Patricia vous aide pour la nutrition",
+  "specialistCarlosHelping": "Carlos vous aide pour l'entraînement",
   "approvalSaveRoutineWithCount": "Enregistrer « {name} » avec {count} exercices dans votre bibliothèque ?",
   "@approvalSaveRoutineWithCount": {
     "placeholders": {

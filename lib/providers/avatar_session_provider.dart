@@ -34,6 +34,9 @@ class AvatarSessionProvider extends ChangeNotifier {
   String _lastAssistantText = '';
   String get lastAssistantText => _lastAssistantText;
 
+  String? _specialist;
+  String? get specialist => _specialist;
+
   /// App-control tool calls ready for the local dispatcher (not yet consumed).
   final List<ChatToolCall> _pendingActions = [];
   List<ChatToolCall> takePendingActions() {
@@ -74,6 +77,7 @@ class AvatarSessionProvider extends ChangeNotifier {
     _error = null;
     _isStreaming = true;
     _lastAssistantText = '';
+    _specialist = null;
 
     final placeholder = CeliaMessage(
       id: 'stream_${DateTime.now().microsecondsSinceEpoch}',
@@ -95,6 +99,7 @@ class AvatarSessionProvider extends ChangeNotifier {
         toolCalls: calls.values.toList(),
         isStreaming: streaming ?? _messages[index].isStreaming,
         error: error,
+        specialist: _specialist,
       );
       notifyListeners();
     }
@@ -111,6 +116,9 @@ class AvatarSessionProvider extends ChangeNotifier {
             switch (event) {
               case CeliaConversationStarted(:final conversationId):
                 _conversationId = conversationId;
+              case CeliaSpecialistSelected(specialist: final routed):
+                _specialist = routed;
+                update();
               case CeliaTextDelta(:final delta):
                 buffer.write(delta);
                 update();

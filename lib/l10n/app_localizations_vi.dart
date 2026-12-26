@@ -505,6 +505,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get activityWorking => 'Đang xử lý';
 
   @override
+  String get specialistPatriciaHelping => 'Patricia is helping with nutrition';
+
+  @override
+  String get specialistCarlosHelping => 'Carlos is helping with training';
+
+  @override
   String approvalSaveRoutineWithCount(String name, int count) {
     return 'Lưu \"$name\" với $count bài tập vào thư viện?';
   }

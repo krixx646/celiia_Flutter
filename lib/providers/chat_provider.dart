@@ -140,6 +140,8 @@ class ChatProvider extends ChangeNotifier {
     final calls = <String, ChatToolCall>{};
     final completion = Completer<void>();
 
+    var specialist = _messages[index].specialist;
+
     void update({bool? streaming, String? error}) {
       if (index >= _messages.length) return;
       _messages[index] = _messages[index].copyWith(
@@ -147,6 +149,7 @@ class ChatProvider extends ChangeNotifier {
         toolCalls: calls.values.toList(),
         isStreaming: streaming ?? _messages[index].isStreaming,
         error: error,
+        specialist: specialist,
       );
       notifyListeners();
     }
@@ -163,6 +166,9 @@ class ChatProvider extends ChangeNotifier {
             switch (event) {
               case CeliaConversationStarted(:final conversationId):
                 _conversationId = conversationId;
+              case CeliaSpecialistSelected(specialist: final routed):
+                specialist = routed;
+                update();
               case CeliaTextDelta(:final delta):
                 buffer.write(delta);
                 update();
